@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!--=== Article metadata: GitHub Action reads these fields to update index ===-->
+  <meta name="article-title" content="【学术报告】Local index theory: from index to analytic torsion and eta invariant">
+  <meta name="article-date" content="2026-09-15">
+  <meta name="article-category" content="math">
+  <meta name="article-author" content="AsakaMath">
+  <meta name="article-excerpt" content="2026年9月15日，大连理工大学的一场学术报告介绍了局部指标理论（Local Index Theory），并以 Atiyah-Singer 指标定理、热核、解析挠率（analytic torsion）与 eta invariant 为主线，连接局部微分几何信息与全局拓扑/谱不变量。这篇学习记录按照报告的主要脉络整理我对相关概念的理解、公式和仍待补充的背景知识。">
+  <meta name="article-tag" content="数学">
+  <meta name="article-tag" content="微分几何">
+  <meta name="article-tag" content="指标定理">
+  <meta name="article-tag" content="解析挠率">
+  <meta name="article-tag" content="学术报告">
+  <meta name="article-symbol" content="Index → Torsion → η">
+  <meta name="article-cover" content="assets/page-1.png">
+
+  <meta name="description" content="关于 Local index theory 学术报告的学习记录：局部指标理论、Atiyah-Singer 指标定理、热核、解析挠率与 eta invariant。">
+  <meta name="author" content="AsakaMath">
+  <title>【学术报告】Local index theory: from index to analytic torsion and eta invariant · The Archive</title>
+
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <style>
+    :root{--bg:#f2eee6;--paper:#fffdf8;--paper-2:#f9f6ef;--ink:#171717;--muted:#777269;--soft:#9b958b;--line:rgba(23,23,23,.11);--accent:#8c2d40;--sidebar:260px;--shadow:0 20px 60px rgba(45,38,28,.10)}
+    *{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:28px}
+    body{margin:0;color:var(--ink);background:radial-gradient(circle at 82% 8%,rgba(140,45,64,.055),transparent 26%),radial-gradient(circle at 18% 48%,rgba(42,64,89,.035),transparent 25%),var(--bg);font-family:'Noto Sans SC',system-ui,sans-serif;overflow-x:hidden}
+    body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;z-index:50;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+    a{color:inherit;text-decoration:none}img{max-width:100%}
+    aside{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar);padding:28px 22px 24px;border-right:1px solid var(--line);background:rgba(242,238,230,.90);backdrop-filter:blur(18px);z-index:20;display:flex;flex-direction:column}
+    .eyebrow{font:700 10px/1 Space Mono,monospace;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}.brand{margin:10px 0 26px;font:700 31px/1 'Cormorant Garamond',serif;letter-spacing:-.03em}.toc-label{font:700 9px Space Mono,monospace;letter-spacing:.15em;color:var(--soft);text-transform:uppercase;margin:0 0 10px 12px}.toc{display:grid;gap:3px;overflow:auto;padding-right:3px}.toc a{display:block;padding:8px 10px;border-radius:10px;font-size:11px;line-height:1.45;color:#5b564f;transition:.2s}.toc a:hover{background:rgba(255,255,255,.55);color:var(--ink)}.toc a.active{background:var(--ink);color:#fff}
+    .profile{margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}.profile-row{display:flex;align-items:center;gap:11px}.avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.9);box-shadow:0 4px 12px rgba(0,0,0,.1);background:#ddd6ca}.profile-name{font-weight:700;font-size:14px}.profile-sub{margin-top:2px;color:var(--muted);font:9px Space Mono,monospace}.author-link{color:var(--ink);font-weight:700;border-bottom:1px solid rgba(23,23,23,.14)}.author-link:hover{color:var(--accent);border-color:var(--accent)}.profile-links{display:flex;gap:7px;margin-top:10px}.profile-link{display:flex;align-items:center;justify-content:center;min-width:31px;height:31px;padding:0 9px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.42);font:700 9px Space Mono,monospace;transition:.2s}.profile-link:hover{transform:translateY(-2px);background:#fff}.profile-note{margin-top:10px;color:var(--soft);font-size:9px;line-height:1.65}
+    main{margin-left:var(--sidebar);padding:24px 46px 80px}.topbar{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line);color:var(--muted)}.back{font:700 9px Space Mono,monospace;letter-spacing:.08em;text-transform:uppercase}.back:hover{color:var(--ink)}.date-now{font:700 9px Space Mono,monospace;white-space:nowrap}.article-wrap{max-width:none;margin:0 auto}header{padding:64px 0 30px;max-width:1200px}.kicker{font:700 10px Space Mono,monospace;letter-spacing:.16em;color:var(--accent);text-transform:uppercase}h1{margin:13px 0 15px;font:600 clamp(52px,6.4vw,92px)/.92 'Cormorant Garamond',serif;letter-spacing:-.045em;max-width:1100px}.dek{margin:0;max-width:980px;color:#625d55;font-size:15px;line-height:1.95}.meta-line{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:20px;color:var(--muted);font:9px Space Mono,monospace}.pill{padding:5px 8px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.48)}
+    .hero{margin:8px 0 42px;background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}.hero img{display:block;width:100%;max-height:560px;object-fit:cover}.hero-caption{padding:13px 16px;color:var(--soft);font-size:10px;line-height:1.7;border-top:1px solid var(--line)}
+    .article-grid{display:block}article{background:rgba(255,253,248,.72);border:1px solid var(--line);border-radius:22px;padding:36px 44px 46px;box-shadow:0 3px 0 rgba(23,23,23,.018)}.lead{font-size:17px;line-height:2.05;color:#393630}article h2{scroll-margin-top:22px;margin:48px 0 18px;padding-top:22px;border-top:1px solid var(--line);font:700 27px/1.2 'Cormorant Garamond',serif;letter-spacing:-.01em}article h3{margin:31px 0 12px;font:700 17px/1.35 'Noto Sans SC',sans-serif}article p{margin:13px 0;font-size:14px;line-height:2.02;color:#454039}article strong{color:#2b2823}article ul,article ol{color:#454039;font-size:14px;line-height:2.0}article li{margin:5px 0}.equation{margin:22px 0;padding:16px 14px;border:1px solid rgba(23,23,23,.08);border-left:3px solid rgba(140,45,64,.48);border-radius:12px;background:#fbf8f1;overflow:auto;text-align:center}.note{padding:15px 16px;margin:18px 0;border-left:3px solid var(--accent);background:rgba(140,45,64,.035);border-radius:0 12px 12px 0;color:#5f584f}.result{padding:15px 16px;margin:18px 0;background:rgba(222,223,240,.34);border:1px solid rgba(23,23,23,.08);border-radius:12px}.quote{margin:22px 0;padding:12px 18px;border-left:2px solid #aaa197;color:#696359;font-style:italic}.bookshot{margin:24px auto;max-width:860px;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 10px 28px rgba(45,38,28,.08)}.bookshot img{display:block;width:100%}.bookshot figcaption{padding:10px 13px;font-size:10px;color:var(--soft);line-height:1.7}.source-box{margin-top:32px;padding:22px 24px;border:1px solid var(--line);border-radius:18px;background:rgba(255,253,248,.84)}.source-box .k{font:700 9px Space Mono,monospace;letter-spacing:.13em;color:var(--soft);text-transform:uppercase}.source-box p{margin:8px 0 0;font-size:11px;line-height:1.8;color:var(--muted)}.source-link{display:inline-flex;margin-top:10px;padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:10px;transition:.2s}.source-link:hover{transform:translateY(-2px)}.notice{margin-top:12px;padding:14px;border-radius:12px;background:rgba(140,45,64,.045);color:#6f514f;font-size:10px;line-height:1.75}footer{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;color:var(--soft);font-size:9px}
+    @media (max-width:1000px){:root{--sidebar:220px}main{padding-left:30px;padding-right:28px}}
+    @media (max-width:740px){aside{position:sticky;top:0;bottom:auto;width:100%;height:auto;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);flex-direction:row;align-items:center;gap:10px}.eyebrow,.brand,.toc-label,.profile{display:none}.toc{display:flex;gap:4px;overflow:auto;width:100%}.toc a{white-space:nowrap;padding:7px 9px}main{margin-left:0;padding:14px 12px 50px}.topbar{padding-bottom:11px}.date-now{display:none}header{padding:36px 0 24px}h1{font-size:54px}.dek{font-size:12px}.hero{border-radius:17px;margin-bottom:24px}.hero img{max-height:300px}article{padding:24px 20px 32px;border-radius:17px}article h2{font-size:24px;margin-top:38px}article p{font-size:13px;line-height:1.95}.equation{font-size:13px;padding:13px 8px}footer{flex-direction:column}}
+  </style>
+</head>
+<body>
+
+  <!-- ================================================================
+       [作者设置]
+       这里只改 authorName 和作者页路径即可。
+       本文所在结构建议：
+       Archives/文章文件夹/local-index-theory.html
+       作者页：authors/AsakaMath/AsakaMath.html
+       所以这里使用 ../../authors/AsakaMath/AsakaMath.html
+       ================================================================ -->
+  <script>
+    const ARTICLE_CONFIG = {
+      authorName: "AsakaMath",
+      authorPagePath: "../../authors/AsakaMath/AsakaMath.html",
+      authorSourcePath: "../../authors/AsakaMath/AsakaMath.html"
+    };
+  </script>
+
+  <aside>
+    <div class="eyebrow">Article / Mathematics</div>
+    <div class="brand">notebook.</div>
+    <div class="toc-label">Contents</div>
+
+    <!-- [目录] href 与正文 h2 的 id 一一对应 -->
+    <nav class="toc" id="toc">
+      <a href="#s1">一 · 报告背景</a>
+      <a href="#s2">二 · 从解析挠率开始</a>
+      <a href="#s3">三 · 局部指标定理与热核</a>
+      <a href="#s4">四 · Atiyah-Singer 与 Dirac 算子</a>
+      <a href="#s5">五 · 向量丛、Clifford 代数与几何背景</a>
+      <a href="#s6">六 · 从有限维线性代数理解指标</a>
+      <a href="#s7">七 · 我对整场报告的理解</a>
+      <a href="#s8">八 · 目前留下的问题</a>
+    </nav>
+
+    <!-- [作者信息] 自动从作者页 meta 标签读取 -->
+    <div class="profile" id="authorProfile">
+      <div class="profile-row">
+        <img id="authorAvatar" class="avatar" src="https://github.com/AsakaMath.png?size=160" alt="Author avatar">
+        <div>
+          <div class="profile-name"><a id="authorNameLink" class="author-link" href="../../authors/AsakaMath/AsakaMath.html">AsakaMath</a></div>
+          <div id="authorSub" class="profile-sub">AUTHOR · THE ARCHIVE</div>
+        </div>
+      </div>
+      <div class="profile-links" id="authorLinks"></div>
+      <div class="profile-note" id="authorBio">作者信息正在读取……</div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <a class="back" href="../../index.html">← Back to Archive</a>
+      <div class="date-now">PERSONAL KNOWLEDGE ARCHIVE</div>
+    </div>
+
+    <div class="article-wrap">
+      <header>
+        <div class="kicker">ACADEMIC REPORT · LOCAL INDEX THEORY</div>
+        <h1>Local index theory: from index to analytic torsion and eta invariant</h1>
+        <p class="dek">
+          这是一篇根据 2026 年 9 月 15 日学术报告整理的学习记录。报告以 local index theory 为主线，
+          从 Atiyah-Singer 指标定理出发，进一步介绍热核、McKean-Singer 公式、解析挠率（analytic torsion）
+          和 eta invariant，并把这些对象放回微分几何、拓扑和谱理论的共同框架中理解。
+        </p>
+        <div class="meta-line">
+          <span><a id="headerAuthorLink" class="author-link" href="../../authors/AsakaMath/AsakaMath.html">AsakaMath</a></span>
+          <span>·</span><span>2026.09.15</span>
+          <span>·</span><span class="pill">数学</span><span class="pill">微分几何</span><span class="pill">指标定理</span><span class="pill">解析挠率</span>
+        </div>
+      </header>
+
+      <figure class="hero">
+        <img src="assets/page-1.png" alt="Local index theory 学术报告首页照片">
+        <figcaption class="hero-caption">报告首页及现场拍摄记录。报告题目为 “Local index theory: from index to analytic torsion and eta invariant”。</figcaption>
+      </figure>
+
+      <article id="article">
+        <p class="lead">
+          这次报告对我来说最有价值的地方，不是记住某一个孤立的公式，而是看到几个原本分属不同课程的对象——
+          指标、Laplace 型算子、热核、解析挠率、eta invariant——实际上可以沿着同一条谱几何（spectral geometry）
+          的链条联系起来。下面按照报告中的主要顺序，把我听到、理解到的内容整理成一份学习笔记。
+        </p>
+
+        <h2 id="s1">一、报告背景：从 index 到 torsion 与 eta invariant</h2>
+        <p>
+          报告首页给出的题目是 <strong>Local index theory: from index to analytic torsion and eta invariant</strong>，
+          讲者为 Nankai University Chern Institute of Mathematics 的 Xiaonan Ma。报告内容从经典的 index theory 出发，
+          讨论它如何与 analytic torsion、eta invariant 这些更“谱论”的对象联系起来。
+        </p>
+        <p>
+          我理解这里的关键词是“局部”。Atiyah-Singer 指标定理最终给出的是一个整体性的拓扑量，但证明和进一步推广中，
+          又会不断出现曲率、联络、热核等局部微分几何对象。报告中的一条重要思想，就是观察这些局部数据经过积分或谱的操作之后，
+          如何恢复全局的不变量。
+        </p>
+        <div class="note">
+          <strong>我的理解：</strong>如果把“求 index”看成一个最终目标，那么 local index theory 更像是在追问：
+          <em>这个全局整数为什么能够由局部的几何/解析数据计算出来？</em> 而 analytic torsion 与 eta invariant 则是在这个框架中进一步出现的“二级谱不变量”。
+        </div>
+        <figure class="bookshot"><img src="assets/page-2.png" alt="报告内容照片：complex situation 与 arithmetic/asymptotic torsion"><figcaption>报告中对 complex situation、analytic torsion 以及 arithmetic/asymptotic torsion 的铺垫。</figcaption></figure>
+
+        <h2 id="s2">二、从解析挠率开始：Ray-Singer、Cheeger-Müller 与 Bismut-Zhang</h2>
+        <p>
+          报告中首先让我印象很深的是 analytic torsion。对一个紧致流形上的向量丛，Ray-Singer analytic torsion
+          用 Laplace 型算子的谱来定义一个数值不变量。报告给出的形式包含各阶微分形式空间上的算子行列式，例如可写成
+        </p>
+        <div class="equation">
+          \[
+          T(F)=\prod_{j=0}^{m}
+          \left(\det\left(D^2\big|_{\Omega^j}\right)\right)^{\frac{j(-1)^{j-1}}{2}}.
+          \]
+        </div>
+        <p>
+          这里真正值得注意的是：它不是简单地“数维数”，而是把整个 Laplacian 的谱编码进一个单独的量。换句话说，
+          这是一个典型的 spectral invariant。
+        </p>
+        <p>
+          报告随后提到了 Cheeger-Müller theorem，以及 Bismut-Zhang 的工作。对我来说，这一组结果揭示了一个很漂亮的桥梁：
+          一个最初从解析谱出发定义的对象，最终又能和更拓扑性的 Reidemeister torsion 联系起来。因此，解析和拓扑并不是两个平行的体系，
+          而是可能通过某个 invariant 相遇。
+        </p>
+        <div class="result">
+          <strong>我目前的理解：</strong> analytic torsion 可以看成“把谱信息压缩成一个全局不变量”，而 Cheeger-Müller / Bismut-Zhang 类型的结果说明，
+          这种看似纯粹解析的构造可以得到拓扑意义上的对应物。
+        </div>
+        <figure class="bookshot"><img src="assets/page-3.png" alt="Ray-Singer analytic torsion 与 analytic torsion on S1"><figcaption>报告中 Ray-Singer analytic torsion、Cheeger-Müller / Bismut-Zhang 以及 S¹ 上解析挠率的例子。</figcaption></figure>
+        <p>
+          报告还展示了 \(S^1=\mathbb R/\mathbb Z\) 上的一个具体计算，这让我意识到：在抽象定义之后，一个非常小的模型空间其实是理解 torsion 的重要入口。
+          之后如果继续学习，我会优先补这个例子的完整推导，而不是只记住最终公式。
+        </p>
+
+        <h2 id="s3">三、局部指标定理与热核：为什么指数能从局部信息中出现？</h2>
+        <p>
+          进入 local index theory 后，报告反复出现的对象是 heat kernel。对一个 Dirac 型算子 \(D\)，平方以后得到 Laplace 型算子 \(D^2\)，
+          而热核 \(e^{-tD^2}\) 可以理解为热方程对应的基本解。报告中的核心关系之一是 McKean-Singer formula：
+        </p>
+        <div class="equation">
+          \[
+          \operatorname{Ind}(D_+)=\operatorname{Tr}_s\!\left[e^{-tD^2}\right],
+          \qquad t>0,
+          \]
+        </div>
+        <p>
+          这里 \(\operatorname{Tr}_s\) 是 supertrace。它让我看到一个非常反直觉但重要的事实：左边是一个整数 index，右边却是一个依赖参数 \(t\) 的热核表达式。
+          这说明右侧的谱表达虽然看起来复杂，但其中的大量信息在 supertrace 后发生了消去，最后只留下 index。
+        </p>
+        <p>
+          报告还强调热核在 \(t\to0\) 时具有渐近展开。Minakshisundaram-Pleijel 类型的展开把
+          \(e^{-tD^2}(x,x)\) 写成一系列局部系数的幂级数形式；随后对这些系数积分，就能得到 index density。
+        </p>
+        <div class="equation">
+          \[
+          e^{-tD^2}(x,x)\sim\sum_j a_j(x)t^j,
+          \qquad t\to0.
+          \]
+        </div>
+        <p>
+          因此，我对 local index theorem 的直觉可以暂时概括成：<strong>先把全局问题放进热核，再观察短时间极限；短时间展开的系数是局部几何量，
+          但其积分却给出全局的 index。</strong>
+        </p>
+        <figure class="bookshot"><img src="assets/page-4.png" alt="McKean-Singer formula 与 heat kernel 报告页"><figcaption>McKean-Singer formula 与 heat kernel：报告将 index 与热核表示连接起来。</figcaption></figure>
+        <div class="note">
+          <strong>这里需要补的背景：</strong>完整理解这部分需要知道热方程、Laplace 算子、谱分解、supertrace，以及热核的小时间渐近展开。
+          目前这份记录只整理逻辑，不把未掌握的证明伪装成已经理解的证明。
+        </div>
+
+        <h2 id="s4">四、Atiyah-Singer 指标定理与 Dirac 算子</h2>
+        <p>
+          报告随后回到经典的 Atiyah-Singer index theorem。其核心形式可以写成：在适当的几何条件下，椭圆算子的解析指标等于一个由特征类构成的积分。
+          报告展示的 Dirac 型版本给出了类似
+        </p>
+        <div class="equation">
+          \[
+          \operatorname{Ind}(D_+)=\int_X \widehat{A}(TX)\,\operatorname{ch}(E).
+          \]
+        </div>
+        <p>
+          这里 \(\widehat A(TX)\) 与 Chern character \(\operatorname{ch}(E)\) 来自流形切丛以及向量丛的曲率数据。
+          因而又一次出现“局部几何量积分 = 全局 index”的结构。
+        </p>
+        <h3>Dirac 算子</h3>
+        <p>
+          报告用 spin manifold 上的 Clifford module 来介绍 Dirac operator。若 \(\{e_i\}\) 是局部正交标架，则可以看到类似
+        </p>
+        <div class="equation">
+          \[
+          D=\sum_i c(e_i)\nabla_{e_i},
+          \]
+        </div>
+        <p>
+          的表达式，其中 \(c(e_i)\) 表示 Clifford action。报告还提到 Lichnerowicz formula，把 \(D^2\) 与 Laplacian 以及 curvature term 联系起来：
+        </p>
+        <div class="equation">
+          \[
+          D^2=\Delta+\text{curvature term}.
+          \]
+        </div>
+        <p>
+          我觉得这个公式在整个报告中的地位很关键，因为它把“Dirac 算子的谱”与“流形上的曲率”放到了同一个公式里。
+        </p>
+        <figure class="bookshot"><img src="assets/page-7.png" alt="Atiyah-Singer index theorem 与 Dirac operator"><figcaption>报告中 Atiyah-Singer index theorem 与 Dirac operator 的介绍。</figcaption></figure>
+
+        <h2 id="s5">五、向量丛、Clifford 代数与几何背景</h2>
+        <p>
+          后面的基础介绍让我意识到，真正深入理解 local index theory，前面的微分几何基础其实非常重要。报告回顾了 vector bundle：
+          一个向量丛可以看成在流形每一点上附着一个向量空间，并且局部看起来像直积。
+        </p>
+        <div class="equation">
+          \[
+          E|_U\simeq U\times\mathbb R^q
+          \quad\text{或}\quad
+          E|_U\simeq U\times\mathbb C^q.
+          \]
+        </div>
+        <p>
+          报告用切丛作为一个自然例子：\(TS^n\) 在每个点上放置该点的切空间。对于我目前的学习阶段，这一部分最重要的不是记住定义，
+          而是建立这样的画面：后面所有的 differential operator、Clifford action、connection、curvature，都是“在这个随点变化的向量空间族上工作”。
+        </p>
+        <h3>Clifford algebra</h3>
+        <p>
+          报告还给出了 Clifford algebra 的基本关系。对 Euclidean vector space \((V,\langle\cdot,\cdot\rangle)\)，Clifford algebra 由
+        </p>
+        <div class="equation">
+          \[
+          u\cdot v+v\cdot u=-2\langle u,v\rangle
+          \]
+        </div>
+        <p>
+          生成。之后再引入 spinor representation，才能自然出现 Dirac operator。这也是为什么 Dirac operator 并不是一个凭空写出来的微分算子：
+          它背后有 Clifford representation 的代数结构。
+        </p>
+        <figure class="bookshot"><img src="assets/page-8.png" alt="vector bundle 与 manifold 介绍"><figcaption>报告中对 vector bundle 与 manifold 的基础回顾。</figcaption></figure>
+        <figure class="bookshot"><img src="assets/page-9.png" alt="Clifford algebra 与 Dirac operator"><figcaption>报告中的 Clifford algebra 与 \(\mathbb R^n\) 上 Dirac operator。</figcaption></figure>
+
+        <h2 id="s6">六、从有限维线性代数理解指标</h2>
+        <p>
+          我认为整场报告中对初学者最有帮助的一页，是最后出现的 finite-dimensional version。因为无限维的 Fredholm index 很抽象，
+          但在线性代数里其实已经出现了完全相同的结构。
+        </p>
+        <p>
+          对一个有限维线性映射 \(f:E\to F\)，index 定义为
+        </p>
+        <div class="equation">
+          \[
+          \operatorname{ind}(f)=\dim\ker(f)-\dim\operatorname{Coker}(f).
+          \]
+        </div>
+        <p>
+          由于有限维时 \(\dim\operatorname{Coker}(f)=\dim F-\dim\operatorname{Im}(f)\)，这个定义实际上就是秩-零化度关系的一种重写，
+          最终得到
+        </p>
+        <div class="result">
+          \[
+          \operatorname{ind}(f)=\dim E-\dim F.
+          \]
+        </div>
+        <p>
+          如果进一步假设 \(f\) 是 Hermitian vector space 上的自伴算子，那么报告指出可以把它的 eta invariant 理解成正、负特征值数量之间的符号差，
+          即某种 sign 型的谱信息。这让我第一次比较直观地看到：指数理论并不是只研究一个“抽象整数”，它本质上一直在追踪 kernel、cokernel 以及谱的正负结构。
+        </p>
+        <figure class="bookshot"><img src="assets/page-11.png" alt="有限维版本的 index 与 eta invariant"><figcaption>报告最后给出的 finite-dimensional version：把抽象 index 拉回线性代数。</figcaption></figure>
+
+        <h2 id="s7">七、我对整场报告的理解</h2>
+        <p>
+          如果把整场报告压缩成一条线，我目前会这样理解：
+        </p>
+        <div class="equation">
+          \[
+          \boxed{\text{局部几何}\;\longrightarrow\;\text{微分算子}\;\longrightarrow\;\text{谱/热核}\;\longrightarrow\;\text{全局不变量}}
+          \]
+        </div>
+        <p>
+          其中有几条互相交织的路线。第一条路线是 <strong>index theory</strong>：通过 elliptic operator 与 Dirac operator 得到 index，
+          再由 Atiyah-Singer 把它表达成特征类的积分。第二条路线是 <strong>heat kernel</strong>：通过 \(e^{-tD^2}\) 和短时间展开，
+          把谱对象转化成局部的微分几何密度。第三条路线是 <strong>analytic torsion / eta invariant</strong>：把更多的谱信息压缩成 secondary spectral invariants，
+          再研究它们与拓扑、不变量甚至 arithmetic geometry 的关系。
+        </p>
+        <p>
+          所以，我现在不会把 analytic torsion 单独理解成一个“很难的公式”，而更愿意把它看成一个例子：<strong>当 kernel 的维数不足以记录完整谱信息时，
+          可以利用 zeta regularization、determinant 等方式把剩余的谱结构继续压缩成新的全局量。</strong>
+        </p>
+        <figure class="bookshot"><img src="assets/page-10.png" alt="报告总结：square root of Laplacian 与 general context"><figcaption>报告中对 Laplacian、secondary spectral invariants 以及 general context 的总结。</figcaption></figure>
+
+        <h2 id="s8">八、目前留下的问题：下一步应该学什么？</h2>
+        <p>
+          这次报告也让我很明确地看到自己的知识缺口。要真正读懂相关论文，至少需要逐步补下面几个方向：
+        </p>
+        <ol>
+          <li><strong>微分几何：</strong>manifold、vector bundle、connection、curvature、differential forms，以及 characteristic classes。</li>
+          <li><strong>泛函分析：</strong>Hilbert space、unbounded operator、self-adjoint operator、compactness、Fredholm operator。</li>
+          <li><strong>椭圆型偏微分方程：</strong>elliptic operator、elliptic regularity、Sobolev spaces，以及 heat equation。</li>
+          <li><strong>谱理论：</strong>Laplacian、Dirac operator、spectral decomposition、zeta function 与 regularized determinant。</li>
+          <li><strong>指标理论本身：</strong>Atiyah-Singer index theorem、McKean-Singer formula，以及 local index theorem 的证明路线。</li>
+        </ol>
+        <div class="note">
+          <strong>个人学习记录：</strong>这篇网页不是对报告内容的逐页转录，而是按照 PPT 的主线重新组织后的学习笔记。对于我目前没有完全掌握的证明，
+          我只保留概念、公式和逻辑关系，不把推测写成已经证明的结论。
+
+          其实在后面还有来自中国科学技术大学的麻希南教授的关于非线性椭圆k-hessian方程解的凸性的报告，但我完全没理解，提前离场了，所以就不打算记录这个报告了（）
+        </div>
+
+        <div class="source-box">
+          <div class="k">Original Source</div>
+          <p>
+            本文根据 2026 年 9 月 15 日学术报告的现场 PPT 整理。报告题目：
+            <strong>Local index theory: from index to analytic torsion and eta invariant</strong>；报告人：Xiaonan Ma，
+            Chern Institute of Mathematics, Nankai University。
+          </p>
+          <a class="source-link" href="Local-index-theory-presentation.pdf" target="_blank" rel="noopener">↗ 查看报告 PPT 原件</a>
+          <div class="notice">
+            <strong>联系作者</strong><br>
+            本文为个人学习记录，如有错误、遗漏、公式问题或其他需要更正之处，请联系作者 <span id="noticeAuthor">AsakaMath</span>。<br>
+            GitHub：<a id="noticeGithub" href="https://github.com/DUTsaver" target="_blank" rel="noopener">https://github.com/DUTsaver</a>
+          </div>
+        </div>
+      </article>
+
+      <footer>
+        <span>© 2026 · <span id="footerAuthor">AsakaMath</span> / Personal Knowledge Archive</span>
+        <span>Built for GitHub Pages · Mathematics</span>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    // ==============================================================
+    // 自动读取作者页信息
+    // ==============================================================
+    const fallbackAuthor = {
+      name: ARTICLE_CONFIG.authorName,
+      avatar: `https://github.com/${ARTICLE_CONFIG.authorName}.png?size=160`,
+      bio: 'The Archive author',
+      github: `https://github.com/${ARTICLE_CONFIG.authorName}`,
+      email: '',
+      zhihu: ''
+    };
+
+    function metaFromDocument(doc, key) {
+      const el = doc.querySelector(`meta[name="${key}"]`);
+      return el ? el.getAttribute('content') : '';
+    }
+
+    function createProfileLink(label, href) {
+      if (!href) return null;
+      const a = document.createElement('a');
+      a.className = 'profile-link';
+      a.href = href;
+      a.textContent = label;
+      if (!href.startsWith('mailto:')) {
+        a.target = '_blank';
+        a.rel = 'noopener';
+      }
+      return a;
+    }
+
+    function setAuthor(author) {
+      document.getElementById('authorAvatar').src = author.avatar || fallbackAuthor.avatar;
+      document.getElementById('authorAvatar').alt = `${author.name} avatar`;
+      document.getElementById('authorNameLink').textContent = author.name;
+      document.getElementById('authorNameLink').href = ARTICLE_CONFIG.authorPagePath;
+      document.getElementById('headerAuthorLink').textContent = author.name;
+      document.getElementById('headerAuthorLink').href = ARTICLE_CONFIG.authorPagePath;
+      document.getElementById('authorBio').textContent = author.bio || fallbackAuthor.bio;
+      document.getElementById('noticeAuthor').textContent = author.name;
+      document.getElementById('footerAuthor').textContent = author.name;
+      document.getElementById('noticeGithub').href = author.github || fallbackAuthor.github;
+      document.getElementById('noticeGithub').textContent = author.github || fallbackAuthor.github;
+
+      const links = document.getElementById('authorLinks');
+      links.innerHTML = '';
+      const gh = createProfileLink('GH', author.github);
+      const mail = createProfileLink('MAIL', author.email ? `mailto:${author.email}` : '');
+      const zh = createProfileLink('ZH', author.zhihu);
+      if (gh) links.appendChild(gh);
+      if (mail) links.appendChild(mail);
+      if (zh) links.appendChild(zh);
+    }
+
+    async function loadAuthor() {
+      setAuthor(fallbackAuthor);
+      try {
+        const response = await fetch(ARTICLE_CONFIG.authorSourcePath, { cache: 'no-store' });
+        if (!response.ok) throw new Error(`Author page HTTP ${response.status}`);
+        const html = await response.text();
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        setAuthor({
+          name: metaFromDocument(doc, 'author-name') || fallbackAuthor.name,
+          avatar: metaFromDocument(doc, 'author-avatar') || fallbackAuthor.avatar,
+          bio: metaFromDocument(doc, 'author-bio') || fallbackAuthor.bio,
+          github: metaFromDocument(doc, 'author-github') || fallbackAuthor.github,
+          email: metaFromDocument(doc, 'author-email') || '',
+          zhihu: metaFromDocument(doc, 'author-zhihu') || ''
+        });
+      } catch (error) {
+        console.warn('Unable to read author profile automatically.', error);
+      }
+    }
+
+    // ==============================================================
+    // 目录自动高亮
+    // ==============================================================
+    const tocLinks = [...document.querySelectorAll('#toc a')];
+    const sections = [...document.querySelectorAll('article h2[id]')];
+
+    function updateScrollState() {
+      const offset = 150;
+      let active = sections[0]?.id;
+      for (const sec of sections) {
+        if (sec.getBoundingClientRect().top <= offset) active = sec.id;
+      }
+      tocLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === `#${active}`);
+      });
+    }
+
+    window.addEventListener('scroll', updateScrollState, { passive:true });
+    window.addEventListener('load', () => {
+      updateScrollState();
+      loadAuthor();
+    });
+  </script>
+</body>
+</html>
