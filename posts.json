@@ -1,5 +1,37 @@
 [
   {
+    "title": "【学术报告】Local index theory: from index to analytic torsion and eta invariant",
+    "date": "2026-09-15",
+    "category": "math",
+    "author": "AsakaMath",
+    "excerpt": "2026年9月15日，大连理工大学的一场学术报告介绍了局部指标理论（Local Index Theory），并以 Atiyah-Singer 指标定理、热核、解析挠率（analytic torsion）与 eta invariant 为主线，连接局部微分几何信息与全局拓扑/谱不变量。这篇学习记录按照报告的主要脉络整理我对相关概念的理解、公式和仍待补充的背景知识。",
+    "symbol": "Index → Torsion → η",
+    "cover": "Archives/局部指标理论：从指标到解析挠率与挠率不变量/assets/page-1.png",
+    "tags": [
+      [
+        "数学",
+        "math"
+      ],
+      [
+        "微分几何",
+        "math"
+      ],
+      [
+        "指标定理",
+        "math"
+      ],
+      [
+        "解析挠率",
+        "math"
+      ],
+      [
+        "学术报告",
+        "math"
+      ]
+    ],
+    "url": "Archives/局部指标理论：从指标到解析挠率与挠率不变量/从指标定理到解析挠率挠率不变量.html"
+  },
+  {
     "title": "【学术报告】An intermediate eigenvalue problem in electronic structure calculation",
     "date": "2026-09-11",
     "category": "math",
