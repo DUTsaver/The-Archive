@@ -1,5 +1,33 @@
 [
   {
+    "title": "拓扑学基础",
+    "date": "2026-09-16",
+    "category": "math",
+    "author": "AsakaMath",
+    "excerpt": "拓扑学基础的学习笔记，这是迈向微分几何的第一步",
+    "symbol": "Index → Torsion → η",
+    "cover": "Archives/拓扑学基础/assets/page-1.png",
+    "tags": [
+      [
+        "数学",
+        "math"
+      ],
+      [
+        "拓扑学",
+        "math"
+      ],
+      [
+        "点集拓扑",
+        "math"
+      ],
+      [
+        "代数拓扑",
+        "math"
+      ]
+    ],
+    "url": "Archives/拓扑学基础/topo.html"
+  },
+  {
     "title": "【学术报告】Local index theory: from index to analytic torsion and eta invariant",
     "date": "2026-09-15",
     "category": "math",

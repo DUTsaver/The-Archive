@@ -1,0 +1,19 @@
+# macOS system noise
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Icon files
+Icon?
+
+# Editors / OS
+*.swp
+*~
+.idea/
+.vscode/
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc

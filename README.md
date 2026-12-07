@@ -23,8 +23,17 @@
 
 ---
 
-## 说明：当发布学习记录或文章时使用html模板articale template.html文件来写作，所用所有资源做成文件夹放入Archives文件夹中。
-## 编辑author信息在author文件中新建ID
+## 维护指南（怎么发文章 / 怎么提交推送）
+
+当发布学习记录或文章时，使用根目录的 `article-template.html` 模板来写作，把一篇文章的全部资源放进 `Archives/` 下的一个文件夹中。
+作者信息在 `authors/` 目录下新建 ID。
+
+详细流程、文章规范和 Git 工作流请阅读 **[CONTRIBUTING.md](CONTRIBUTING.md)**。
+简单说就是三句话：
+
+1. 复制 `article-template.html` 到 `Archives/文章名/`，填好头部 meta 信息；
+2. 用 **GitHub Desktop** 提交改动并 **Push origin**；
+3. 推送后 GitHub Action 自动重建首页索引。
 
 ---
 
