@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="340" viewBox="0 0 680 340">
+  <rect width="680" height="340" fill="#f2eee6"/>
+
+  <!-- 1: square with edge labels -->
+  <g>
+    <rect x="40" y="110" width="120" height="120" fill="#fff" stroke="#2b2823" stroke-width="2.5"/>
+    <!-- top/bottom = a ; left/right = b -->
+    <text x="100" y="102" font-size="13" fill="#1e5fa8" text-anchor="middle" font-style="italic">a</text>
+    <text x="100" y="250" font-size="13" fill="#1e5fa8" text-anchor="middle" font-style="italic">a</text>
+    <text x="30" y="170" font-size="13" fill="#e67e22" text-anchor="middle" font-style="italic">b</text>
+    <text x="172" y="170" font-size="13" fill="#e67e22" text-anchor="middle" font-style="italic">b</text>
+    <text x="100" y="290" font-size="11.5" fill="#5d6d7e" text-anchor="middle" font-family="Heiti TC, sans-serif">① 正方形</text>
+  </g>
+
+  <!-- 2: cylinder -->
+  <g>
+    <ellipse cx="300" cy="118" rx="42" ry="12" fill="none" stroke="#1e5fa8" stroke-width="2.5"/>
+    <ellipse cx="300" cy="232" rx="42" ry="12" fill="none" stroke="#1e5fa8" stroke-width="2.5"/>
+    <line x1="258" y1="118" x2="258" y2="232" stroke="#1e5fa8" stroke-width="2.5"/>
+    <line x1="342" y1="118" x2="342" y2="232" stroke="#1e5fa8" stroke-width="2.5"/>
+    <text x="258" y="135" font-size="12" fill="#1e5fa8" text-anchor="middle" font-style="italic">a</text>
+    <text x="342" y="135" font-size="12" fill="#1e5fa8" text-anchor="middle" font-style="italic">a</text>
+    <text x="300" y="290" font-size="11.5" fill="#5d6d7e" text-anchor="middle" font-family="Heiti TC, sans-serif">② 粘合上下 → 圆柱</text>
+  </g>
+
+  <!-- 3: bend -->
+  <g>
+    <ellipse cx="460" cy="175" rx="55" ry="14" fill="none" stroke="#e67e22" stroke-width="2.5"/>
+    <path d="M 405 175 C 405 90, 515 90, 515 175" fill="none" stroke="#5d6d7e" stroke-width="2.5"/>
+    <text x="460" y="290" font-size="11.5" fill="#5d6d7e" text-anchor="middle" font-family="Heiti TC, sans-serif">③ 圆柱两端弯近</text>
+  </g>
+
+  <!-- 4: torus -->
+  <g>
+    <circle cx="610" cy="175" r="46" fill="none" stroke="#1e5fa8" stroke-width="6"/>
+    <circle cx="610" cy="175" r="20" fill="#f2eee6" stroke="#1e5fa8" stroke-width="6"/>
+    <text x="610" y="290" font-size="11.5" fill="#5d6d7e" text-anchor="middle" font-family="Heiti TC, sans-serif">④ 环面 T²</text>
+  </g>
+
+  <text x="340" y="40" font-size="13" fill="#5d6d7e" text-anchor="middle" font-family="Heiti TC, sans-serif">粘合语言：把线段、正方形的边按箭头方向粘起来 → 圆、圆柱、环面…</text>
+</svg>

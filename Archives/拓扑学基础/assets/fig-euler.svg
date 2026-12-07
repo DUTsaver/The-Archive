@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="300" viewBox="0 0 700 300">
+  <rect width="700" height="300" fill="#f2eee6"/>
+
+  <text x="118" y="60" font-size="14" font-weight="700" fill="#2b2823" text-anchor="middle" font-family="Songti SC, serif">四面体 ≅ S²</text>
+  <g transform="translate(0,6)"><line x1="118" y1="95" x2="68" y2="175" stroke="#2b2823" stroke-width="2.5"/><line x1="118" y1="95" x2="168" y2="175" stroke="#2b2823" stroke-width="2.5"/><line x1="118" y1="95" x2="118" y2="155" stroke="#2b2823" stroke-width="2.5"/><line x1="68" y1="175" x2="168" y2="175" stroke="#2b2823" stroke-width="2.5"/><line x1="68" y1="175" x2="118" y2="155" stroke="#2b2823" stroke-width="2.5"/><line x1="168" y1="175" x2="118" y2="155" stroke="#2b2823" stroke-width="2.5"/><circle cx="118" cy="95" r="3.5" fill="#2b2823"/><circle cx="68" cy="175" r="3.5" fill="#2b2823"/><circle cx="168" cy="175" r="3.5" fill="#2b2823"/><circle cx="118" cy="155" r="3.5" fill="#2b2823"/></g>
+  <text x="118" y="240" font-size="12" fill="#5d6d7e" text-anchor="middle" font-family="Heiti TC, sans-serif">V−E+F = 4−6+4 = 2</text>
+
+  <text x="330" y="60" font-size="14" font-weight="700" fill="#2b2823" text-anchor="middle" font-family="Songti SC, serif">立方体 ≅ S²</text>
+  <g transform="translate(264,65)"><polygon points="64,64 130,64 130,130 64,130" fill="none" stroke="#2b2823" stroke-width="2.5"/><polygon points="80,50 146,50 146,116 80,116" fill="none" stroke="#2b2823" stroke-width="2.5"/><polygon points="64,64 130,64 146,50 80,50" fill="none" stroke="#2b2823" stroke-width="2.5"/><polygon points="64,130 130,130 146,116 80,116" fill="none" stroke="#2b2823" stroke-width="2.5"/><polygon points="64,64 64,130 80,116 80,50" fill="none" stroke="#2b2823" stroke-width="2.5"/><polygon points="130,64 130,130 146,116 146,50" fill="none" stroke="#2b2823" stroke-width="2.5"/></g>
+  <text x="330" y="240" font-size="12" fill="#5d6d7e" text-anchor="middle" font-family="Heiti TC, sans-serif">V−E+F = 8−12+6 = 2</text>
+
+  <g>
+    <text x="540" y="60" font-size="14" font-weight="700" fill="#2b2823" text-anchor="middle" font-family="Songti SC, serif">环面 T²</text>
+    <circle cx="540" cy="165" r="48" fill="none" stroke="#1e5fa8" stroke-width="5"/>
+    <circle cx="540" cy="165" r="20" fill="#f2eee6" stroke="#1e5fa8" stroke-width="5"/>
+    <text x="540" y="240" font-size="12" fill="#5d6d7e" text-anchor="middle" font-family="Heiti TC, sans-serif">χ = 0 ≠ 2 ⇒ T² ≇ S²</text>
+  </g>
+
+  <text x="350" y="288" font-size="12" fill="#5d6d7e" text-anchor="middle" font-family="Heiti TC, sans-serif">不同剖分、相同 χ —— 这就是拓扑不变量的力量</text>
+</svg>
