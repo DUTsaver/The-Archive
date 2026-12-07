@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!--=== Article metadata: GitHub Action reads these fields to update index ===-->
+  <meta name="article-title" content="拓扑学基础">
+  <meta name="article-date" content="2026-09-16">
+  <meta name="article-category" content="math">
+  <meta name="article-author" content="AsakaMath">
+  <meta name="article-excerpt" content="拓扑学基础的学习笔记，这是迈向微分几何的第一步">
+  <meta name="article-tag" content="数学">
+  <meta name="article-tag" content="拓扑学">
+  <meta name="article-tag" content="点集拓扑">
+  <meta name="article-tag" content="代数拓扑">
+  <meta name="article-symbol" content="Index → Torsion → η">
+  <meta name="article-cover" content="assets/page-1.png">
+
+  <meta name="description" content="拓扑学是几何图形的一种特殊几何性质，它具有很强的几何直观，是一种整体性质。">
+  <meta name="author" content="AsakaMath">
+  <title>拓扑学基础学习记录</title>
+
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <style>
+    :root{--bg:#f2eee6;--paper:#fffdf8;--paper-2:#f9f6ef;--ink:#171717;--muted:#777269;--soft:#9b958b;--line:rgba(23,23,23,.11);--accent:#8c2d40;--sidebar:260px;--shadow:0 20px 60px rgba(45,38,28,.10)}
+    *{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:28px}
+    body{margin:0;color:var(--ink);background:radial-gradient(circle at 82% 8%,rgba(140,45,64,.055),transparent 26%),radial-gradient(circle at 18% 48%,rgba(42,64,89,.035),transparent 25%),var(--bg);font-family:'Noto Sans SC',system-ui,sans-serif;overflow-x:hidden}
+    body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;z-index:50;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+    a{color:inherit;text-decoration:none}img{max-width:100%}
+    aside{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar);padding:28px 22px 24px;border-right:1px solid var(--line);background:rgba(242,238,230,.90);backdrop-filter:blur(18px);z-index:20;display:flex;flex-direction:column}
+    .eyebrow{font:700 10px/1 Space Mono,monospace;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}.brand{margin:10px 0 26px;font:700 31px/1 'Cormorant Garamond',serif;letter-spacing:-.03em}.toc-label{font:700 9px Space Mono,monospace;letter-spacing:.15em;color:var(--soft);text-transform:uppercase;margin:0 0 10px 12px}.toc{display:grid;gap:3px;overflow:auto;padding-right:3px}.toc a{display:block;padding:8px 10px;border-radius:10px;font-size:11px;line-height:1.45;color:#5b564f;transition:.2s}.toc a:hover{background:rgba(255,255,255,.55);color:var(--ink)}.toc a.active{background:var(--ink);color:#fff}
+    .profile{margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}.profile-row{display:flex;align-items:center;gap:11px}.avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.9);box-shadow:0 4px 12px rgba(0,0,0,.1);background:#ddd6ca}.profile-name{font-weight:700;font-size:14px}.profile-sub{margin-top:2px;color:var(--muted);font:9px Space Mono,monospace}.author-link{color:var(--ink);font-weight:700;border-bottom:1px solid rgba(23,23,23,.14)}.author-link:hover{color:var(--accent);border-color:var(--accent)}.profile-links{display:flex;gap:7px;margin-top:10px}.profile-link{display:flex;align-items:center;justify-content:center;min-width:31px;height:31px;padding:0 9px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.42);font:700 9px Space Mono,monospace;transition:.2s}.profile-link:hover{transform:translateY(-2px);background:#fff}.profile-note{margin-top:10px;color:var(--soft);font-size:9px;line-height:1.65}
+    main{margin-left:var(--sidebar);padding:24px 46px 80px}.topbar{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line);color:var(--muted)}.back{font:700 9px Space Mono,monospace;letter-spacing:.08em;text-transform:uppercase}.back:hover{color:var(--ink)}.date-now{font:700 9px Space Mono,monospace;white-space:nowrap}.article-wrap{max-width:none;margin:0 auto}header{padding:64px 0 30px;max-width:1200px}.kicker{font:700 10px Space Mono,monospace;letter-spacing:.16em;color:var(--accent);text-transform:uppercase}h1{margin:13px 0 15px;font:600 clamp(52px,6.4vw,92px)/.92 'Cormorant Garamond',serif;letter-spacing:-.045em;max-width:1100px}.dek{margin:0;max-width:980px;color:#625d55;font-size:15px;line-height:1.95}.meta-line{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:20px;color:var(--muted);font:9px Space Mono,monospace}.pill{padding:5px 8px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.48)}
+    .hero{margin:8px 0 42px;background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}.hero img{display:block;width:100%;max-height:560px;object-fit:cover}.hero-caption{padding:13px 16px;color:var(--soft);font-size:10px;line-height:1.7;border-top:1px solid var(--line)}
+    .article-grid{display:block}article{background:rgba(255,253,248,.72);border:1px solid var(--line);border-radius:22px;padding:36px 44px 46px;box-shadow:0 3px 0 rgba(23,23,23,.018)}.lead{font-size:17px;line-height:2.05;color:#393630}article h2{scroll-margin-top:22px;margin:48px 0 18px;padding-top:22px;border-top:1px solid var(--line);font:700 27px/1.2 'Cormorant Garamond',serif;letter-spacing:-.01em}article h3{margin:31px 0 12px;font:700 17px/1.35 'Noto Sans SC',sans-serif}article p{margin:13px 0;font-size:14px;line-height:2.02;color:#454039}article strong{color:#2b2823}article ul,article ol{color:#454039;font-size:14px;line-height:2.0}article li{margin:5px 0}.equation{margin:22px 0;padding:16px 14px;border:1px solid rgba(23,23,23,.08);border-left:3px solid rgba(140,45,64,.48);border-radius:12px;background:#fbf8f1;overflow:auto;text-align:center}.note{padding:15px 16px;margin:18px 0;border-left:3px solid var(--accent);background:rgba(140,45,64,.035);border-radius:0 12px 12px 0;color:#5f584f}.result{padding:15px 16px;margin:18px 0;background:rgba(222,223,240,.34);border:1px solid rgba(23,23,23,.08);border-radius:12px}.quote{margin:22px 0;padding:12px 18px;border-left:2px solid #aaa197;color:#696359;font-style:italic}.bookshot{margin:24px auto;max-width:860px;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 10px 28px rgba(45,38,28,.08)}.bookshot img{display:block;width:100%}.bookshot figcaption{padding:10px 13px;font-size:10px;color:var(--soft);line-height:1.7}.source-box{margin-top:32px;padding:22px 24px;border:1px solid var(--line);border-radius:18px;background:rgba(255,253,248,.84)}.source-box .k{font:700 9px Space Mono,monospace;letter-spacing:.13em;color:var(--soft);text-transform:uppercase}.source-box p{margin:8px 0 0;font-size:11px;line-height:1.8;color:var(--muted)}.source-link{display:inline-flex;margin-top:10px;padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:10px;transition:.2s}.source-link:hover{transform:translateY(-2px)}.notice{margin-top:12px;padding:14px;border-radius:12px;background:rgba(140,45,64,.045);color:#6f514f;font-size:10px;line-height:1.75}footer{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;color:var(--soft);font-size:9px}
+    @media (max-width:1000px){:root{--sidebar:220px}main{padding-left:30px;padding-right:28px}}
+    @media (max-width:740px){aside{position:sticky;top:0;bottom:auto;width:100%;height:auto;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);flex-direction:row;align-items:center;gap:10px}.eyebrow,.brand,.toc-label,.profile{display:none}.toc{display:flex;gap:4px;overflow:auto;width:100%}.toc a{white-space:nowrap;padding:7px 9px}main{margin-left:0;padding:14px 12px 50px}.topbar{padding-bottom:11px}.date-now{display:none}header{padding:36px 0 24px}h1{font-size:54px}.dek{font-size:12px}.hero{border-radius:17px;margin-bottom:24px}.hero img{max-height:300px}article{padding:24px 20px 32px;border-radius:17px}article h2{font-size:24px;margin-top:38px}article p{font-size:13px;line-height:1.95}.equation{font-size:13px;padding:13px 8px}footer{flex-direction:column}}
+  </style>
+</head>
+<body>
+
+  <!-- ================================================================
+       [作者设置]
+       这里只改 authorName 和作者页路径即可。
+       本文所在结构建议：
+       Archives/文章文件夹/local-index-theory.html
+       作者页：authors/AsakaMath/AsakaMath.html
+       所以这里使用 ../../authors/AsakaMath/AsakaMath.html
+       ================================================================ -->
+  <script>
+    const ARTICLE_CONFIG = {
+      authorName: "AsakaMath",
+      authorPagePath: "../../authors/AsakaMath/AsakaMath.html",
+      authorSourcePath: "../../authors/AsakaMath/AsakaMath.html"
+    };
+  </script>
+
+  <aside>
+    <div class="eyebrow">Article / Mathematics</div>
+    <div class="brand">notebook.</div>
+    <div class="toc-label">Contents</div>
+
+    <!-- [目录] href 与正文 h2 的 id 一一对应 -->
+    <nav class="toc" id="toc">
+      <a href="#s1">一 · 拓扑空间与开集</a>
+      <a href="#s2">二 · 连续映射与同胚</a>
+      <a href="#s3">三 · 紧致性与连通性</a>
+      <a href="#s4">四 · 分离定理与商空间</a>
+      <a href="#s5">五 · 代数拓扑初步</a>
+    </nav>
+
+    <!-- [作者信息] 自动从作者页 meta 标签读取 -->
+    <div class="profile" id="authorProfile">
+      <div class="profile-row">
+        <img id="authorAvatar" class="avatar" src="https://github.com/AsakaMath.png?size=160" alt="Author avatar">
+        <div>
+          <div class="profile-name"><a id="authorNameLink" class="author-link" href="../../authors/AsakaMath/AsakaMath.html">AsakaMath</a></div>
+          <div id="authorSub" class="profile-sub">AUTHOR · THE ARCHIVE</div>
+        </div>
+      </div>
+      <div class="profile-links" id="authorLinks"></div>
+      <div class="profile-note" id="authorBio">作者信息正在读取……</div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <a class="back" href="../../index.html">← Back to Archive</a>
+      <div class="date-now">PERSONAL KNOWLEDGE ARCHIVE</div>
+    </div>
+
+    <div class="article-wrap">
+      <header>
+        <div class="kicker">Basic Topo Note</div>
+        <h1>拓扑学基础学习记录</h1>
+        <p class="dek">
+          这是一篇拓扑学基础的学习记录，拓扑学基础包括点集拓扑和部分代数拓扑，它是一门本科课程，是学习微分流形的前置课程，也是未来进一步学习黎曼流形，黎曼曲面，复几何的基础
+        </p>
+        <div class="meta-line">
+          <span><a id="headerAuthorLink" class="author-link" href="../../authors/AsakaMath/AsakaMath.html">AsakaMath</a></span>
+          <span>·</span><span>2026.09.15</span>
+          <span>·</span><span class="pill">数学</span><span class="pill">拓扑学</span><span class="pill">点集拓扑</span><span class="pill">代数拓扑</span>
+        </div>
+      </header>
+
+      <figure class="hero">
+        <img src="assets/page-1.png" alt="拓扑的背景">
+        <figcaption class="hero-caption">“什么拓扑学？”</figcaption>
+      </figure>
+
+      <article id="article">
+        <p class="lead">
+          最早的拓扑学由一笔画问题和七桥问题是人们开始注意到通常的几何方法在一笔画问题上是没有用的，因为“图形能否一笔画成”和图形中线段的长度，形状等几何概念没有关系，要紧的是线段的数目和它们的连接关系。也就是说关键是图形的整体结构。
+
+          1852年，F.Guthrie提出了四色问题，这同样是一种和度量与形状无关的问题，关键是区域的个数和他们的相邻关系。
+
+          七桥问题和其他类似性质的问题，使得Eular和他那个时代的其他数学家开始认识到，存在某种新的几何性质，它们与欧氏几何中研究的几何性质完全不同，这种认识是拓扑学产生的背景。
+        </p>
+
+        <h2 id="s1">一、拓扑空间与开集</h2>
+        <p>
+          在实分析里，"开集"被定义为"每个点都有一个完全包含在内的小邻域"——可这个定义其实依赖距离。如果一个空间没有距离呢？比如离散的点集、或代数簇这种代数对象，又或者无穷维的函数空间？
+        </p>
+        <p>
+        20 世纪初，Hausdorff、Kuratowski 把"开集"本身作为原始概念提出来——拓扑成为脱离距离的"位置感"几何。一个空间是什么，
+        由"哪些子集是开的"决定。从这一刻起，几何学摆脱了对度量的依赖，<strong>代数几何得以借用拓扑的语言讲述多项式零点的几何——这就是 Zariski 拓扑</strong>。
+        </p>
+        <h3>1.1 拓扑空间的定义</h3>
+        <p>
+          设\(X\)是一个非空集合，记\(2^X\)为\(X\)的<strong>幂集</strong>，即以\(X\)的所有子集为成员的集合（包含空集和\(X\)本身）
+        </p>
+        <div class="note">
+          <strong>定义 1.1 拓扑（Topology）</strong>
+                  <p>
+            设 \(X\) 是非空集合。\(X\) 上的
+            <strong>拓扑</strong> 是 \(X\) 的一族子集
+            \(\tau \subseteq \mathcal{P}(X)\)，
+            称其元素为 <em>开集</em>，并满足三条公理：
+        </p>
+
+        <ol class="axiom-list">
+
+            <li>
+                <span class="axiom-label">(O1)</span>
+                \(\varnothing \in \tau,\quad X \in \tau\)
+                （空集与全集都开）；
+            </li>
+
+            <li>
+                <span class="axiom-label">(O2)</span>
+                任意有限交：若
+                \(U_1,\ldots,U_n \in \tau\)，
+                则
+                \(\displaystyle\bigcap_{i=1}^{n} U_i \in \tau\)；
+            </li>
+
+            <li>
+                <span class="axiom-label">(O3)</span>
+                任意并：若
+                \(\{U_\alpha\}_{\alpha\in A}\subseteq\tau\)
+                （指标集 \(A\) 可任意大），则
+                \(\displaystyle\bigcup_{\alpha\in A}U_\alpha\in\tau\)。
+            </li>
+
+        </ol>
+
+        <p>
+            \((X,\tau)\) 称为 <strong>拓扑空间</strong>，
+            简记 \(X\)。
+        </p>
+
+    </div>
+
+    <p class="topology-note">
+        三条公理的 <em>不对称很关键</em>：
+        交是<strong>有限的</strong>，并是<strong>任意的</strong>。
+        原因来自实数：开区间的任意并仍开
+        （如 \(\displaystyle\bigcup_n(-n,n)=\mathbb{R}\)），
+        但无穷个开区间的交可能缩为闭集
+        （如 \(\displaystyle\bigcap_n(-1/n,1/n)=\{0\}\)）。
+    </p>
+
+    <h3>1.2 拓扑空间的例子</h3>
+    <!-- Example 2.1 -->
+<div class="example-box">
+
+    <div class="example-label">
+      例 1.2.1
+    </div>
+
+    <p class="example-title">
+        例1：离散拓扑（Discrete Topology）
+    </p>
+
+    <p>
+        \(\tau=\mathcal{P}(X)\)，即每个子集都是开集。
+        任意函数 \(f:X\to Y\) 都连续；最“细”的拓扑。
+    </p>
+
+</div>
+
+
+<!-- Example 2.2 -->
+<div class="example-box">
+
+    <div class="example-label">
+      例 1.2.2
+    </div>
+
+    <p class="example-title">
+        例2：平凡拓扑（Indiscrete / Trivial Topology）
+    </p>
+
+    <p>
+        \(\tau=\{\varnothing,X\}\)，只有空集与全集开。
+        所有点“无法分辨”；最“粗”的拓扑。
+    </p>
+
+</div>
+
+
+<!-- Example 2.3 -->
+<div class="example-box">
+
+    <div class="example-label">
+      例 1.2.3
+    </div>
+
+    <p class="example-title">
+        例3：余有限拓扑（Cofinite Topology）
+    </p>
+
+    <p>
+        \[
+        \tau
+        =
+        \{\varnothing\}
+        \cup
+        \{U\subseteq X:X\setminus U\text{ 有限}\}.
+        \]
+        开集 = 空集，或补集有限。
+        验证：有限交 \(\Rightarrow\) 补集是有限并 \(\Rightarrow\) 仍有限；
+        任意并 \(\Rightarrow\) 补集是有限的交 \(\Rightarrow\) 有限。
+    </p>
+
+    <p>
+        这正是 \(\mathbb{A}^1\) 上的
+        <strong>Zariski 拓扑</strong>：
+        闭集 = 多项式的零点 = 有限点集。
+    </p>
+
+</div>
+
+
+<!-- Example 2.4 -->
+<div class="example-box">
+
+    <div class="example-label">
+      例 1.2.4
+    </div>
+
+    <p class="example-title">
+        例4：欧氏拓扑（Euclidean Topology）
+    </p>
+
+    <p>
+        在 \(\mathbb{R}^n\) 上，称 \(U\) 开
+        \(\Longleftrightarrow\)
+        对每个 \(\mathbf{x}\in U\) 存在
+        \(\varepsilon>0\) 使开球
+        \(B(\mathbf{x},\varepsilon)\subseteq U\)。
+        这是熟悉的“分析拓扑”。
+    </p>
+
+</div>
+        </div>
+
+    
+
+
+
+    
+
+       
+        <div class="note">
+          <strong>拓扑学基础学习记录：</strong>参考教材为《基础拓扑学讲义》尤承业，《拓扑学》James R. Munkres著，熊金城 译
+        </div>
+
+        <div class="source-box">
+          <div class="k">Original Source</div>
+          <p>
+            文章参考了网页 https://zartbot.github.io/algebra_geometry_tutorials/index.html 中拓扑学基础的部分
+          </p>
+          <a class="source-link" href="https://zartbot.github.io/algebra_geometry_tutorials/stage3/00_topological_spaces.html" target="_blank" rel="noopener">↗ 查看page页面</a>
+          <div class="notice">
+            <strong>联系作者</strong><br>
+            本文为个人学习记录，如有错误、遗漏、公式问题或其他需要更正之处，请联系作者 <span id="noticeAuthor">AsakaMath</span>。<br>
+            GitHub：<a id="noticeGithub" href="https://github.com/DUTsaver" target="_blank" rel="noopener">https://github.com/DUTsaver</a>
+          </div>
+        </div>
+      </article>
+
+      <footer>
+        <span>© 2026 · <span id="footerAuthor">AsakaMath</span> / Personal Knowledge Archive</span>
+        <span>Built for GitHub Pages · Mathematics</span>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    // ==============================================================
+    // 自动读取作者页信息
+    // ==============================================================
+    const fallbackAuthor = {
+      name: ARTICLE_CONFIG.authorName,
+      avatar: `https://github.com/${ARTICLE_CONFIG.authorName}.png?size=160`,
+      bio: 'The Archive author',
+      github: `https://github.com/${ARTICLE_CONFIG.authorName}`,
+      email: '',
+      zhihu: ''
+    };
+
+    function metaFromDocument(doc, key) {
+      const el = doc.querySelector(`meta[name="${key}"]`);
+      return el ? el.getAttribute('content') : '';
+    }
+
+    function createProfileLink(label, href) {
+      if (!href) return null;
+      const a = document.createElement('a');
+      a.className = 'profile-link';
+      a.href = href;
+      a.textContent = label;
+      if (!href.startsWith('mailto:')) {
+        a.target = '_blank';
+        a.rel = 'noopener';
+      }
+      return a;
+    }
+
+    function setAuthor(author) {
+      document.getElementById('authorAvatar').src = author.avatar || fallbackAuthor.avatar;
+      document.getElementById('authorAvatar').alt = `${author.name} avatar`;
+      document.getElementById('authorNameLink').textContent = author.name;
+      document.getElementById('authorNameLink').href = ARTICLE_CONFIG.authorPagePath;
+      document.getElementById('headerAuthorLink').textContent = author.name;
+      document.getElementById('headerAuthorLink').href = ARTICLE_CONFIG.authorPagePath;
+      document.getElementById('authorBio').textContent = author.bio || fallbackAuthor.bio;
+      document.getElementById('noticeAuthor').textContent = author.name;
+      document.getElementById('footerAuthor').textContent = author.name;
+      document.getElementById('noticeGithub').href = author.github || fallbackAuthor.github;
+      document.getElementById('noticeGithub').textContent = author.github || fallbackAuthor.github;
+
+      const links = document.getElementById('authorLinks');
+      links.innerHTML = '';
+      const gh = createProfileLink('GH', author.github);
+      const mail = createProfileLink('MAIL', author.email ? `mailto:${author.email}` : '');
+      const zh = createProfileLink('ZH', author.zhihu);
+      if (gh) links.appendChild(gh);
+      if (mail) links.appendChild(mail);
+      if (zh) links.appendChild(zh);
+    }
+
+    async function loadAuthor() {
+      setAuthor(fallbackAuthor);
+      try {
+        const response = await fetch(ARTICLE_CONFIG.authorSourcePath, { cache: 'no-store' });
+        if (!response.ok) throw new Error(`Author page HTTP ${response.status}`);
+        const html = await response.text();
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        setAuthor({
+          name: metaFromDocument(doc, 'author-name') || fallbackAuthor.name,
+          avatar: metaFromDocument(doc, 'author-avatar') || fallbackAuthor.avatar,
+          bio: metaFromDocument(doc, 'author-bio') || fallbackAuthor.bio,
+          github: metaFromDocument(doc, 'author-github') || fallbackAuthor.github,
+          email: metaFromDocument(doc, 'author-email') || '',
+          zhihu: metaFromDocument(doc, 'author-zhihu') || ''
+        });
+      } catch (error) {
+        console.warn('Unable to read author profile automatically.', error);
+      }
+    }
+
+    // ==============================================================
+    // 目录自动高亮
+    // ==============================================================
+    const tocLinks = [...document.querySelectorAll('#toc a')];
+    const sections = [...document.querySelectorAll('article h2[id]')];
+
+    function updateScrollState() {
+      const offset = 150;
+      let active = sections[0]?.id;
+      for (const sec of sections) {
+        if (sec.getBoundingClientRect().top <= offset) active = sec.id;
+      }
+      tocLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === `#${active}`);
+      });
+    }
+
+    window.addEventListener('scroll', updateScrollState, { passive:true });
+    window.addEventListener('load', () => {
+      updateScrollState();
+      loadAuthor();
+    });
+  </script>
+</body>
+</html>
