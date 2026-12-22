@@ -1,5 +1,37 @@
 [
   {
+    "title": "一些数学短期课程推荐",
+    "date": "2026-12-22",
+    "category": "math",
+    "author": "AsakaMath",
+    "excerpt": "推荐四个值得参加的数学短期课程：上海交通大学的AI for Mathematics（AI4MATH）、中国科学技术大学的计算机图形学前沿暑期课程，以及北京大学的代数数论与微分几何两场暑期学校。",
+    "symbol": "✦",
+    "cover": "",
+    "tags": [
+      [
+        "数学",
+        "math"
+      ],
+      [
+        "AI for Mathematics",
+        "math"
+      ],
+      [
+        "计算机图形学",
+        "math"
+      ],
+      [
+        "代数数论",
+        "math"
+      ],
+      [
+        "微分几何",
+        "math"
+      ]
+    ],
+    "url": "Archives/一些数学短期课程推荐/一些数学短期课程推荐.html"
+  },
+  {
     "title": "拓扑学基础",
     "date": "2026-09-16",
     "category": "math",

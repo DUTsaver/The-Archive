@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!--=== Article metadata: GitHub Action reads these fields to update index ===-->
+  <meta name="article-title" content="一些数学短期课程推荐">
+  <meta name="article-date" content="2026-12-22">
+  <meta name="article-category" content="math">
+  <meta name="article-author" content="AsakaMath">
+  <meta name="article-excerpt" content="推荐四个值得参加的数学短期课程：上海交通大学的AI for Mathematics（AI4MATH）、中国科学技术大学的计算机图形学前沿暑期课程，以及北京大学的代数数论与微分几何两场暑期学校。">
+  <meta name="article-tag" content="数学">
+  <meta name="article-tag" content="AI for Mathematics">
+  <meta name="article-tag" content="计算机图形学">
+  <meta name="article-tag" content="代数数论">
+  <meta name="article-tag" content="微分几何">
+  <meta name="article-symbol" content="✦">
+  <meta name="description" content="面向数学与相关交叉领域的短期课程推荐，包括上交AI4MATH、中科大图形学前沿、北大代数数论与微分几何暑期学校。">
+  <meta name="author" content="AsakaMath">
+  <title>一些数学短期课程推荐</title>
+
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <style>
+    :root{--bg:#f2eee6;--paper:#fffdf8;--paper-2:#f9f6ef;--ink:#171717;--muted:#777269;--soft:#9b958b;--line:rgba(23,23,23,.11);--accent:#8c2d40;--sidebar:260px;--shadow:0 20px 60px rgba(45,38,28,.10)}
+    *{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:28px}
+    body{margin:0;color:var(--ink);background:radial-gradient(circle at 82% 8%,rgba(140,45,64,.055),transparent 26%),radial-gradient(circle at 18% 48%,rgba(42,64,89,.035),transparent 25%),var(--bg);font-family:'Noto Sans SC',system-ui,sans-serif;overflow-x:hidden}
+    body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;z-index:50;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+    a{color:inherit;text-decoration:none}img{max-width:100%}
+    aside{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar);padding:28px 22px 24px;border-right:1px solid var(--line);background:rgba(242,238,230,.90);backdrop-filter:blur(18px);z-index:20;display:flex;flex-direction:column}
+    .eyebrow{font:700 10px/1 Space Mono,monospace;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}.brand{margin:10px 0 26px;font:700 31px/1 'Cormorant Garamond',serif;letter-spacing:-.03em}.toc-label{font:700 9px Space Mono,monospace;letter-spacing:.15em;color:var(--soft);text-transform:uppercase;margin:0 0 10px 12px}.toc{display:grid;gap:3px;overflow:auto;padding-right:3px}.toc a{display:block;padding:8px 10px;border-radius:10px;font-size:11px;line-height:1.45;color:#5b564f;transition:.2s}.toc a:hover{background:rgba(255,255,255,.55);color:var(--ink)}.toc a.active{background:var(--ink);color:#fff}
+    .profile{margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}.profile-row{display:flex;align-items:center;gap:11px}.avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.9);box-shadow:0 4px 12px rgba(0,0,0,.1);background:#ddd6ca}.profile-name{font-weight:700;font-size:14px}.profile-sub{margin-top:2px;color:var(--muted);font:9px Space Mono,monospace}.author-link{color:var(--ink);font-weight:700;border-bottom:1px solid rgba(23,23,23,.14)}.author-link:hover{color:var(--accent);border-color:var(--accent)}.profile-links{display:flex;gap:7px;margin-top:10px}.profile-link{display:flex;align-items:center;justify-content:center;min-width:31px;height:31px;padding:0 9px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.42);font:700 9px Space Mono,monospace;transition:.2s}.profile-link:hover{transform:translateY(-2px);background:#fff}.profile-note{margin-top:10px;color:var(--soft);font-size:9px;line-height:1.65}
+    main{margin-left:var(--sidebar);padding:24px 46px 80px}.topbar{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line);color:var(--muted)}.back{font:700 9px Space Mono,monospace;letter-spacing:.08em;text-transform:uppercase}.back:hover{color:var(--ink)}.date-now{font:700 9px Space Mono,monospace;white-space:nowrap}.article-wrap{max-width:none;margin:0 auto}header{padding:64px 0 30px;max-width:1200px}.kicker{font:700 10px Space Mono,monospace;letter-spacing:.16em;color:var(--accent);text-transform:uppercase}h1{margin:13px 0 15px;font:600 clamp(52px,6.4vw,92px)/.92 'Cormorant Garamond',serif;letter-spacing:-.045em;max-width:1100px}.dek{margin:0;max-width:980px;color:#625d55;font-size:15px;line-height:1.95}.meta-line{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:20px;color:var(--muted);font:9px Space Mono,monospace}.pill{padding:5px 8px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.48)}
+    .hero{margin:8px 0 42px;background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}.hero img{display:block;width:100%;max-height:560px;object-fit:cover}.hero-caption{padding:13px 16px;color:var(--soft);font-size:10px;line-height:1.7;border-top:1px solid var(--line)}
+    .article-grid{display:block}article{background:rgba(255,253,248,.72);border:1px solid var(--line);border-radius:22px;padding:36px 44px 46px;box-shadow:0 3px 0 rgba(23,23,23,.018)}.lead{font-size:17px;line-height:2.05;color:#393630}article h2{scroll-margin-top:22px;margin:48px 0 18px;padding-top:22px;border-top:1px solid var(--line);font:700 27px/1.2 'Cormorant Garamond',serif;letter-spacing:-.01em}article h3{margin:31px 0 12px;font:700 17px/1.35 'Noto Sans SC',sans-serif}article p{margin:13px 0;font-size:14px;line-height:2.02;color:#454039}article strong{color:#2b2823}article ul,article ol{color:#454039;font-size:14px;line-height:2.0}article li{margin:5px 0}.equation{margin:22px 0;padding:16px 14px;border:1px solid rgba(23,23,23,.08);border-left:3px solid rgba(140,45,64,.48);border-radius:12px;background:#fbf8f1;overflow:auto;text-align:center}.note{padding:15px 16px;margin:18px 0;border-left:3px solid var(--accent);background:rgba(140,45,64,.035);border-radius:0 12px 12px 0;color:#5f584f}.result{padding:15px 16px;margin:18px 0;background:rgba(222,223,240,.34);border:1px solid rgba(23,23,23,.08);border-radius:12px}.quote{margin:22px 0;padding:12px 18px;border-left:2px solid #aaa197;color:#696359;font-style:italic}.bookshot{margin:24px auto;max-width:860px;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 10px 28px rgba(45,38,28,.08)}.bookshot img{display:block;width:100%}.bookshot figcaption{padding:10px 13px;font-size:10px;color:var(--soft);line-height:1.7}.topo-fig{margin:26px 0;max-width:920px;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 12px 30px rgba(45,38,28,.08)}.topo-fig img{display:block;width:100%;height:auto;background:var(--bg)}.topo-fig figcaption{padding:11px 14px;font-size:10px;color:var(--soft);line-height:1.7;border-top:1px solid var(--line)}.topo-fig{clear:both}.source-box{margin-top:32px;padding:22px 24px;border:1px solid var(--line);border-radius:14px;background:var(--paper-2)}.source-box p{margin:8px 0 0;font-size:11px;line-height:1.8;color:var(--muted)}.source-link{display:inline-flex;margin-top:10px;padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:10px;transition:.2s}.source-link:hover{transform:translateY(-2px)}.notice{margin-top:12px;padding:14px;border-radius:12px;background:rgba(140,45,64,.045);color:#6f514f;font-size:10px;line-height:1.75}footer{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;color:var(--soft);font-size:9px}
+    .source-box .k{font:700 10px/1 Space Mono,monospace;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+    @media (max-width:1000px){:root{--sidebar:220px}main{padding-left:30px;padding-right:28px}}
+    @media (max-width:740px){aside{position:sticky;top:0;bottom:auto;width:100%;height:auto;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);flex-direction:row;align-items:center;gap:10px}.eyebrow,.brand,.toc-label,.profile{display:none}.toc{display:flex;gap:4px;overflow:auto;width:100%}.toc a{white-space:nowrap;padding:7px 9px}main{margin-left:0;padding:14px 12px 50px}.topbar{padding-bottom:11px}.date-now{display:none}header{padding:36px 0 24px}h1{font-size:54px}.dek{font-size:12px}.hero{border-radius:17px;margin-bottom:24px}.hero img{max-height:300px}article{padding:24px 20px 32px;border-radius:17px}article h2{font-size:24px;margin-top:38px}article p{font-size:13px;line-height:1.95}.equation{font-size:13px;padding:13px 8px}footer{flex-direction:column}}
+  </style>
+</head>
+<body>
+
+  <!-- ================================================================
+       [作者设置]
+       这里只改 authorName 和作者页路径即可。
+       本文所在结构建议：
+       Archives/文章文件夹/文章名.html
+       作者页：authors/AsakaMath/AsakaMath.html
+       所以这里使用 ../../authors/AsakaMath/AsakaMath.html
+       ================================================================ -->
+  <script>
+    const ARTICLE_CONFIG = {
+      authorName: "AsakaMath",
+      authorPagePath: "../../authors/AsakaMath/AsakaMath.html",
+      authorSourcePath: "../../authors/AsakaMath/AsakaMath.html"
+    };
+  </script>
+
+  <aside>
+    <div class="eyebrow">Article / Mathematics</div>
+    <div class="brand">notebook.</div>
+    <div class="toc-label">Contents</div>
+
+    <!-- [目录] href 与正文 h2 的 id 一一对应 -->
+    <nav class="toc" id="toc">
+      <a href="#s1">一 · 写在前面</a>
+      <a href="#s2">二 · 上海交通大学 AI4MATH</a>
+      <a href="#s3">三 · 中国科学技术大学 · 计算机图形学前沿暑期课程</a>
+      <a href="#s4">四 · 北京大学 · 代数数论暑期学校</a>
+      <a href="#s5">五 · 北京大学 · 微分几何暑期学校</a>
+      <a href="#s6">六 · 一些小建议</a>
+    </nav>
+
+    <!-- [作者信息] 自动从作者页 meta 标签读取 -->
+    <div class="profile" id="authorProfile">
+      <div class="profile-row">
+        <img id="authorAvatar" class="avatar" src="https://github.com/AsakaMath.png?size=160" alt="Author avatar">
+        <div>
+          <div class="profile-name"><a id="authorNameLink" class="author-link" href="../../authors/AsakaMath/AsakaMath.html">AsakaMath</a></div>
+          <div id="authorSub" class="profile-sub">AUTHOR · THE ARCHIVE</div>
+        </div>
+      </div>
+      <div class="profile-links" id="authorLinks"></div>
+      <div class="profile-note" id="authorBio">作者信息正在读取……</div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <a class="back" href="../../index.html">← Back to Archive</a>
+      <div class="date-now">PERSONAL KNOWLEDGE ARCHIVE</div>
+    </div>
+
+    <div class="article-wrap">
+      <header>
+        <div class="kicker">Short Courses &amp; Summer Schools</div>
+        <h1>一些数学短期课程推荐</h1>
+        <p class="dek">
+          每年寒暑假，各类高校和科研院所都会组织一批面向本科生与研究生的短期课程（暑期学校、暑期班）。它们课时集中、主题前沿，往往能在一到两周内带你系统进入一个之前“听过但没系统学过”的方向，也是低门槛了解一个研究领域的绝佳窗口。这一篇整理了我最近关注到的四个值得考虑的数学与交叉方向短期课程，并附上对应的课程入口，供需要时参考。
+        </p>
+        <div class="meta-line">
+          <span><a id="headerAuthorLink" class="author-link" href="../../authors/AsakaMath/AsakaMath.html">AsakaMath</a></span>
+          <span>·</span><span>2026.12.22</span>
+          <span>·</span><span class="pill">数学</span><span class="pill">AI for Mathematics</span><span class="pill">计算机图形学</span><span class="pill">代数数论</span><span class="pill">微分几何</span>
+        </div>
+      </header>
+
+      <article id="article">
+        <p class="lead">
+          注意：本文所列的链接均为各课程的官方入口或主办院系主页，具体到每一年的报名时间、面向对象与费用，请以各主办方当年公布的正式通知为准。下面的顺序按我个人的推荐程度排列，从左到右、从上到下都只代表个人口味。
+        </p>
+
+        <h2 id="s1">一、写在前面</h2>
+        <p>
+          为什么要专门写一篇“短期课程推荐”？因为数学这门学科，很难只靠一门课学完。无论是<strong>代数数论</strong>里的类域论，还是<strong>微分几何</strong>里的几何分析，又或者把目光投向<strong>AI for Mathematics</strong>这样新兴的交叉方向，集中式的暑期课程都能用最短的时间把整个框架讲清楚，并提供和领域内研究者面对面交流的机会。
+        </p>
+        <p>
+          这次整理主要围绕三条线索：一条是<strong>AI 与数学的交叉</strong>（上海交通大学 AI4MATH），一条是<strong>应用与几何方向</strong>（中国科学技术大学计算机图形学前沿暑期课程），另外两条是<strong>经典纯数学方向</strong>（北京大学代数数论暑期学校、北京大学微分几何暑期学校）。四条线正好覆盖了从“应用 + 交叉”到“纯基础”的不同兴趣。
+        </p>
+        <div class="quote">“短期课程的意义，不在于你能在这两周里学完整个方向，而在于你第一次知道这个方向的门从哪里开。” —— 我的暑期学校体会</div>
+
+        <h2 id="s2">二、上海交通大学 AI4MATH</h2>
+        <p>
+          上海交通大学数学科学学院旗下的 <strong>AI for Mathematics（AI4MATH）</strong>团队，围绕“AI 辅助数学研究”这一主题开设了系列课程与专题工作。这里的 “AI4MATH” 指的是用机器学习、神经网络等工具来辅助数学探索与证明，方向覆盖形式化定理证明、符号计算与大模型的数学推理等，非常适合想了解数学与机器学习交叉的本科生与研究生。
+        </p>
+        <p>
+          团队主页一般会发布最新的课程信息、讲义、练习项目以及成果展示，是第一时间获取报名与日程安排的渠道。
+        </p>
+        <div class="result">
+          <strong>相关链接</strong><br>
+          上海交通大学 AI for Mathematics（AI4MATH）团队主页：<a href="https://sjtu-ai4math.github.io/" target="_blank" rel="noopener">sjtu-ai4math.github.io</a><br>
+          相关开源组织：<a href="https://github.com/SJTU-AI4Math" target="_blank" rel="noopener">github.com/SJTU-AI4Math</a>
+        </div>
+
+        <h2 id="s3">三、中国科学技术大学 · 计算机图形学前沿暑期课程</h2>
+        <p>
+          中国科学技术大学的<strong>安徽省图形计算与感知交互重点实验室（GCL）</strong>及其几何与计算研究团队，面向对计算机图形学、几何计算、三维视觉与人工智能感兴趣的学生开设暑期前沿课程。课程紧扣数字孪生、真实感渲染、几何建模、物理仿真等图形学前沿主题，由实验室一线教师与来访学者讲授。
+        </p>
+        <p>
+          实验室主页的“课程与科普”板块会集中发布专业课程与前沿漫谈专栏，暑期课程的报名通知通常也会在这里或学校相关院系发布。
+        </p>
+        <div class="result">
+          <strong>相关链接</strong><br>
+          中科大 GCL 实验室主页：<a href="http://gcl.ustc.edu.cn/" target="_blank" rel="noopener">gcl.ustc.edu.cn</a><br>
+          课程与前沿漫谈专栏：<a href="http://gcl.ustc.edu.cn/popular-science/ps-course/" target="_blank" rel="noopener">gcl.ustc.edu.cn/popular-science/ps-course/</a>
+        </div>
+
+        <h2 id="s4">四、北京大学 · 代数数论暑期学校</h2>
+        <p>
+          北京大学的代数数论暑期学校通常依托<strong>北京国际数学研究中心（BICMR）</strong>组织，邀请国内外一流专家系统讲授代数数论的核心课题，例如代数整数、理想类群、局部域与类域论等。暑期学校时间集中、主题连贯，是系统入门或进阶代数数论的好机会，也常与「Enhanced Program for Graduate Study」等研究生培养项目衔接。
+        </p>
+        <p>
+          BICMR 的“Conference / Mini-Course / Calendar”板块会滚动发布各类学术活动与暑期学校安排，值得定期关注。
+        </p>
+        <div class="result">
+          <strong>相关链接</strong><br>
+          北京国际数学研究中心（BICMR）主页：<a href="https://bicmr.pku.edu.cn/" target="_blank" rel="noopener">bicmr.pku.edu.cn</a><br>
+          学术活动（会议 / 短课程）：<a href="https://bicmr.pku.edu.cn/content/lists/17.html" target="_blank" rel="noopener">bicmr.pku.edu.cn/content/lists/17.html</a>
+        </div>
+
+        <h2 id="s5">五、北京大学 · 微分几何暑期学校</h2>
+        <p>
+          与代数数论类似，北京大学的微分几何暑期学校同样依托 BICMR 与数学科学学院组织，主题围绕黎曼几何、几何分析、Ricci 流与几何拓扑等方向。课程常常请到几何领域的顶尖学者，既有面向入门者的系统讲义，也有面向前沿的系列报告，是接触现代微分几何与几何分析的重要平台。
+        </p>
+        <p>
+          相关活动同样通过 BICMR 的会议与短课程板块发布，报名信息通常每年春季公布。
+        </p>
+        <div class="result">
+          <strong>相关链接</strong><br>
+          北京国际数学研究中心（BICMR）主页：<a href="https://bicmr.pku.edu.cn/" target="_blank" rel="noopener">bicmr.pku.edu.cn</a><br>
+          数学科学学院（报名与课程信息渠道之一）：<a href="https://www.math.pku.edu.cn/" target="_blank" rel="noopener">www.math.pku.edu.cn</a>
+        </div>
+
+        <h2 id="s6">六、一些小建议</h2>
+        <p>
+          最后，结合我自己的体会，给初次接触这类短期课程的读者三点建议：
+        </p>
+        <ol>
+          <li><strong>提前做好准备。</strong>暑期学校通常默认你有一定基础，报名前先对照课程简介确认自己是否具备所需的前置知识（例如代数数论可能需要抽象代数基础，微分几何可能需要微积分与拓扑基础）。</li>
+          <li><strong>及时关注官方渠道。</strong>每年的报名名额有限，时间窗口也短，建议把上面列出的主办主页加入收藏，春季（2 月—5 月）和夏季（6 月—7 月）多刷几遍。</li>
+          <li><strong>多和同学与老师交流。</strong>短期课程的精华一半在课堂上，另一半在课后的讨论与同学的交流里，不必只盯着讲义死磕。</li>
+        </ol>
+        <p>
+          以上就是我目前整理出来的四个推荐课程与对应入口。如果你也在关注其他值得推荐的暑期课程，欢迎联系我补充。
+        </p>
+
+        <div class="source-box">
+          <div class="k">Original Source</div>
+          <p>
+            本文课程链接分别整理自以下官方渠道：上海交大 AI4MATH 团队主页（sjtu-ai4math.github.io）、中科大 GCL 实验室（gcl.ustc.edu.cn）、北京大学北京国际数学研究中心（bicmr.pku.edu.cn）与北京大学数学科学学院（math.pku.edu.cn）。各课程每年安排请以官方最新通知为准。
+          </p>
+          <a class="source-link" href="https://bicmr.pku.edu.cn/" target="_blank" rel="noopener">↗ 查看 BICMR 主页</a>
+          <div class="notice">
+            <strong>联系作者</strong><br>
+            本文为个人推荐整理，如有错误、遗漏、链接失效或其他需要更正之处，请联系作者 <span id="noticeAuthor">AsakaMath</span>。<br>
+            GitHub：<a id="noticeGithub" href="https://github.com/DUTsaver" target="_blank" rel="noopener">https://github.com/DUTsaver</a>
+          </div>
+        </div>
+      </article>
+
+      <footer>
+        <span>© 2026 · <span id="footerAuthor">AsakaMath</span> / Personal Knowledge Archive</span>
+        <span>Built for GitHub Pages · Mathematics</span>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    // ==============================================================
+    // 自动读取作者页信息
+    // ==============================================================
+    const fallbackAuthor = {
+      name: ARTICLE_CONFIG.authorName,
+      avatar: `https://github.com/${ARTICLE_CONFIG.authorName}.png?size=160`,
+      bio: 'The Archive author',
+      github: `https://github.com/${ARTICLE_CONFIG.authorName}`,
+      email: '',
+      zhihu: ''
+    };
+
+    function metaFromDocument(doc, key) {
+      const el = doc.querySelector(`meta[name="${key}"]`);
+      return el ? el.getAttribute('content') : '';
+    }
+
+    function createProfileLink(label, href) {
+      if (!href) return null;
+      const a = document.createElement('a');
+      a.className = 'profile-link';
+      a.href = href;
+      a.textContent = label;
+      if (!href.startsWith('mailto:')) {
+        a.target = '_blank';
+        a.rel = 'noopener';
+      }
+      return a;
+    }
+
+    function setAuthor(author) {
+      document.getElementById('authorAvatar').src = author.avatar || fallbackAuthor.avatar;
+      document.getElementById('authorAvatar').alt = `${author.name} avatar`;
+      document.getElementById('authorNameLink').textContent = author.name;
+      document.getElementById('authorNameLink').href = ARTICLE_CONFIG.authorPagePath;
+      document.getElementById('headerAuthorLink').textContent = author.name;
+      document.getElementById('headerAuthorLink').href = ARTICLE_CONFIG.authorPagePath;
+      document.getElementById('authorBio').textContent = author.bio || fallbackAuthor.bio;
+      document.getElementById('noticeAuthor').textContent = author.name;
+      document.getElementById('footerAuthor').textContent = author.name;
+      document.getElementById('noticeGithub').href = author.github || fallbackAuthor.github;
+      document.getElementById('noticeGithub').textContent = author.github || fallbackAuthor.github;
+
+      const links = document.getElementById('authorLinks');
+      links.innerHTML = '';
+      const gh = createProfileLink('GH', author.github);
+      const mail = createProfileLink('MAIL', author.email ? `mailto:${author.email}` : '');
+      const zh = createProfileLink('ZH', author.zhihu);
+      if (gh) links.appendChild(gh);
+      if (mail) links.appendChild(mail);
+      if (zh) links.appendChild(zh);
+    }
+
+    async function loadAuthor() {
+      setAuthor(fallbackAuthor);
+      try {
+        const response = await fetch(ARTICLE_CONFIG.authorSourcePath, { cache: 'no-store' });
+        if (!response.ok) throw new Error(`Author page HTTP ${response.status}`);
+        const html = await response.text();
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        setAuthor({
+          name: metaFromDocument(doc, 'author-name') || fallbackAuthor.name,
+          avatar: metaFromDocument(doc, 'author-avatar') || fallbackAuthor.avatar,
+          bio: metaFromDocument(doc, 'author-bio') || fallbackAuthor.bio,
+          github: metaFromDocument(doc, 'author-github') || fallbackAuthor.github,
+          email: metaFromDocument(doc, 'author-email') || '',
+          zhihu: metaFromDocument(doc, 'author-zhihu') || ''
+        });
+      } catch (error) {
+        console.warn('Unable to read author profile automatically.', error);
+      }
+    }
+
+    // ==============================================================
+    // 目录自动高亮
+    // ==============================================================
+    const tocLinks = [...document.querySelectorAll('#toc a')];
+    const sections = [...document.querySelectorAll('article h2[id]')];
+
+    function updateScrollState() {
+      const offset = 150;
+      let active = sections[0]?.id;
+      for (const sec of sections) {
+        if (sec.getBoundingClientRect().top <= offset) active = sec.id;
+      }
+      tocLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === `#${active}`);
+      });
+    }
+
+    window.addEventListener('scroll', updateScrollState, { passive:true });
+    window.addEventListener('load', () => {
+      updateScrollState();
+      loadAuthor();
+    });
+  </script>
+</body>
+</html>
