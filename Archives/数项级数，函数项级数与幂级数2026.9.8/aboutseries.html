@@ -6,7 +6,7 @@
   <meta name="article-title" content="数项级数，函数项级数与幂级数">
   <meta name="article-date" content="2026-09-08">
   <meta name="article-category" content="math">
-  <meta name="article-author" content="AsakaMath">
+  <meta name="article-author" content="DUTsaver">
   <meta name="article-excerpt" content="数项级数，函数项级数与幂级数是数学分析中的重要概念，它们在解决实际问题中发挥着重要作用。">
 
   <meta name="article-tag" content="数学">
@@ -14,15 +14,15 @@
   <meta name="article-tag" content="级数">
 
   <meta name="article-symbol" content="∑a_n">
-  <meta name="article-cover" content="cover.jpg">
+  <meta name="article-cover" content="949258.jpg">
   <!-- ================================================================
        [文章信息] 从这里开始填写每一篇文章自己的信息
        ================================================================ -->
-  <meta name="description" content="数项级数，函数项级数与幂级数是数学分析中的重要概念，它们在解决实际问题中发挥着重要作用。">
-  <meta name="author" content="AsakaMath">
+  <meta name="description" content="数项级数、函数项级数与幂级数是数学分析课程中承前启后的三大主题。本文从判别法到幂级数的展开与求和，整理一套可以通吃的分析方法。">
+  <meta name="author" content="Hilbert / DUTsaver">
   <title>数项级数，函数项级数与幂级数 · The Archive</title>
 
-  <link rel="icon" type="image/png" href="../../favicon.gif">
+  <link rel="icon" type="image/png" href="../favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -152,21 +152,21 @@
 
        规则：
        1. authorName 必须和 ../authors/作者名.html 完全一致
-       2. 例如 authorName = "AsakaMath"
-          则默认读取：../authors/AsakaMath.html
-       3. 如果你以后把作者页放到 ../authors/AsakaMath/index.html，
+       2. 例如 authorName = "DUTsaver"
+          则默认读取：../authors/DUTsaver.html
+       3. 如果你以后把作者页放到 ../authors/DUTsaver/index.html，
           只需要把 authorPagePath 改掉即可。
        ================================================================ -->
   <script>
     const ARTICLE_CONFIG = {
-      authorName: "AsakaMath",
-      authorPagePath: "../../authors/AsakaMath/AsakaMath.html",
-      authorSourcePath: "../../authors/AsakaMath/AsakaMath.html"
+      authorName: "Hilbert",
+      authorPagePath: "../authors/Hilbert/Hilbert.html",
+      authorSourcePath: "../authors/Hilbert/Hilbert.html"
     };
   </script>
 
   <aside>
-    <div class="eyebrow">Article / 【分类】</div>
+    <div class="eyebrow">Article / Mathematics</div>
     <div class="brand">notebook.</div>
     <div class="toc-label">Contents</div>
 
@@ -176,9 +176,13 @@
          ==============================================================
     -->
     <nav class="toc" id="toc">
-      <a href="#s1">一 · 数项级数</a>
-      <a href="#s2">二 · 函数项级数</a>
-      <a href="#s3">三 · 幂级数</a>
+      <a href="#s1">一 · 数项级数与基本收敛判据</a>
+      <a href="#s2">二 · 正项级数判别法</a>
+      <a href="#s3">三 · 任意项的级数：绝对收敛与条件收敛</a>
+      <a href="#s4">四 · 函数项级数与一致收敛</a>
+      <a href="#s5">五 · 幂级数：收敛半径与展开</a>
+      <a href="#s6">六 · 幂级数的求和运用</a>
+      <a href="#conclusion">结语</a>
       <!-- 继续复制上面的格式增加目录 -->
     </nav>
 
@@ -191,10 +195,10 @@
     -->
     <div class="profile" id="authorProfile">
       <div class="profile-row">
-        <img id="authorAvatar" class="avatar" src="https://github.com/AsakaMath.png?size=160" alt="Author avatar">
+        <img id="authorAvatar" class="avatar" src="https://github.com/DUTsaver.png?size=160" alt="Author avatar">
         <div>
           <div class="profile-name">
-            <a id="authorNameLink" class="author-link" href="#">【作者名】</a>
+            <a id="authorNameLink" class="author-link" href="#">Hilbert</a>
           </div>
           <div id="authorSub" class="profile-sub">AUTHOR · THE ARCHIVE</div>
         </div>
@@ -206,7 +210,7 @@
 
   <main>
     <div class="topbar">
-      <a class="back" href="../../index.html">← Back to Archive</a>
+      <a class="back" href="../index.html">← Back to Archive</a>
       <div class="date-now">PERSONAL KNOWLEDGE ARCHIVE</div>
     </div>
 
@@ -215,20 +219,20 @@
         <!-- ============================================================
              [文章头部] 每篇文章修改下面 5 项。
              ============================================================ -->
-        <div class="kicker">【分类】 · 【关键词】</div>
+        <div class="kicker">Mathematics · Series</div>
         <h1>数项级数，函数项级数与幂级数</h1>
-        <p class="dek">级数理论是数学分析中的一个重要分支，它研究无穷级数的收敛性、求和以及相关性质。本文将介绍数项级数、函数项级数和幂级数的基本概念、判别法及其应用。</p>
+        <p class="dek">级数是数学分析里承前启后的主题：微分的"逆运算"求和、函数的展开与逼近都落在级数上。本文把数项级数、函数项级数与幂级数这三块放在同一套框架里讲，整理一套能通吃大部分题型的判别法与求和手段。</p>
 
         <div class="meta-line">
           <span>
-            <a id="headerAuthorLink" class="author-link" href="#">【作者名】</a>
+            <a id="headerAuthorLink" class="author-link" href="#">Hilbert</a>
           </span>
           <span>·</span>
-          <span>2026.9.8</span>
+          <span>2026.09.08</span>
           <span>·</span>
-          <span class="pill">数学</span>
           <span class="pill">数学分析</span>
           <span class="pill">级数</span>
+          <span class="pill">学习记录</span>
         </div>
       </header>
 
@@ -238,8 +242,8 @@
            例如：src="949258.jpg"
            ================================================================= -->
       <figure class="hero">
-        <img src="cover.jpg" alt="【可选：封面图片说明】">
-        <figcaption class="hero-caption">求和与积分该如何联系起来...MIKU看着地球想到</figcaption>
+        <img src="949258.jpg" alt="数项级数、函数项级数与幂级数封面示意图">
+        <figcaption class="hero-caption">级数：把"无限求和"纳入分析的有力工具。</figcaption>
       </figure>
 
       <div class="article-grid">
@@ -279,39 +283,196 @@
              ============================================================ -->
         <article id="article">
 
-          <p class="lead">【文章开头 / 引言。建议使用 lead 类作为第一段。】</p>
+          <p class="lead">级数的核心问题只有两个：<strong>它"和"到底等于多少</strong>，以及<strong>我们凭什么敢说这两件事</strong>——求和与极限、求导、积分能不能交换顺序。前一个问题落到数项级数与求和技巧，后一个问题落到一致收敛，而幂级数恰好站在两者交汇处，既是函数项级数最漂亮的一类，又是求解求和问题最趁手的工具。本文内容主要整理自谢惠民的《数学分析习题课讲义》与李扬的《数学分析强化讲义》。</p>
 
-          <h2 id="s1">一、【章节标题】</h2>
-          <p>【正文内容……】</p>
+          <p>本文默认读者已经学过极限的 ε–N 语言。我们把所有证明尽量用"比较 + 放缩"的视角来写，因为级数判别法本质上都长着一张比较的面孔；同时尽量在每个关键概念后面补一句"它到底在说什么"——用拓扑、几何或直觉的视角，让定理不再只是一串符号。</p>
 
-          <h3>【小节标题】</h3>
-          <p>【正文内容……】</p>
-
+          <h2 id="s1">一、数项级数与基本收敛判据</h2>
+          <p>给定数列 <span class="eq">\(u_k\)</span>，我们称</p>
           <div class="equation">
             \[
-              【LaTeX 数学公式】
+            u_1+u_2+\cdots+u_n+\cdots=\sum_{k=1}^{\infty}u_k
             \]
           </div>
+          <p>为<strong>数项级数</strong>，记部分和 <span class="eq">\(S_n=u_1+\cdots+u_n\)</span>。若部分和数列 <span class="eq">\(S_n\)</span> 收敛，则称该级数收敛，其极限就是级数的和。</p>
+          <div class="note"><strong>注：</strong>级数本身不是"数列之和"这么简单，而是一列<strong>部分和</strong>的极限。这是理解一切级数性质的第一把钥匙——级数研究归根到底是数列极限研究。把" ∑ "理解为"对部分和数列取极限"的缩写，就不会再把求和与极限的顺序问题想岔。</div>
 
-          <div class="note">
-            <strong>注：</strong>【补充说明、学习心得或者容易忽略的地方。】
+          <h3>1. 级数收敛的必要条件与 Cauchy 准则</h3>
+          <p>若 <span class="eq">\(\sum u_k\)</span> 收敛，则通项趋于零：</p>
+          <div class="equation">\[\lim_{n\to\infty}u_n=0.\]</div>
+          <p>但反之不真——调和级数 <span class="eq">\(\sum \frac1n\)</span> 通项趋于零却发散。更精细的收敛判据是 Cauchy 收敛准则：级数收敛当且仅当对任意 <span class="eq">\(\varepsilon&gt;0\)</span>，存在 <span class="eq">\(N\)</span>，使对一切 <span class="eq">\(n&gt;N\)</span> 与 <span class="eq">\(p\ge1\)</span> 有</p>
+          <div class="equation">\[|u_{n+1}+u_{n+2}+\cdots+u_{n+p}|&lt;\varepsilon.\]</div>
+          <p>Cauchy 准则的威力在于它不依赖"和是多少"，只依赖"尾巴能不能任意小"，这对判别发散尤为好用。</p>
+
+          <div class="proof"><strong>本质（拓扑视角）：</strong>Cauchy 准则说的是"部分和数列 <span class="eq">\(S_n\)</span> 是 Cauchy 列"。在实数这样的完备空间里，Cauchy 列必然收敛——收敛性完全由"自我逼近"决定，而不需要预先知道极限长什么样。这正是"存在极限"与"求出极限"脱钩的地方：判别收敛时，我们从不需要真的把和算出来。发散的本质则是"尾巴始终无法任意小"，比如调和级数的每一段尾部在 <span class="eq">\(1/n\)</span> 量级上不肯塌下去。</div>
+
+          <h3>2. 两个基本例子：几何级数与调和级数</h3>
+          <div class="equation">
+            \[
+            \sum_{n=0}^{\infty}aq^n=\frac{a}{1-q}\quad(|q|&lt;1),\qquad
+            \sum_{n=1}^{\infty}\frac1n=+\infty.
+            \]
           </div>
+          <p>几何级数是"能算出确切和"的模型，几乎所有求和都向它靠拢；调和级数是"通项趋于零仍发散"的反例模型，很多发散的证明都向它比较。</p>
+          <div class="note"><strong>几何直观：</strong>几何级数 <span class="eq">\(\sum q^n\)</span> 的和不过是一段无限等比序列的"折叠"：把首项 <span class="eq">\(1\)</span> 摆在长度的左边，其后每一项都是前一项的 <span class="eq">\(q\)</span> 倍，这些不断缩小的线段在实数轴上无限逼近同一个终点 <span class="eq">\(1/(1-q)\)</span>。而调和级数淘气之处在于：把它按 1、2、4、8… 分组，每组和约等于 <span class="eq">\(1\)</span>，于是部分和不减地冲向无穷——通项虽小，堆积起来却能量不小。</div>
 
-          <h2 id="s2">二、【章节标题】</h2>
-          <p>【正文内容……】</p>
+          <h2 id="s2">二、正项级数判别法</h2>
+          <p>当 <span class="eq">\(u_k\ge0\)</span> 时，部分和 <span class="eq">\(S_n\)</span> 单调递增，因此"收敛"与"部分和有界"等价。这一单调性让正项级数有了一整套由"比较"衍生出的判别法。</p>
+          <div class="note"><strong>拓扑视角：</strong>单调递增的部分和在数轴上只能"爬",因此它收敛当且仅当被封在一个有界区间里。单调有界定理在这里把"级数收敛"翻译成一个纯粹的"有界"问题——判别法所做的一切，本质上都是给部分和找一个够用的上界。</div>
 
-          <h2 id="s3">三、【章节标题】</h2>
-          <p>【正文内容……】</p>
+          <h3>1. 比较判别法（最基本）</h3>
+          <p>若 <span class="eq">\(0\le u_n\le v_n\)</span>，则 <span class="eq">\(\sum v_n\)</span> 收敛蕴含 <span class="eq">\(\sum u_n\)</span> 收敛；<span class="eq">\(\sum u_n\)</span> 发散蕴含 <span class="eq">\(\sum v_n\)</span> 发散。</p>
+          <p>实际使用时更常借助极限形式：若 <span class="eq">\(\lim \frac{u_n}{v_n}\)</span> 存在且非零，则两者同敛散。</p>
+          <div class="proof"><strong>本质：</strong>极限形式的比较判别法说，当两个正项级数"长得差不多"（比值趋于一个正常数）时，它们的<strong>收敛半径级别的行为</strong>完全相同。"同敛散"是一个等价关系，于是我们可以把所有正项级数按"发散速度"分成若干等价类，判别法就是在判断目标落在哪一类。这有点像是用一把"标尺级数"（几何、幂次、对数）去给任意正项级数量身高。</div>
 
-          <!-- ============================================================
-               继续在这里增加正文。
-               增加新章节时：
-                 1. 写一个 <h2 id="s4">……</h2>
-                 2. 在左侧目录增加 <a href="#s4">……</a>
-               ============================================================ -->
+          <h3>2. 比值判别法（D’Alembert）与根值判别法（Cauchy）</h3>
+          <div class="equation">
+            \[
+            \lim_{n\to\infty}\frac{u_{n+1}}{u_n}=\rho,\qquad
+            \lim_{n\to\infty}\sqrt[n]{u_n}=\rho.
+            \]
+          </div>
+          <p>若 <span class="eq">\(\rho&lt;1\)</span> 收敛；<span class="eq">\(\rho&gt;1\)</span> 发散；<span class="eq">\(\rho=1\)</span> 失效（需要用更精细的工具）。这两个判别法本质上是"把级数同几何级数比较"。</p>
+          <div class="proof"><strong>几何直观：</strong>比值判别法问的是"相邻两项之比平均下来多小"。若这个比长期 <span class="eq">\(&lt;q&lt;1\)</span>，那么后面的每一项都比前一项至少缩 <span class="eq">\(q\)</span> 倍，级数被一个几何级数压住；反之若长期 <span class="eq">\(&gt;1\)</span>，项根本不衰减，必然发散。根值判别法换一个角度看：<span class="eq">\(\sqrt[n]{u_n}\)</span> 是"<span class="eq">\(n\)</span> 项平均增长速度"，它 <span class="eq">\(&lt;1\)</span> 同样意味着项按几何速度衰减。当 <span class="eq">\(\rho=1\)</span> 时，级数落在"既不按几何速度收敛、也不按几何速度发散"的临界区——需要用幂次/对数这些更细的标尺才分得出敛散，这正是积分判别法登场的地方。</p>
+
+          <h3>3. 积分判别法</h3>
+          <p>对单调下降的非负函数 <span class="eq">\(f\)</span>，级数 <span class="eq">\(\sum f(n)\)</span> 与广义积分 <span class="eq">\(\int_1^{\infty}f(x)\,dx\)</span> 同敛散。它把"求和"和"积分"连起来，是处理 <span class="eq">\(\sum \frac1{n^p}\)</span> 这类幂次级数的标准工具：</p>
+          <div class="equation">
+            \[
+            \sum_{n=1}^{\infty}\frac1{n^p}
+            \begin{cases}
+              \text{收敛}, & p&gt;1,\\
+              \text{发散}, & p\le1.
+            \end{cases}
+            \]
+          </div>
+          <div class="proof"><strong>几何直观：</strong>把 <span class="eq">\(f(n)\)</span> 画成横条，用高度 <span class="eq">\(f(n)\)</span>、宽度 <span class="eq">\(1\)</span> 的矩形去逼近函数曲线下的面积。因为 <span class="eq">\(f\)</span> 单调下降，这些矩形的面积要么总比积分多一点点（上曲边），要么总比积分少一点点（下曲边），两者之差是有限的、可控制的。于是"级数和"与"广义积分"只能同生共死。直观上：级数求和就是"把曲线的纵坐标一块块加起来"，积分就是"把曲线下方的面积光滑地加起来"，对单调函数两者几乎是一回事。</div>
+
+          <h3>4. 常用的 Adams 型比较：对数与双重指数</h3>
+          <p>很多级数的收敛速度介于 <span class="eq">\(1/n^p\)</span> 与指数之间，此时可用</p>
+          <div class="equation">
+            \[
+            \sum_{n=2}^{\infty}\frac{1}{n^p(\log n)^q}
+            \begin{cases}
+              \text{收敛}, & p>1\ \text{或}\ (p=1\ \text{且}\ q>1),\\
+              \text{发散}, & p<1\ \text{或}\ (p=1\ \text{且}\ q\le1).
+            \end{cases}
+            \]
+          </div>
+          <p>这类"对数阶"级数归结为：外层幂次 <span class="eq">\(p\)</span> 决定敛散，<span class="eq">\(p=1\)</span> 时看内层对数幂次 <span class="eq">\(q\)</span>。这与积分判别法一致，因为 <span class="eq">\((\log n)^\prime=\frac1n\)</span>。</p>
+          <div class="proof"><strong>本质：</strong>为什么临界点落在 <span class="eq">\(p=1\)</span>？因为 <span class="eq">\(\frac1{n^p}\)</span> 的 <span class="eq">\(p\)</span> 一旦越过 <span class="eq">\(1\)</span> 就积分收敛，而 <span class="eq">\(p=1\)</span> 恰好卡在幂次标尺的边界上，此时"换成更慢的工具"才有意义：对数增长比任何正幂次都慢，所以 <span class="eq">\(1/\log n\)</span> 收敛得极慢，但 <span class="eq">\((\log n)^{1+\delta}\)</span> 就能把它压下去。这是一张"标尺谱系"：<span class="eq">\(e^{\alpha n} \gg n^p \gg (\log n)^q \gg 1\)</span>，哪一层标尺失效，就进到下一层更慢的标尺继续分。这种"一层推一层"的思想，正是各种更精细判别法的共同骨架。</div>
+
+          <h2 id="s3">三、任意项的级数：绝对收敛与条件收敛</h2>
+          <p>对未必非负的级数，关键概念是<strong>绝对收敛</strong>：</p>
+          <div class="equation">
+            \[
+            \sum|u_n|\ \text{收敛}\quad\Longrightarrow\quad\sum u_n\ \text{收敛}.
+            \]
+          </div>
+          <p>绝对收敛的级数可以任意重排而不变和；反之条件收敛（收敛但不绝对收敛）的级数，其和依赖排列次序——这是 Riemann 重排定理的内容。</p>
+          <div class="proof"><strong>拓扑/几何直观：</strong>绝对收敛等于说"正的部分加上负的部分的绝对值都有穷"，也就是说部分和在一根收敛的"有长度"的绳子上来回走，越走越稳。条件收敛则是"正负项相互抵消"才凑出的收敛：正项和与负项和分别发散到正负无穷，只是被巧妙交错着押注。此时整个和就像一条在<span class="eq">\(\mathbb R\)</span>上打转的路径——重排等于改变步子的先后顺序，就能把这个"绕着原点转"的路径拖向任意事先指定的极限（Riemann 重排定理），甚至拖向 <span class="eq">\(+\infty\)。这正是绝对收敛在拓扑意义上的可贵：只有绝对收敛才能保证「和」是一个良定义的、与顺序无关的数。</div>
+
+          <h3>交错级数与 Leibniz 判别法</h3>
+          <p>若 <span class="eq">\(a_n\ge0\)</span> 单调递减趋于 0，则交错级数</p>
+          <div class="equation">
+            \[
+            \sum_{n=1}^{\infty}(-1)^{n+1}a_n
+            \]
+          </div>
+          <p>收敛，且其和介于任意两个相邻部分和之间。著名的极限 <span class="eq">\(\sum\frac{(-1)^{n+1}}{n}=\ln 2\)</span> 就是条件收敛的范例。</p>
+          <div class="proof"><strong>几何直观：</strong>从 <span class="eq">\(S_1=a_1\)</span> 出发，每一步都向"另一个方向"走一小段，且步长 <span class="eq">\(a_n\)</span> 单调缩小。于是部分和像一条收紧的弹簧在两个方向之间来回摆动，幅度越来越小，最终被夹逼到某个极限。"和落在任意两个相邻部分和之间"正是这条弹簧来回摆动的几何事实。</div>
+
+          <div class="note"><strong>注：</strong>Leibniz 判别法只负责"收敛"，不保证绝对收敛。用之前先问一句"它绝对收敛吗"，这是处理任意项级数的标准姿势。</div>
+
+          <h3>Dirichlet 与 Abel 判别法</h3>
+          <p>设部分和 <span class="eq">\(A_n=\sum_{k=1}^n a_k\)</span> 有界，<span class="eq">\(b_n\)</span> 单调趋于 0，则 <span class="eq">\(\sum a_nb_n\)</span> 收敛（Dirichlet）；若 <span class="eq">\(\sum a_n\)</span> 收敛而 <span class="eq">\(b_n\)</span> 单调有界，则 <span class="eq">\(\sum a_nb_n\)</span> 收敛（Abel）。这两条是"配上一个衰减因子"的核心工具，常用于把某一个确定的收敛级数乘上任一单调因子。</p>
+          <div class="proof"><strong>本质（Abel 分部求和）：</strong>这是"分部求和"（离散的 integration by parts）的推论：把 <span class="eq">\(\sum a_nb_n\)</span> 改写成「部分和的加权组合」，从而把「发散的振荡」交给「单调衰减的因子」去吸收。几何上讲：<span class="eq">\(A_n\)</span> 的振荡幅度被 <span class="eq">\(b_n\)</span> 逐层压缩，像在越来越厚的阻尼介质里摆动，最终归于平静。Abel 和 Dirichlet 的差别只在：到底允许 <span class="eq">\(A_n\)</span> 只是有界、还是必须本身收敛。</div>
+
+          <h2 id="s4">四、函数项级数与一致收敛</h2>
+          <p>把每一项变成函数 <span class="eq">\(u_n(x)\)</span>，就得到函数项级数 <span class="eq">\(\sum u_n(x)\)</span>。它逐点收敛到 <span class="eq">\(S(x)\)</span> 不难理解，但逐点收敛远远不够——我们希望能"逐项求导、逐项积分"，这需要更强的<strong>一致收敛</strong>。</p>
+          <div class="note"><strong>拓扑视角：</strong>把级数看成一群函数的"叠加"，逐点收敛是对每个点 <span class="eq">\(x\)</span> 单独说的；而一致收敛是基于"整体函数图像"说的——它要求整条误差带 <span class="eq">\(S_n(x)\)</span> 对 <span class="eq">\(S(x)\)</span> 的"上确界距离"趋于 0。一个换到"函数空间"的视角：逐点收敛对应点点收敛的距离，一致收敛对应 <span class="eq">\(\sup\)</span> 范数（一致的、最坏情况下的误差）。后者才是拓扑意义下真正意义上的收敛，因为它能保证把连续、积分、导数这些"看整体"的算子与极限交换。</div>
+
+          <h3>一致收敛的定义</h3>
+          <p>若存在 <span class="eq">\(S(x)\)</span>，使得对任意 <span class="eq">\(\varepsilon&gt;0\)</span>，存在与 <span class="eq">\(x\)</span> 无关的 <span class="eq">\(N\)</span>，当 <span class="eq">\(n&gt;N\)</span> 时对一切 <span class="eq">\(x\)</span> 有</p>
+          <div class="equation">
+            \[
+            \left|\,S(x)-\sum_{k=1}^{n}u_k(x)\,\right|&lt;\varepsilon,
+            \]
+          </div>
+          <p>则称该级数在区间上一致收敛。"<span class="eq">\(N\)</span> 不依赖 <span class="eq">\(x\)</span>"是这个定义唯一的新东西，也是它与逐点收敛的全部区别。</p>
+          <div class="proof"><strong>本质：</strong>一致收敛 = 我们可以用<strong>同一个</strong> <span class="eq">\(N\)</span> 去同时搞定区间里<strong>所有</strong>点的精度。逐点收敛允许每个点自己挑一个合适的 <span class="eq">\(N\)</span>，那可能有的点需要很大的 <span class="eq">\(N\)</span>，甚至无限大——于是"极限快慢不均匀"。一致收敛则把"误差收敛"看成发生在<strong>整条函数带</strong>上的，而不是一个一个孤立点上的。</div>
+
+          <h3>判别与两个界</h3>
+          <ul>
+            <li><strong>Weierstrass M-判别法：</strong>若存在常数 <span class="eq">\(M_n\)</span> 使 <span class="eq">\(|u_n(x)|\le M_n\)</span> 且 <span class="eq">\(\sum M_n\)</span> 收敛，则 <span class="eq">\(\sum u_n(x)\)</span> 一致收敛。这是把"一致收敛"归结为"数项级数收敛"最廉价的一条路。</li>
+            <li><strong>一致收敛的三条结论：</strong>一致收敛级数的和函数连续；可逐项积分；若各项可导且导函数级数一致收敛，则和函数可导且可逐项求导。</li>
+          </ul>
+          <div class="proof"><strong>为什么要一致收敛？</strong> 逐点收敛下，有限和的连续性并不自动传给无限和（例如 <span class="eq">\(x^n\)</span> 在 <span class="eq">\([0,1]\)</span> 上逐点收敛到不连续的函数）。一致收敛恰好堵住了"极限跑出误差"的漏洞。</div>
+          <div class="proof"><strong>几何直观（为何 <span class="eq">\(x^n\)</span> 会失败）：</strong>在 <span class="eq">\([0,1)\)</span> 上逼近 <span class="eq">\(0\)</span>、在 <span class="eq">\(x=1\)</span> 处冲上 <span class="eq">\(1\)</span>，这个"尖峰"永远无法被一致地压住：无论 <span class="eq">\(n\)</span> 多大，总有点紧贴 <span class="eq">\(1\)</span> 使得误差接近 <span class="eq">\(1\)</span>。一致收敛要求那条误差带整体收敛，就容不下这样的"尖峰冒着向边界滑动"。M-判别法则保证每一项都被一个整体可控的数压住，等于逐条给误差带画了一个收敛的上界。</div>
+
+          <h2 id="s5">五、幂级数：收敛半径与展开</h2>
+          <p>幂级数是形如</p>
+          <div class="equation">
+            \[
+            \sum_{n=0}^{\infty}a_nx^n=a_0+a_1x+a_2x^2+\cdots
+            \]
+          </div>
+          <p>的函数项级数。它的美妙之处在于"收敛区域永远是一个以原点为中心的对称区间"，由收敛半径 <span class="eq">\(R\)</span> 决定：</p>
+          <div class="equation">
+            \[
+            \frac1R=\limsup_{n\to\infty}\sqrt[n]{|a_n|}
+            \qquad\text{或}\qquad
+            R=\lim_{n\to\infty}\left|\frac{a_n}{a_{n+1}}\right|\ (\text{若极限存在}).
+            \]
+          </div>
+          <div class="proof"><strong>拓扑/几何直观：</strong>收敛半径 <span class="eq">\(R\)</span> 是实轴上以原点为中心、级数"能收得住"的最大半径。它由系数 <span class="eq">\(a_n\)</span> 的"增长速率"决定：<span class="eq">\(\sqrt[n]{|a_n|}\)</span> 度量的是系数每走一步平均放大多少。若平均放大率 <span class="eq">\(\rho\)</span>，则当 <span class="eq">\(|x|&lt;1/\rho=R\)</span> 时，<span class="eq">\(|a_nx^n|\)</span> 以 <span class="eq">\(( |x|\rho)^n\)</span> 的速度衰减（几何级数），级数收敛；当 <span class="eq">\(|x|&gt;R\)</span> 时通项不趋于零，级数发散。于是整个收敛域（拓扑上）就是一个区间 <span class="eq">\((-R,R)\)</span>，两个端点的归属则是边界上最微妙的问题。</div>
+
+          <h3>幂级数在收敛域内的性质</h3>
+          <ul>
+            <li>在 <span class="eq">\((-R,R)\)</span> 内<strong>内闭一致收敛</strong>，和函数连续，且可逐项求导与逐项积分；</li>
+            <li>逐项求导与逐项积分得到的幂级数<strong>收敛半径不变</strong>；</li>
+            <li>区间端点 <span class="eq">\(x=\pm R\)</span> 处的敛散性需单独用数项级数判别法检验。</li>
+          </ul>
+          <div class="proof"><strong>本质：</strong>幂级数在收敛圆内部<strong>内闭一致收敛</strong>，是因为在任一闭子区间上可以被一个几何级数整体压住（这正是 M-判别法）。于是求导、积分、求极限这些"看整体"的运算在内部都能与求和交换顺序。收敛半径求导积分不变，是因为 <span class="eq">\(R\)</span> 只依赖系数增长的<strong>指数速率</strong>，而求导/积分只乘上一个多项式因子 <span class="eq">\(n\)</span> 或 <span class="eq">\(1/n\)</span>，改变不了指数阶的增长——直观上，多项式因子相对于指数增长是"可忽略的"，动不了半径。</div>
+
+          <h3>几个基本展开式</h3>
+          <p>下列展开是幂级数求和与近似计算的"乘法表"，宜熟记：</p>
+          <div class="equation">
+            \[
+            \frac1{1-x}=\sum_{n=0}^{\infty}x^n,\qquad
+            e^x=\sum_{n=0}^{\infty}\frac{x^n}{n!},
+            \]
+          </div>
+          <div class="equation">
+            \[
+            \ln(1+x)=\sum_{n=1}^{\infty}(-1)^{n-1}\frac{x^n}{n},\qquad
+            \sin x=\sum_{n=0}^{\infty}(-1)^n\frac{x^{2n+1}}{(2n+1)!}.
+            \]
+          </div>
+          <div class="note"><strong>本质：</strong>"<span class="eq">\(e^x\)</span> 是所有幂级数里最特殊的一个"——它的收敛半径是 <span class="eq">\(+\infty\)</span>，因为它的系数衰减比任何几何级数都快（<span class="eq">\(1/n!\)</span>）。而 <span class="eq">\(\frac1{1-x}\)</span> 的半径 <span class="eq">\(R=1\)</span>，临界点恰在 <span class="eq">\(x=1\)</span> 处的一个奇点上；这和"收敛半径由最近的一个奇点决定"这一更深刻的复分析直觉相呼应——在实轴上看起来只是"端点"的地方，在复平面上往往藏着函数真正的"坏点"。</div>
+
+          <h2 id="s6">六、幂级数的求和运用</h2>
+          <p>求和问题常见的套路是先"化为幂级数"，再通过对已知展开式的求导、积分或代入把目标暴露出来。常用的手段：</p>
+          <ul>
+            <li><strong>先积分再求导（或反之）：</strong>对 <span class="eq">\(\sum \frac{x^n}{n}\)</span> 先求导得 <span class="eq">\(\frac1{1-x}\)</span>，再积分回 <span class="eq">\(-\ln(1-x)\)</span>，从而把分式型通项的级数变成对数型。</li>
+            <li><strong>代入与微分方程：</strong>把 <span class="eq">\(x\)</span> 取特殊值（如 <span class="eq">\(x=1,\ -1\)</span>）得到数值级数的和；有些级数的和函数满足线性微分方程，解方程即可。</li>
+            <li><strong>组合出几何级数：</strong>凡通项里出现 <span class="eq">\(q^n\)</span> 的，几乎都可以先化成几何级数再求导多次。</li>
+          </ul>
+          <div class="proof"><strong>本质：</strong>求和之所以能用"求导/积分"，靠的就是幂级数在收敛域内的<strong>可逐项求导/逐项积分</strong>——这是第五节那两条性质的直接应用。当我们对 <span class="eq">\(\sum x^n\)</span> 求导 n 次，就把 <span class="eq">\(x^n\)</span> 里的 <span class="eq">\(n\)</span>（以及更高的幂）"搬"到了系数上，从而算出含多项式因子的和。整个过程可以理解为：先在一个已知的"生成函数"上做微积分，再把特定的 <span class="eq">\(x\)</span> 代入还原出想要的常数。这是组合数学里"生成函数"思想的雏形。</div>
+
+          <div class="result">
+            \[
+            \boxed{\;\sum_{n=1}^{\infty}\frac1{2^n}=\;1,\qquad
+            \sum_{n=1}^{\infty}\frac{n}{2^n}=\;2,\qquad
+            \sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n}=\ln 2.\;}
+            \]
+          </div>
+          <p>第一式来自几何级数本身，第二式来自对 <span class="eq">\(\sum x^n\)</span> 的逐项求导后令 <span class="eq">\(x=\frac12\)</span>，第三式来自 <span class="eq">\(\ln(1+x)\)</span> 展开式在 <span class="eq">\(x=1\)</span> 处的取值。它们共同演示了"幂级数把求和解耦成已知展开 + 逐项处理"的威力。</p>
+          <p><strong>一个完整例子</strong>：求 \( \sum_{n=1}^{\infty}\frac{n}{2^n} \)。记 <span class="eq">\(S(x)=\sum_{n=0}^\infty x^n=\frac1{1-x}\)</span>，逐项求导得 <span class="eq">\(S'(x)=\sum_{n=0}^\infty (n+1)x^n=\frac1{(1-x)^2}\)</span>。稍作整理即可把 <span class="eq">\(\sum nx^n\)</span> 与 <span class="eq">\(S'\)</span> 联系起来，令 <span class="eq">\(x=1/2\)</span> 便得到和为 <span class="eq">\(2\)</span>。这套"生成函数求导法"对任意多项式因子都成立。</p>
 
           <h2 id="conclusion">结语</h2>
-          <p>【文章结语】</p>
+          <p>级数这一章最值得反复体会的一件事是：<strong>所有的判别法与求和技巧，最后都在向"比较"和"交换顺序"两个动作靠拢。</strong>正项级数靠比较定敛散，任意项级数靠绝对化后比较，函数项级数靠一致收敛换得求导积分与和函数在"顺序交换"上的自由，幂级数则把这一切浓缩成一份可以背下来的展开表。把这条主线抓在手里，做题就有了坐标系。</p>
+          <p>如果再看深一层：级数理论其实是"无限与有限"边界上的一场谈判。收敛半径、一致收敛、绝对收敛，这些词都在回答同一个问题的不同侧面——<strong>什么时候我们可以放心地把它当成一个"数"或一个"函数"来算，而不用操心那无限多的一串到底怎么排、怎么加。</strong>这层直觉，比任何一条判别法的具体公式都更值得带走。</p>
 
           <!-- ============================================================
                [原文引用 / 联系作者]
@@ -319,20 +480,20 @@
                ============================================================ -->
           <div class="source-box">
             <div class="k">Original Source</div>
-            <p>本文为作者个人学习记录的网页整理版本。原文链接如下：</p>
-            <a class="source-link" href="【原文URL】" target="_blank" rel="noopener">↗ 查看原文</a>
+            <p>本文为作者个人学习记录的网页整理版本，内容主要整理自谢惠民《数学分析习题课讲义》与李扬《数学分析强化讲义》。原文链接如下：</p>
+            <a class="source-link" href="#" target="_blank" rel="noopener">↗ 查看原文</a>
             <div class="notice">
               <strong>联系作者</strong><br>
-              本文内容如有错误、遗漏或其他问题，请联系作者 <span id="noticeAuthor">【作者名】</span> 进行反馈。
+              本文内容如有错误、遗漏或其他问题，请联系作者 <span id="noticeAuthor">Hilbert</span> 进行反馈。
               <br>
-              GitHub：<a id="noticeGithub" href="https://github.com/AsakaMath" target="_blank" rel="noopener">加载中</a>
+              GitHub：<a id="noticeGithub" href="https://github.com/DUTsaver" target="_blank" rel="noopener">加载中</a>
             </div>
           </div>
         </article>
       </div>
 
       <footer>
-        <span>© 2026 · <span id="footerAuthor">【作者名】</span> / Personal Knowledge Archive</span>
+        <span>© 2026 · <span id="footerAuthor">Hilbert</span> / Personal Knowledge Archive</span>
         <span>Built for GitHub Pages · The Archive</span>
       </footer>
     </div>
@@ -344,10 +505,10 @@
 
        作者页建议使用以下 meta 标签，模板会尝试读取：
 
-       <meta name="author-name" content="AsakaMath">
-       <meta name="author-avatar" content="https://github.com/AsakaMath.png?size=200">
+       <meta name="author-name" content="DUTsaver">
+       <meta name="author-avatar" content="https://github.com/DUTsaver.png?size=200">
        <meta name="author-bio" content="Mathematics · Numerical Computation · Computer Science · AI">
-       <meta name="author-github" content="https://github.com/AsakaMath">
+       <meta name="author-github" content="https://github.com/DUTsaver">
        <meta name="author-email" content="your-email@example.com">
        <meta name="author-zhihu" content="https://www.zhihu.com/...">
 
