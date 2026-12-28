@@ -161,6 +161,10 @@
     <a href="#s11">外微分与坐标计算</a>
     <a href="#s12">综合例题与易错点</a>
     <a href="#s13">面试题型索引</a>
+    <a href="#s14">§1.3 平面曲线：正则性与弧长</a>
+    <a href="#s15">曲率、密切圆与曲率公式</a>
+    <a href="#s16">Frenet 标架与 Frenet 公式</a>
+    <a href="#s17">综合例题、面试题型与易错点</a>
   </nav>
   <div class="profile">
     <div class="profile-row">
@@ -610,12 +614,440 @@
       <p>向量的现代观点逐渐形成于 19 世纪。Hamilton 的四元数研究、Grassmann 的外代数思想，以及 Gibbs、Heaviside 对向量分析的整理，共同推动了今天熟悉的点积、叉积和向量分析记号的发展。内积把长度和角度纳入线性空间；三维叉积把定向面积与法向方向结合；混合积则把三维定向体积写成行列式。现代微分几何进一步把这些概念推广到每一点的切空间，并用微分形式与外微分组织局部几何和积分理论。</p>
       <p>这一历史线索也解释了课程的安排：先在熟悉的 \(E^3\) 中建立向量与度量，再把向量附着到点上形成切向量，随后用微分形式描述方向、面积和体积，最后进入曲线、曲面及其内蕴几何。</p>
 
+
+      <section id="s14">
+        <h2>十四、§1.3 平面曲线：正则性、参数与弧长</h2>
+        <p class="section-lead">本节从参数曲线开始，把前面学过的向量值函数求导、内积和正交关系真正用于曲线几何。核心问题是：怎样判断参数化是否退化？怎样选择一个更自然的参数？</p>
+
+        <h3>1. 参数曲线与速度向量</h3>
+        <p>平面参数曲线是一个光滑映射</p>
+        \[
+          r:I\longrightarrow \mathbb R^2,\qquad
+          r(t)=(x(t),y(t)).
+        \]
+        <p>参数 \(t\) 变化时，点 \(r(t)\) 在平面中运动。逐分量求导得到</p>
+        \[
+          r'(t)=(x'(t),y'(t)).
+        \]
+        <p>它是曲线的速度向量：方向表示运动的瞬时方向，模长</p>
+        \[
+          |r'(t)|=\sqrt{x'(t)^2+y'(t)^2}
+        \]
+        <p>表示速度大小。这里的 \(t\) 是参数轴上的点；\(r(t)\) 是平面上的位置；\(r'(t)\) 是平面中的向量，三者不要混为一谈。</p>
+
+        <h3>2. 正则曲线：速度不能为零</h3>
+        <div class="definition">
+          <div class="k">定义 · 正则参数曲线</div>
+          <p>若 \(r:I\to\mathbb R^2\) 光滑，并且对每个 \(t\in I\) 都有</p>
+          \[
+            \boxed{r'(t)\ne 0}
+          \]
+          <p>则称 \(r\) 为正则曲线。坐标形式等价于</p>
+          \[
+            \boxed{x'(t)^2+y'(t)^2>0.}
+          \]
+        </div>
+        <p>正则的意思是：当前参数化在每一点都有非零的一阶运动方向。它排除了速度向量突然变成零向量的参数退化，但不要求曲线没有自交，也不要求参数化一定是全局单射。</p>
+
+        <h4>例 1：正则曲线</h4>
+        \[
+          r(t)=(t,t^2),\qquad r'(t)=(1,2t).
+        \]
+        <p>因为第一分量恒为 \(1\)，所以 \(r'(t)\ne0\) 对所有 \(t\) 成立。这条抛物线的这个参数化处处正则。</p>
+
+        <h4>例 2：在一个点退化的参数化</h4>
+        \[
+          r(t)=(t^2,t^3),\qquad r'(t)=(2t,3t^2).
+        \]
+        <p>当 \(t=0\) 时 \(r'(0)=(0,0)\)，所以它不是正则参数曲线。注意：这个映射本身事实上是单射；“不是正则”不能误说成“不是单射”。它的问题是原点处微分退化，而不是两个参数映到同一点。</p>
+
+        <h3>3. 浸入：从线性映射的角度理解正则性</h3>
+        <p>曲线 \(r:I\to\mathbb R^2\) 在参数 \(t\) 处的微分是一个线性映射</p>
+        \[
+          dr_t:T_tI\longrightarrow T_{r(t)}\mathbb R^2.
+        \]
+        <p>直观上，\(T_tI\) 是参数轴在点 \(t\) 处的切向量空间，一维；\(T_{r(t)}\mathbb R^2\) 是平面在点 \(r(t)\) 处的切向量空间，二维。选用自然坐标识别后，可以分别把它们看成 \(\mathbb R\) 和 \(\mathbb R^2\)。</p>
+        <p>输入切向量 \(h\in T_tI\cong\mathbb R\)，根据微分定义和链式法则：</p>
+        \[
+        \begin{aligned}
+          dr_t(h)
+          &=\left.\frac{d}{d\varepsilon}\right|_{\varepsilon=0}
+              r(t+\varepsilon h)\\
+          &=\left.\frac{d}{d\varepsilon}\right|_{\varepsilon=0}
+              \bigl(x(t+\varepsilon h),y(t+\varepsilon h)\bigr)\\
+          &=\bigl(hx'(t),hy'(t)\bigr)
+           =h\,r'(t).
+        \end{aligned}
+        \]
+        <p>因此</p>
+        \[
+          \boxed{dr_t(h)=h\,r'(t).}
+        \]
+        <p>若 \(r'(t)\ne0\)，则 \(dr_t(h)=0\) 只能推出 \(h=0\)，所以 \(dr_t\) 是单射。反过来，如果 \(r'(t)=0\)，则 \(dr_t(h)=0\) 对所有 \(h\) 都成立，微分不可能是单射。</p>
+        <div class="theorem">
+          <div class="k">定义与等价关系 · 浸入</div>
+          <p>光滑映射 \(F:M^m\to N^n\) 若在每一点 \(p\) 的微分 \(dF_p:T_pM\to T_{F(p)}N\) 都是单射，就称为浸入（immersion）。等价地，\(\operatorname{rank}(dF_p)=m\)。对于一维参数曲线：</p>
+          \[
+            \boxed{r\text{ 是浸入}\iff r'(t)\ne0\text{ 对所有 }t.}
+          \]
+        </div>
+        <p><strong>重要区分：</strong>浸入要求每一点的微分单射，不要求映射整体单射。一个浸入曲线可以自交；单射是关于不同参数值的全局条件，浸入是关于每一点微分的局部条件。</p>
+
+        <h3>4. 曲线长度与弧长函数</h3>
+        <p>参数区间 \([a,b]\) 上曲线的长度定义为</p>
+        \[
+          \boxed{L=\int_a^b|r'(t)|\,dt
+          =\int_a^b\sqrt{x'(t)^2+y'(t)^2}\,dt.}
+        \]
+        <p>固定起点参数 \(a\)，定义从 \(a\) 走到 \(t\) 的弧长函数</p>
+        \[
+          \boxed{s(t)=\int_a^t|r'(u)|\,du.}
+        \]
+        <p>由微积分基本定理：</p>
+        \[
+          \boxed{\frac{ds}{dt}=s'(t)=|r'(t)|.}
+        \]
+        <p>若 \(r\) 正则，则 \(|r'(t)|>0\)，于是 \(s'(t)>0\)。因此 \(s(t)\) 严格递增，并且由一元反函数定理，在每个参数点附近存在光滑反函数 \(t=t(s)\)。这就是正则性保证弧长可以作为新的局部参数的原因。</p>
+
+        <h3>5. 弧长参数化与单位速度</h3>
+        <p>把原曲线改用弧长 \(s\) 参数化，定义</p>
+        \[
+          \alpha(s)=r(t(s)).
+        \]
+        <p>链式法则给出</p>
+        \[
+          \alpha'(s)=r'(t)\frac{dt}{ds}.
+        \]
+        <p>又因为 \(ds/dt=|r'(t)|\)，所以</p>
+        \[
+          \frac{dt}{ds}=\frac{1}{|r'(t)|}.
+        \]
+        <p>代入可得</p>
+        \[
+          \boxed{\alpha'(s)=\frac{r'(t)}{|r'(t)|},\qquad
+          |\alpha'(s)|=1.}
+        \]
+        <p>因此弧长参数化的速度大小恒等于 \(1\)。参数 \(s\) 增加 \(\Delta s\)，沿曲线前进的弧长就增加 \(\Delta s\)。注意讲义 OCR 或转录中若出现 \(|\alpha'(s)|=0\)，应以以上链式法则推导为准，正确结果是 \(1\)。</p>
+
+        <div class="example">
+          <div class="k">例 3 · 抛物线的弧长参数</div>
+          <p>对 \(r(t)=(t,t^2)\)，速度大小为</p>
+          \[
+            |r'(t)|=\sqrt{1+4t^2}.
+          \]
+          <p>因此弧长函数（从 \(t=0\) 开始）为</p>
+          \[
+            s(t)=\int_0^t\sqrt{1+4u^2}\,du.
+          \]
+          <p>这个积分可以求出，但反解 \(t=t(s)\) 通常不简洁。实际计算曲率时，我们往往不必真的求出反函数，而是使用后面的一般参数曲率公式。</p>
+        </div>
+      </section>
+
+      <section id="s15">
+        <h2>十五、曲率、密切圆与曲率公式</h2>
+        <h3>1. 为什么需要曲率？</h3>
+        <p>切向量描述曲线此刻朝哪个方向前进，却不能单独说明曲线弯曲得有多厉害。直线的弯曲程度为零；圆半径越小，弯曲越急。我们希望用一个数值刻画曲线在一点附近的弯曲程度，这个数就是曲率。</p>
+
+        <h3>2. 密切圆的几何来源</h3>
+        <p>平面上三个不共线的点唯一确定一个圆。取曲线上三个彼此不同的点 \(r(t_1),r(t_2),r(t_3)\)，它们确定一个圆，称为三点圆。让三个参数都趋近 \(t_0\)，如果三点圆的圆心趋向一个极限点 \(C\)，极限圆称为曲线在 \(r(t_0)\) 处的密切圆（osculating circle），其圆心称为密切圆心。</p>
+        <p>密切圆不是任意经过曲线上一点的圆，而是由曲线在该点附近的局部变化确定的极限圆。它同时贴合曲线的位置、切线方向和二阶弯曲信息。</p>
+
+        <h3>3. 弧长参数下密切圆心的方程</h3>
+        <p>以下令 \(r=r(s)\) 为弧长参数曲线，因此</p>
+        \[
+          |r'(s)|=1.
+        \]
+        <p>对 \(\langle r',r'\rangle=1\) 求导：</p>
+        \[
+          2\langle r'',r'\rangle=0
+          \quad\Longrightarrow\quad
+          \boxed{\langle r'',r'\rangle=0.}
+        \]
+        <p>所以 \(r''\) 与单位切向量 \(r'\) 垂直。若密切圆心为 \(C\)，圆心到曲线上点的半径垂直于切线，故</p>
+        \[
+          \langle r',r-C\rangle=0.
+        \]
+        <p>再对三点圆极限关系取极限，可得</p>
+        \[
+          \langle r'',r-C\rangle+|r'|^2=0.
+        \]
+        <p>由于 \(|r'|=1\)，于是密切圆心满足</p>
+        \[
+          \boxed{
+          \begin{cases}
+            \langle r',r-C\rangle=0,\\
+            \langle r'',r-C\rangle=-1.
+          \end{cases}}
+        \]
+        <p>在平面中，\(r-C\) 与 \(r'\) 垂直，而 \(r''\) 也与 \(r'\) 垂直。因此在非退化情形 \(r''\ne0\) 下，\(r''\) 与 \(r-C\) 平行。写成 \(r''=a(r-C)\)，代入第二式得到 \(a|r-C|^2=-1\)，从而 \(a<0\)，并且</p>
+        \[
+          \boxed{R=|r-C|=\frac{1}{|r''(s)|}.}
+        \]
+        <p>这说明密切圆半径与二阶导数模长互为倒数。</p>
+
+        <h3>4. 曲率的定义</h3>
+        <div class="definition">
+          <div class="k">几何曲率 · 非负</div>
+          <p>弧长参数下，平面正则曲线在非退化点的几何曲率定义为密切圆半径的倒数：</p>
+          \[
+            \boxed{\kappa_{\mathrm{geom}}(s)=\frac1R=|r''(s)|\ge0.}
+          \]
+          <p>直线的曲率为 \(0\)；半径为 \(R\) 的圆的曲率为 \(1/R\)。</p>
+        </div>
+        <p>注意公式 \(\kappa_{\mathrm{geom}}=|r''|\) 依赖弧长参数条件 \(|r'|=1\)。如果 \(t\) 是任意参数，不能直接把 \(|r''(t)|\) 当作曲率。</p>
+
+        <h3>5. 一般参数下的曲率公式（定理 1.10）</h3>
+        <p>实际题目通常给出 \(r(t)=(x(t),y(t))\)，不一定先给弧长参数。此时可以直接使用：</p>
+        \[
+          \boxed{
+          \kappa_{\mathrm{signed}}(t)=
+          \frac{x'(t)y''(t)-x''(t)y'(t)}
+          {(x'(t)^2+y'(t)^2)^{3/2}}.
+          }
+        \]
+        <p>这是带符号曲率。几何曲率为它的绝对值：</p>
+        \[
+          \boxed{
+          \kappa_{\mathrm{geom}}(t)=
+          \frac{|x'y''-x''y'|}
+          {(x'^2+y'^2)^{3/2}}.
+          }
+        \]
+
+        <h4>公式推导：从单位切向量出发</h4>
+        <p>记速度 \(v=|r'(t)|\)，单位切向量 \(T=r'/v\)。弧长微分满足 \(ds/dt=v\)，故 \(d/ds=(1/v)d/dt\)。取正法向量 \(N=(-T_y,T_x)\)，则带符号曲率为</p>
+        \[
+          \kappa_{\mathrm{signed}}
+          =\left\langle\frac{dT}{ds},N\right\rangle
+          =\frac1v\det(T,T').
+        \]
+        <p>由 \(T=r'/v\) 求导，并利用 \(\det(r',r')=0\)，得到</p>
+        \[
+          \det(T,T')=\frac{\det(r',r'')}{v^2}.
+        \]
+        <p>因此</p>
+        \[
+          \kappa_{\mathrm{signed}}
+          =\frac{\det(r',r'')}{v^3}
+          =\frac{x'y''-y'x''}{(x'^2+y'^2)^{3/2}}.
+        \]
+        <p>分子是速度向量与加速度向量的二维行列式，记录转向方向；分母是速度大小的三次方，保证曲率不依赖正则参数的速度快慢。</p>
+
+        <div class="example">
+          <div class="k">例 4 · 圆的曲率</div>
+          <p>半径为 \(R>0\) 的逆时针圆可写为</p>
+          \[
+            r(s)=\left(R\cos\frac{s}{R},R\sin\frac{s}{R}\right).
+          \]
+          <p>求导：</p>
+          \[
+            r'(s)=\left(-\sin\frac{s}{R},\cos\frac{s}{R}\right),
+          \]
+          \[
+            r''(s)=\left(-\frac1R\cos\frac{s}{R},-\frac1R\sin\frac{s}{R}\right).
+          \]
+          <p>于是 \(|r'|=1\)，且</p>
+          \[
+            \boxed{\kappa_{\mathrm{geom}}=|r''|=\frac1R.}
+          \]
+          <p>圆的曲率为常数；半径越小，曲率越大。</p>
+        </div>
+
+        <div class="example">
+          <div class="k">例 5 · 抛物线在原点的曲率</div>
+          <p>令 \(r(t)=(t,t^2)\)。则</p>
+          \[
+            x'=1,\quad y'=2t,\quad x''=0,\quad y''=2.
+          \]
+          <p>代入一般参数公式：</p>
+          \[
+            \kappa_{\mathrm{signed}}(t)
+            =\frac{1\cdot2-0\cdot2t}{(1+4t^2)^{3/2}}
+            =\frac{2}{(1+4t^2)^{3/2}}.
+          \]
+          <p>在 \(t=0\) 处：</p>
+          \[
+            \boxed{\kappa(0)=2.}
+          \]
+          <p>因为该点的分子为正，带符号曲率为正；几何曲率也是 \(2\)。对应密切圆半径为 \(R=1/2\)。</p>
+        </div>
+      </section>
+
+      <section id="s16">
+        <h2>十六、Frenet 标架与 Frenet 公式</h2>
+        <h3>1. 为什么沿曲线建立活动标架？</h3>
+        <p>曲线在不同点的切线方向通常不同。固定的平面坐标基 \(e_1,e_2\) 不会跟随曲线转动，因此我们希望在每一点都选一组适应曲线的正交单位向量：一个沿切线，一个沿法线。这组随参数变化的基就是平面曲线的 Frenet 标架。</p>
+        <p>以下设曲线用弧长参数 \(s\) 表示，并在讨论区间内曲率非零，以便法向量方向处处有意义。</p>
+
+        <h3>2. 单位切向量与单位正法向量</h3>
+        <p>定义单位切向量</p>
+        \[
+          \boxed{T(s)=r'(s),\qquad |T(s)|=1.}
+        \]
+        <p>在有向平面中，规定把 \(T\) 逆时针旋转 \(90^\circ\) 得到单位正法向量：</p>
+        \[
+          \boxed{N(s)=(-T_2(s),T_1(s)).}
+        \]
+        <p>于是</p>
+        \[
+          |T|=|N|=1,\qquad \langle T,N\rangle=0.
+        \]
+        <p>因此 \(\{T,N\}\) 是正交标准基；加上曲线点 \(r(s)\)，得到活动标架 \(\{r(s);T(s),N(s)\}\)。</p>
+
+        <h3>3. 推导第一条 Frenet 公式</h3>
+        <p>由 \(\langle T,T\rangle=1\)，对 \(s\) 求导：</p>
+        \[
+          2\langle T',T\rangle=0
+          \quad\Longrightarrow\quad T'\perp T.
+        \]
+        <p>平面中垂直于 \(T\) 的方向只有 \(N\) 这一条，因此存在标量函数 \(k(s)\)，使</p>
+        \[
+          T'=kN.
+        \]
+        <p>取与 \(N\) 的内积，得到 \(k=\langle T',N\rangle\)。按前面固定的正法向约定，这个系数就是带符号曲率。因此</p>
+        \[
+          \boxed{T'(s)=\kappa_{\mathrm{signed}}(s)N(s).}
+        \]
+        <p>若只使用非负几何曲率，则需要同时记录曲线的弯曲侧；不能在任意转向的曲线上不加说明地把带符号曲率替换成绝对值。</p>
+
+        <h3>4. 推导第二条 Frenet 公式</h3>
+        <p>由 \(\langle N,N\rangle=1\) 求导：</p>
+        \[
+          \langle N',N\rangle=0.
+        \]
+        <p>所以 \(N'\) 与 \(N\) 垂直，必与 \(T\) 平行。设 \(N'=\lambda T\)。再对 \(\langle T,N\rangle=0\) 求导：</p>
+        \[
+          \langle T',N\rangle+\langle T,N'\rangle=0.
+        \]
+        <p>代入 \(T'=\kappa_{\mathrm{signed}}N\)、\(N'=\lambda T\)，并使用 \(|T|=|N|=1\)：</p>
+        \[
+          \kappa_{\mathrm{signed}}+\lambda=0.
+        \]
+        <p>因此 \(\lambda=-\kappa_{\mathrm{signed}}\)，即</p>
+        \[
+          \boxed{N'(s)=-\kappa_{\mathrm{signed}}(s)T(s).}
+        \]
+
+        <div class="theorem">
+          <div class="k">平面曲线 Frenet 公式</div>
+          \[
+            \boxed{
+            \begin{cases}
+              T'(s)=\kappa_{\mathrm{signed}}(s)N(s),\\
+              N'(s)=-\kappa_{\mathrm{signed}}(s)T(s).
+            \end{cases}}
+          \]
+          <p>它描述活动标架随弧长的变化：切向量的变化沿法向，法向量的变化沿切向，变化速率由带符号曲率控制。</p>
+        </div>
+
+        <h3>5. 矩阵形式</h3>
+        <p>把 \(T,N\) 作为列向量排列，可写成</p>
+        \[
+          \boxed{
+          \frac{d}{ds}
+          \begin{pmatrix}T&N\end{pmatrix}
+          =
+          \begin{pmatrix}T&N\end{pmatrix}
+          \begin{pmatrix}
+            0&-\kappa_{\mathrm{signed}}\\
+            \kappa_{\mathrm{signed}}&0
+          \end{pmatrix}.}
+        \]
+        <p>右侧矩阵是反对称矩阵。这并非偶然：正交标架在变化过程中必须保持内积关系，标架的瞬时变化矩阵因此具有反对称性。</p>
+
+        <h3>6. 圆的 Frenet 标架</h3>
+        <p>对逆时针圆</p>
+        \[
+          r(s)=\left(R\cos\frac{s}{R},R\sin\frac{s}{R}\right),
+        \]
+        <p>有</p>
+        \[
+          T(s)=\left(-\sin\frac{s}{R},\cos\frac{s}{R}\right),
+        \]
+        \[
+          N(s)=\left(-\cos\frac{s}{R},-\sin\frac{s}{R}\right).
+        \]
+        <p>直接求导：</p>
+        \[
+          T'=\frac1R N,\qquad N'=-\frac1R T.
+        \]
+        <p>所以带符号曲率为 \(1/R\)，与前面密切圆定义得到的曲率一致。</p>
+
+        <h3>7. 带符号曲率与几何曲率：不要混淆</h3>
+        <ul>
+          <li>几何曲率 \(\kappa_{\mathrm{geom}}\) 是非负数，表示弯曲程度。</li>
+          <li>带符号曲率 \(\kappa_{\mathrm{signed}}\) 还记录相对于选定平面定向和参数方向的转向侧。</li>
+          <li>二者满足 \(\kappa_{\mathrm{geom}}=|\kappa_{\mathrm{signed}}|\)。</li>
+          <li>把参数方向反过来，带符号曲率会变号；几何曲率不变。</li>
+        </ul>
+        <p>因此在 Frenet 公式中，若 \(N\) 按逆时针旋转 \(90^\circ\) 定义，就应使用与该约定相匹配的带符号曲率。</p>
+      </section>
+
+      <section id="s17">
+        <h2>十七、§1.3 综合题型、解题流程与易错点</h2>
+        <h3>1. 面试题型索引</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>题型</th><th>核心公式 / 知识点</th><th>标准解题路线</th></tr></thead>
+            <tbody>
+              <tr><td>判断正则性</td><td>\(r'(t)\ne0\)</td><td>逐分量求导，检查是否存在速度为零的参数点。</td></tr>
+              <tr><td>判断是否为浸入</td><td>\(dr_t(h)=hr'(t)\)</td><td>检查微分核是否只有零向量；曲线情形等价于正则。</td></tr>
+              <tr><td>求曲线长度</td><td>\(L=\int_a^b|r'(t)|dt\)</td><td>先求速度模，再积分。</td></tr>
+              <tr><td>构造弧长参数</td><td>\(s(t)=\int_a^t|r'(u)|du\)</td><td>求 \(s'\)，利用正则性和反函数定理局部换参。</td></tr>
+              <tr><td>证明单位速度</td><td>\(dr/ds=r'(t)/|r'(t)|\)</td><td>链式法则结合 \(dt/ds=1/|r'|\)。</td></tr>
+              <tr><td>弧长参数下求曲率</td><td>\(\kappa_{\rm geom}=|r''(s)|\)</td><td>先确认 \(|r'|=1\)，再求二阶导数模。</td></tr>
+              <tr><td>一般参数下求曲率</td><td>\(\frac{x'y''-x''y'}{(x'^2+y'^2)^{3/2}}\)</td><td>求一、二阶导数，代入公式；若求几何曲率再取绝对值。</td></tr>
+              <tr><td>求 Frenet 标架</td><td>\(T=r'/|r'|,\ N=(-T_2,T_1)\)</td><td>先求单位切向量，再按平面定向旋转 \(90^\circ\)。</td></tr>
+              <tr><td>证明 Frenet 公式</td><td>\(\langle T,T\rangle=\langle N,N\rangle=1,\ \langle T,N\rangle=0\)</td><td>分别求导，利用正交性确定导数方向和系数。</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2. 常见错误清单</h3>
+        <ul>
+          <li>把 \(r'(t)\ne0\) 误解成曲线必须全局单射。正则性只排除微分退化，不排除自交。</li>
+          <li>把 \(t\)（参数点）、\(h\)（参数方向切向量）和 \(r'(t)\)（目标平面中的速度向量）混为一谈。</li>
+          <li>认为弧长参数存在只因为“弧长是长度”。严格理由是 \(s'(t)=|r'(t)|>0\)，再用反函数定理。</li>
+          <li>忘记弧长参数化后 \(|dr/ds|=1\)，误写成 \(0\)。</li>
+          <li>在任意参数下直接使用 \(\kappa=|r''(t)|\)。这个简式只适用于弧长参数。</li>
+          <li>混淆密切圆半径 \(R\) 和曲率 \(\kappa\)：二者互为倒数。</li>
+          <li>混淆非负几何曲率与带符号曲率；Frenet 公式中的系数必须与法向量的定向约定一致。</li>
+          <li>构造正法向量时没有说明旋转方向，导致曲率公式整体差一个负号。</li>
+        </ul>
+
+        <h3>3. 本节关键公式汇总</h3>
+        \[
+          \begin{aligned}
+            &\text{正则性:} &&r'(t)\ne0,\\
+            &\text{速度:} &&v(t)=|r'(t)|,\\
+            &\text{弧长:} &&s(t)=\int_a^t|r'(u)|\,du,\quad s'=|r'|>0,\\
+            &\text{弧长参数:} &&\left|\frac{dr}{ds}\right|=1,\\
+            &\text{弧长参数曲率:} &&\kappa_{\rm geom}=|r''(s)|,\\
+            &\text{一般参数曲率:} &&
+            \kappa_{\rm signed}=\frac{x'y''-x''y'}{(x'^2+y'^2)^{3/2}},\\
+            &\text{Frenet:} &&T'=\kappa_{\rm signed}N,\quad
+            N'=-\kappa_{\rm signed}T.
+          \end{aligned}
+        \]
+
+        <h3>4. 学完 §1.3 后应达到的程度</h3>
+        <ul>
+          <li>能用自己的话解释正则曲线和浸入，并区分浸入与单射。</li>
+          <li>能从 \(s'(t)=|r'(t)|>0\) 解释弧长参数为何局部可用，并完整推导单位速度性质。</li>
+          <li>能解释密切圆的几何意义，知道曲率是密切圆半径的倒数。</li>
+          <li>能在弧长参数与一般参数两种情形下正确计算曲率。</li>
+          <li>能从正交归一关系逐步推导 Frenet 公式，而不是只背结论。</li>
+          <li>能清楚说明带符号曲率、几何曲率、法向量定向三者之间的关系。</li>
+        </ul>
+        <div class="notice">学习记录说明：本节记录本次对话实际讲授的 §1.3 内容，包括正则曲线、浸入、弧长参数、密切圆、曲率公式和 Frenet 标架。后续继续学习时，应在本节之后增补，不覆盖前面 §1.1 与 §1.2 的内容。</div>
+      </section>
+
       <div class="source-box">
         <div class="k">SOURCE & COURSE</div>
-        <p><strong>主要依据：</strong>刘世平老师 USTC 2022 Fall《Differential Geometry H》课堂笔记，《微分几何 H 笔记.pdf》第 2—4 页，第一章 §1.1「欧氏空间」与 §1.2「微分形式」。定理 1.1、定理 1.2、四个微分公式、向量值函数练习和微分形式定义均按该讲义整理。</p>
+        <p><strong>主要依据：</strong>刘世平老师 USTC 2022 Fall《Differential Geometry H》课堂笔记，第一章 §1.1「欧氏空间」、§1.2「微分形式」与 §1.3「平面曲线」相关课堂内容。定理 1.1、定理 1.2、四个微分公式、向量值函数练习和微分形式定义均按该讲义整理。</p>
         <p><strong>补充说明：</strong>历史背景、坐标推导、例题和部分解释为辅助学习而添加，已与讲义原有内容区分。讲义中向量外积与形式楔积都使用 \(\wedge\) 记号，本文按输入对象区分其含义。</p>
         <a class="source-link" href="http://staff.ustc.edu.cn/~spliu/Teach_DG2022.html" target="_blank" rel="noopener">↗ Course Homepage</a>
-        <div class="notice">本文为持续更新的第一章学习档案。本版重点补全 §1.1 与 §1.2 的基础内容；后续新增课堂内容时应在对应章节增补，保留现有结构和视觉风格。下一节课程内容是 §1.3「平面曲线」。</div>
+        <div class="notice">本文为持续更新的第一章学习档案。本版已整理 §1.1「欧氏空间」、§1.2「微分形式」与 §1.3「平面曲线」的阶段性学习内容；后续新增课堂内容时应在对应章节增补，保留现有结构和视觉风格。</div>
       </div>
       <footer><span>© 2026 · AsakaMath / Personal Knowledge Archive</span><span>Built for GitHub Pages · Mathematics</span></footer>
     </article>
