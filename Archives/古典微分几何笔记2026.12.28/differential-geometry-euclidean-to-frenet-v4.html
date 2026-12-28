@@ -72,7 +72,8 @@
     .pill{padding:5px 8px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.48)}
     .hero{margin:8px 0 42px;background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
     .hero-art{display:block;width:100%;height:auto;background:#f8f4eb}
-    #heroCanvas{display:block;width:100%;height:370px;background:#f8f4eb;cursor:crosshair}
+    #heroCanvas{display:block;width:100%;height:540px;background:#f8f4eb;cursor:crosshair;touch-action:pan-y}
+    @media(max-width:700px){#heroCanvas{height:440px}}
     .hero-caption{padding:13px 16px;color:var(--soft);font-size:10px;line-height:1.7;border-top:1px solid var(--line)}
     article{background:rgba(255,253,248,.72);border:1px solid var(--line);border-radius:22px;padding:36px 44px 46px;box-shadow:0 3px 0 rgba(23,23,23,.018)}
     .lead{font-size:16px!important;line-height:2.05!important;color:#393630!important}
@@ -200,7 +201,7 @@
 
     <figure class="hero">
       <canvas id="heroCanvas" aria-label="欧氏空间中的坐标标架与带基点的切向量，粒子会随鼠标移动产生互动"></canvas>
-      <figcaption class="hero-caption">Figure 01 · 欧氏空间中的坐标标架与带基点的切向量。示意图用于区分自由向量和点 \\(p\\) 处的切向量 \\(v_p\\)。把鼠标移到图上，粒子会四处散开并重新聚拢。</figcaption>
+      <figcaption class="hero-caption">Figure 01 · 粒子几何剧场。形状名称由粒子聚合而成；中央曲面在三维空间中连续变形。移动鼠标可同时扰动标题与几何粒子。</figcaption>
     </figure>
 
     <article id="article">
@@ -1034,487 +1035,170 @@
   sections.forEach(section=>observer.observe(section));
 
   // ==============================================================
-  // Figure 01 · 古典微分几何 3D 立体形状 + 标架粒子动画
-  // 使用经典空间曲面 / 曲线生成粒子云，3/4 视角立体投影，
-  // 每个形态都展现其 Frenet / 曲面标架（切向·法向·副法向），
-  // 鼠标靠近时粒子散开，移开后重新聚拢；右下角显示当前形态名称。
+  // Figure 01 · 3D differential-geometry particle morph system
+  // 所有形状统一重采样为相同粒子数，保证真正连续的形态插值。
+  // 鼠标产生局部排斥力，粒子带惯性散开并由弹簧力回归曲面。
   // ==============================================================
   (function(){
+    'use strict';
     var canvas = document.getElementById('heroCanvas');
-    if (!canvas) return;
+    if (!canvas || !canvas.getContext) return;
     var ctx = canvas.getContext('2d');
-    var DPR = Math.min(window.devicePixelRatio || 1, 2);
-    var W = 0, H = 0;
-    var mouse = { x: -1e4, y: -1e4, active: false };
+    var W=1, H=1, DPR=Math.min(window.devicePixelRatio||1,2);
+    var COUNT=1150, TAU=Math.PI*2;
+    var mouse={x:-9999,y:-9999,active:false,down:false};
+    var palette={bg:'#f8f4eb',ink:'#303b46',accent:'#8c2d40',blue:'#496d91',gold:'#bd963e',muted:'#938878'};
+    var yaw=-.58, pitch=-.32, spin=0;
+    var current=[], target=[], particles=[];
+    var TITLE_COUNT=250, titleParticles=[], titleTarget=[];
+    var shapeIndex=0, elapsed=0, lastTime=0;
+    var HOLD=2850, MORPH=1450;
+    var morphing=false, morphElapsed=0;
 
-    var BG      = 'rgba(248,244,235,0)';
-    var INK     = '#303b46';
-    var ACCENT  = '#8c2d40';
-    var GOLD    = '#c9a13b';
-    var SOFT    = '#b9ad9c';
-    var BLUE    = '#3a5f8a';
+    function addGrid(out,u0,u1,nu,v0,v1,nv,fn){
+      for(var i=0;i<=nu;i++) for(var j=0;j<=nv;j++){
+        var q=fn(u0+(u1-u0)*i/nu,v0+(v1-v0)*j/nv);
+        if(q && q.every(Number.isFinite)) out.push(q);
+      }
+    }
+    function sphere(o){addGrid(o,0,Math.PI,34,0,TAU,44,function(u,v){return [Math.sin(u)*Math.cos(v),Math.cos(u),Math.sin(u)*Math.sin(v)];});}
+    function ellipsoid(o){addGrid(o,0,Math.PI,34,0,TAU,44,function(u,v){return [1.45*Math.sin(u)*Math.cos(v),1.0*Math.cos(u),.78*Math.sin(u)*Math.sin(v)];});}
+    function cylinder(o){addGrid(o,0,TAU,52,-1.35,1.35,24,function(u,v){return [Math.cos(u),v,Math.sin(u)];});}
+    function cone(o){addGrid(o,0,TAU,54,0,1.9,25,function(u,v){var r=1.25*(1-v/1.9);return [r*Math.cos(u),v-.95,r*Math.sin(u)];});}
+    function hyperboloid(o){addGrid(o,0,TAU,54,-1.05,1.05,28,function(u,v){var c=Math.cosh(v),s=Math.sinh(v);return [c*Math.cos(u),1.05*s,c*Math.sin(u)];});}
+    function saddle(o){addGrid(o,-1.5,1.5,38,-1.5,1.5,38,function(u,v){return [u,.48*(u*u-v*v),v];});}
+    function paraboloid(o){addGrid(o,0,TAU,52,0,1.55,28,function(u,r){return [r*Math.cos(u),.72*r*r,r*Math.sin(u)];});}
+    function torus(o){addGrid(o,0,TAU,48,0,TAU,34,function(u,v){var R=1.05,r=.43;return [(R+r*Math.cos(v))*Math.cos(u),r*Math.sin(v),(R+r*Math.cos(v))*Math.sin(u)];});}
+    function helicoid(o){addGrid(o,-1.35,1.35,30,-Math.PI*1.7,Math.PI*1.7,40,function(u,v){return [u*Math.cos(v),.38*v,u*Math.sin(v)];});}
+    function catenoid(o){addGrid(o,0,TAU,52,-1.18,1.18,30,function(u,v){var r=.48*Math.cosh(v);return [r*Math.cos(u),v,r*Math.sin(u)];});}
+    function pseudosphere(o){addGrid(o,.13,2.75,40,0,TAU,48,function(u,v){var r=Math.sin(u),y=Math.cos(u)+Math.log(Math.tan(u/2));return [r*Math.cos(v),y,r*Math.sin(v)];});}
+    function mobius(o){addGrid(o,0,TAU,72,-.48,.48,10,function(u,v){var r=1+.5*v*Math.cos(u/2);return [1.18*r*Math.cos(u),.72*v*Math.sin(u/2),1.18*r*Math.sin(u)];});}
+    function klein(o){addGrid(o,0,TAU,72,0,TAU,28,function(u,v){var a=2.1+Math.cos(u/2)*Math.sin(v)-Math.sin(u/2)*Math.sin(2*v);return [.52*a*Math.cos(u),.62*(Math.sin(u/2)*Math.sin(v)+Math.cos(u/2)*Math.sin(2*v)),.52*a*Math.sin(u)];});}
+    function helix(o){for(var i=0;i<1300;i++){var t=i/1299*TAU*3.4;o.push([.78*Math.cos(t),1.05*(i/1299-.5)*2,.78*Math.sin(t)]);}}
+    function circle(o){for(var i=0;i<1300;i++){var t=i/1299*TAU;o.push([Math.cos(t),Math.sin(t),0]);}}
+    function trefoil(o){for(var i=0;i<1500;i++){var t=i/1499*TAU;var r=.72+.28*Math.cos(3*t);o.push([r*Math.cos(2*t),.42*Math.sin(3*t),r*Math.sin(2*t)]);}}
+    function sphericalSpiral(o){for(var i=0;i<1500;i++){var t=i/1499*TAU*5, lat=-1.35+2.7*i/1499;o.push([Math.cos(lat)*Math.cos(t),Math.sin(lat),Math.cos(lat)*Math.sin(t)]);}}
+    function cardioid(o){addGrid(o,0,TAU,72,-.42,.42,14,function(u,v){var r=.72*(1-Math.cos(u));return [r*Math.cos(u),v,r*Math.sin(u)];});}
+    function waveSurface(o){addGrid(o,-1.5,1.5,42,-1.5,1.5,42,function(u,v){return [u,.32*Math.sin(2*u)*Math.cos(2*v),v];});}
 
-    // ---- 3D 参数 / 视角 ----
-    var YAW = -0.55, PITCH = -0.35, DIST = 3.6;
-    var SCALE_GT = 150;   // 每形状内部再自动缩放
-
-    // ---- 形态列表（空间立体形状 + 名称 + 生成采样） ----
-    var SHAPES = [
-      { name:'球面 S² · 恒定正曲率',  build: buildSphere },
-      { name:'椭球面（三轴）',        build: buildEllipsoid },
-      { name:'圆柱面（直纹面）',      build: buildCylinder },
-      { name:'圆锥面（直纹面）',      build: buildCone },
-      { name:'双曲面（单叶）',        build: buildHyperboloid1 },
-      { name:'马鞍面·双曲抛物面',    build: buildSaddle },
-      { name:'抛物面（旋转）',        build: buildParaboloid },
-      { name:'环面 T² · 双曲率',      build: buildTorus },
-      { name:'螺旋面（悬链面类）',    build: buildHelicoid },
-      { name:'悬链面（catenoid）',    build: buildCatenoid },
-      { name:'伪球面（负常曲率）',    build: buildPseudosphere },
-      { name:'双纽线旋转面',          build: buildLemniscateSurface },
-      { name:'心形旋转面',            build: buildCardioidSurface },
-      { name:'蜗牛壳状螺旋面',        build: buildSnail },
-      { name:'莫比乌斯带',            build: buildMoebius },
-      { name:'克莱因瓶（近似）',      build: buildKlein },
-      { name:'螺旋线圈（空间曲线）',  build: buildHelix },
-      { name:'球面螺旋（涡旋线）',    build: buildSphericalSpiral }
+    var shapes=[
+      {name:'球面  S²',sub:'正曲率曲面 · Sphere',build:sphere},
+      {name:'椭球面',sub:'二次曲面 · Ellipsoid',build:ellipsoid},
+      {name:'圆柱面',sub:'可展曲面 · Cylinder',build:cylinder},
+      {name:'圆锥面',sub:'可展曲面 · Cone',build:cone},
+      {name:'单叶双曲面',sub:'直纹曲面 · Hyperboloid',build:hyperboloid},
+      {name:'双曲抛物面',sub:'马鞍面 · Hyperbolic paraboloid',build:saddle},
+      {name:'椭圆抛物面',sub:'二次曲面 · Paraboloid',build:paraboloid},
+      {name:'环面  T²',sub:'旋转曲面 · Torus',build:torus},
+      {name:'螺旋面',sub:'极小曲面 · Helicoid',build:helicoid},
+      {name:'悬链面',sub:'极小曲面 · Catenoid',build:catenoid},
+      {name:'伪球面',sub:'负曲率曲面 · Pseudosphere',build:pseudosphere},
+      {name:'莫比乌斯带',sub:'不可定向曲面 · Möbius strip',build:mobius},
+      {name:'克莱因瓶（示意）',sub:'不可定向曲面 · Klein bottle',build:klein},
+      {name:'空间螺旋线',sub:'Frenet 曲线 · Circular helix',build:helix},
+      {name:'圆曲线',sub:'曲率恒定 · Circle',build:circle},
+      {name:'三叶结曲线',sub:'空间闭曲线 · Trefoil knot',build:trefoil},
+      {name:'球面螺旋线',sub:'球面上的曲线 · Spherical spiral',build:sphericalSpiral},
+      {name:'波纹曲面',sub:'参数曲面 · Wave surface',build:waveSurface},
+      {name:'心形旋转面',sub:'旋转曲面示意 · Cardioid surface',build:cardioid}
     ];
 
-    // ---------- 3D 数学 ----------
-    function dot3(a,b){ return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]; }
-    function cross3(a,b){ return [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]]; }
-    function norm3(a){ var l=Math.sqrt(dot3(a,a)); return l>1e-9?a.map(function(x){return x/l;}):a; }
-
-    // 弱透视投影：把 3D 点映射到屏幕坐标 + 深度，做粒子大小/亮度层次
-    function project(p){
-      // 旋转
-      var cz=Math.cos(YAW), sz=Math.sin(YAW);
-      var x1=p[0]*cz - p[1]*sz, y1=p[0]*sz + p[1]*cz;
-      var cx2=Math.cos(PITCH), sx2=Math.sin(PITCH);
-      var x2=x1, y2=y1*cx2 - p[2]*sx2, z2=y1*sx2 + p[2]*cx2;
-      var f = DIST / (DIST - z2);
-      return [ W/2 + x2*f*SCALE_GT, H/2 + y2*f*SCALE_GT, z2 ];
+    function normalize(points){
+      if(!points.length) return [[0,0,0]];
+      var min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
+      points.forEach(function(p){for(var k=0;k<3;k++){if(p[k]<min[k])min[k]=p[k];if(p[k]>max[k])max[k]=p[k];}});
+      var center=min.map(function(v,k){return (v+max[k])/2;});
+      var span=Math.max(max[0]-min[0],max[1]-min[1],max[2]-min[2],.001);
+      var scale=2.55/span;
+      return points.map(function(p){return [(p[0]-center[0])*scale,(p[1]-center[1])*scale,(p[2]-center[2])*scale];});
     }
-
-    // 给一组 3D 点做独立缩放/居中（保持美观）
-    function mapShape3D(pts){
-      var minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9,minZ=1e9,maxZ=-1e9;
-      for(var i=0;i<pts.length;i++){
-        var p=pts[i];
-        if(p[0]<minX)minX=p[0]; if(p[0]>maxX)maxX=p[0];
-        if(p[1]<minY)minY=p[1]; if(p[1]>maxY)maxY=p[1];
-        if(p[2]<minZ)minZ=p[2]; if(p[2]>maxZ)maxZ=p[2];
-      }
-      var size=Math.max(1e-9, Math.max(maxX-minX,maxY-minY,maxZ-minZ));
-      var k=1.35/size;
-      var cx=(minX+maxX)/2, cy=(minY+maxY)/2, cz=(minZ+maxZ)/2;
-      var out=[];
-      for(i=0;i<pts.length;i++){
-        out.push([(pts[i][0]-cx)*k,(pts[i][1]-cy)*k,(pts[i][2]-cz)*k]);
+    function sampleShape(index){
+      var raw=[];shapes[index].build(raw);var src=normalize(raw),out=[];
+      for(var i=0;i<COUNT;i++){
+        var at=i*(src.length-1)/(COUNT-1),lo=Math.floor(at),hi=Math.min(src.length-1,lo+1),f=at-lo;
+        out.push([src[lo][0]*(1-f)+src[hi][0]*f,src[lo][1]*(1-f)+src[hi][1]*f,src[lo][2]*(1-f)+src[hi][2]*f]);
       }
       return out;
     }
-
-    // 各形态的曲面/曲线采样（返回未缩放、以原点为中心的 3D 点数组）
-    function addGrid(pts,u0,u1,nu,v0,v1,nv,f){
-      for(var i=0;i<=nu;i++){
-        for(var j=0;j<=nv;j++){
-          var u=u0+(u1-u0)*i/nu, v=v0+(v1-v0)*j/nv;
-          var p=f(u,v);
-          pts.push([p[0],p[1],p[2]]);
-        }
-      }
+    function makeTitleTarget(text){
+      var off=document.createElement('canvas'),ow=Math.max(360,Math.min(760,Math.floor(W*.78))),oh=58;
+      off.width=ow;off.height=oh;var c=off.getContext('2d');c.clearRect(0,0,ow,oh);
+      var size=Math.min(36,Math.max(23,ow/(Math.max(text.length,5)*.78)));
+      c.font='600 '+size+'px "Noto Sans SC", "PingFang SC", sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#000';c.fillText(text,ow/2,oh/2,ow-24);
+      var data=c.getImageData(0,0,ow,oh).data,pts=[];
+      for(var y=3;y<oh;y+=3)for(var x=3;x<ow;x+=3){if(data[(y*ow+x)*4+3]>90)pts.push([W/2-ow/2+x,51-oh/2+y]);}
+      if(!pts.length)pts=[[W/2,51]];
+      var out=[];for(var i=0;i<TITLE_COUNT;i++){var q=pts[Math.floor(i*pts.length/TITLE_COUNT)%pts.length];out.push([q[0],q[1]]);}return out;
     }
-
-    function buildSphere(pts){
-      addGrid(pts,0,Math.PI,28,0,Math.PI*2,52,function(u,v){
-        return [Math.sin(u)*Math.cos(v), Math.sin(u)*Math.sin(v), Math.cos(u)];
-      });
-      return pts;
+    function setShape(index,initial){
+      shapeIndex=index;target=sampleShape(index);titleTarget=makeTitleTarget(shapes[index].name);morphElapsed=0;morphing=!initial;
+      if(initial){current=target.map(function(p){return p.slice();});titleParticles=titleTarget.map(function(p){return {x:p[0],y:p[1],vx:0,vy:0};});}
     }
-    function buildEllipsoid(pts){
-      addGrid(pts,0,Math.PI,26,0,Math.PI*2,48,function(u,v){
-        return [1.6*Math.sin(u)*Math.cos(v), 1.0*Math.sin(u)*Math.sin(v), 1.2*Math.cos(u)];
-      });
-      return pts;
+    function rotate(p){
+      var a=yaw+spin,b=pitch,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
+      var x=p[0]*ca-p[2]*sa,z=p[0]*sa+p[2]*ca;
+      return [x,p[1]*cb-z*sb,p[1]*sb+z*cb];
     }
-    function buildCylinder(pts){
-      addGrid(pts,0,Math.PI*2,46,0,2.2,24,function(u,v){
-        return [Math.cos(u), v-1.1, Math.sin(u)];
-      });
-      return pts;
+    function project(p){
+      var q=rotate(p),f=4.7/(4.7-q[2]);
+      var scale=Math.min(W*.235,H*.285);
+      return {x:W*.5+q[0]*f*scale,y:H*.595-q[1]*f*scale,z:q[2],scale:f};
     }
-    function buildCone(pts){
-      addGrid(pts,0,Math.PI*2,44,0,1.6,20,function(u,v){
-        var r=1.1*(1-v/1.6);
-        return [r*Math.cos(u), v-0.8, r*Math.sin(u)];
-      });
-      return pts;
+    function roundedRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+    function drawFrame(){
+      var x=17,y=15,w=W-34,h=H-30;
+      ctx.save();roundedRect(x,y,w,h,17);ctx.fillStyle='rgba(255,255,255,.34)';ctx.fill();ctx.strokeStyle='rgba(126,91,77,.30)';ctx.lineWidth=1;ctx.stroke();
+      ctx.strokeStyle='rgba(140,45,64,.72)';ctx.lineWidth=2;
+      [[x+18,y+18,1,1],[x+w-18,y+18,-1,1],[x+18,y+h-18,1,-1],[x+w-18,y+h-18,-1,-1]].forEach(function(a){ctx.beginPath();ctx.moveTo(a[0],a[1]+a[3]*15);ctx.lineTo(a[0],a[1]);ctx.lineTo(a[0]+a[2]*15,a[1]);ctx.stroke();});
+      ctx.fillStyle='rgba(140,45,64,.78)';ctx.font="9px 'Space Mono',monospace";ctx.textAlign='left';ctx.fillText('ASAKAMATH  /  DIFFERENTIAL GEOMETRY',x+30,y+28);
+      ctx.textAlign='right';ctx.fillStyle='rgba(100,91,79,.72)';ctx.fillText(String(shapeIndex+1).padStart(2,'0')+'  —  '+String(shapes.length).padStart(2,'0'),x+w-30,y+28);
+      ctx.restore();
     }
-    function buildHyperboloid1(pts){
-      addGrid(pts,0,Math.PI*2,46,-1.4,1.4,24,function(u,v){
-        var ch=Math.cosh(v), sh=Math.sinh(v);
-        return [1.1*ch*Math.cos(u), sh*1.2, 1.1*ch*Math.sin(u)];
-      });
-      return pts;
-    }
-    function buildSaddle(pts){
-      addGrid(pts,-1.8,1.8,26,-1.8,1.8,26,function(u,v){
-        return [u, (u*u - v*v)*0.5, v];
-      });
-      return pts;
-    }
-    function buildParaboloid(pts){
-      addGrid(pts,0,Math.PI*2,44,0,1.7,22,function(u,v){
-        var r=v;
-        return [r*Math.cos(u), r*r*0.7, r*Math.sin(u)];
-      });
-      return pts;
-    }
-    function buildTorus(pts){
-      addGrid(pts,0,Math.PI*2,42,0,Math.PI*2,42,function(u,v){
-        var R=1.35, r=0.5;
-        var x=(R+r*Math.cos(v))*Math.cos(u);
-        var y=(R+r*Math.cos(v))*Math.sin(u);
-        var z=r*Math.sin(v);
-        return [x,y,z];
-      });
-      return pts;
-    }
-    function buildHelicoid(pts){
-      addGrid(pts,-1.4,1.4,22,0,Math.PI*2.6,60,function(u,v){
-        return [u*Math.cos(v), u*Math.sin(v), v*0.6];
-      });
-      return pts;
-    }
-    function buildCatenoid(pts){
-      addGrid(pts,0,Math.PI*2,44,-1.4,1.4,26,function(u,v){
-        var r=Math.cosh(v)*0.9;
-        return [r*Math.cos(u), v, r*Math.sin(u)];
-      });
-      return pts;
-    }
-    function buildPseudosphere(pts){
-      addGrid(pts,-2.4,0,34,0,Math.PI*2,48,function(u,v){
-        var a=1.0;
-        var r=a*Math.cos(u)*Math.exp(-u*0);
-        // 伪球面参数化
-        var x=a*Math.sin(u)*Math.sin(u);
-        var y=a*(Math.cos(u)+Math.log(Math.tan(u/2)));
-        // 旋转出立体：以 y 为轴
-        var rr=Math.abs(x);
-        return [rr*Math.cos(v), y, rr*Math.sin(v)];
-      });
-      return pts;
-    }
-    function buildLemniscateSurface(pts){
-      addGrid(pts,0,Math.PI*2,52,-1.1,1.1,14,function(u,v){
-        var r=Math.cos(u)*Math.sqrt(Math.max(0,Math.cos(2*u)));
-        var x=r*Math.cos(u), z=r*Math.sin(u);
-        return [x, v, z];
-      });
-      return pts;
-    }
-    function buildCardioidSurface(pts){
-      addGrid(pts,0,Math.PI*2,52,-0.6,0.6,12,function(u,v){
-        var r=1-Math.cos(u);
-        return [r*Math.cos(u), v, r*Math.sin(u)];
-      });
-      return pts;
-    }
-    function buildSnail(pts){
-      addGrid(pts,0,Math.PI*2,60,-1.5,1.5,10,function(u,v){
-        var R=0.9, rr=R+0.4*v;
-        return [rr*Math.cos(u)*Math.exp(0.15*v), v*1.2, rr*Math.sin(u)*Math.exp(0.15*v)];
-      });
-      return pts;
-    }
-    function buildMoebius(pts){
-      addGrid(pts,0,Math.PI*2,64,-0.55,0.55,4,function(u,v){
-        var R=1.35;
-        var x=(1+v/2*Math.cos(u/2))*Math.cos(u);
-        var y=(1+v/2*Math.cos(u/2))*Math.sin(u);
-        var z=v/2*Math.sin(u/2);
-        return [R*x, z*1.3, R*y];
-      });
-      return pts;
-    }
-    function buildKlein(pts){
-      // 近似克莱因瓶（一条双腿管 + 穿过瓶颈的回弯）
-      addGrid(pts,0,Math.PI*2,72,0,Math.PI*2,22,function(u,v){
-        var r=2.2;
-        var x=(r+Math.cos(u/2)*Math.sin(v)-Math.sin(u/2)*Math.sin(2*v))*Math.cos(u);
-        var y=Math.sin(u/2)*Math.sin(v)+Math.cos(u/2)*Math.sin(2*v);
-        var z=(r+Math.cos(u/2)*Math.sin(v)-Math.sin(u/2)*Math.sin(2*v))*Math.sin(u);
-        var sx=x/1.4, sy=y*1.15, sz=z/1.4;
-        // 把下摆往回翻，形成"瓶颈穿过"的示意
-        return [sx*(1+0.12*Math.pow(Math.sin(u),2))*Math.cos(u),
-                sy,
-                sz*(1+0.08*Math.cos(v))];
-      });
-      return pts;
-    }
-    function buildHelix(pts){
-      // 弹簧螺旋线（空间曲线）
-      for(var i=0;i<=360;i++){
-        var t=i/360*Math.PI*6;
-        pts.push([Math.cos(t)*0.9, t*0.55-Math.PI*3*0.55, Math.sin(t)*0.9]);
-      }
-      return pts;
-    }
-    function buildSphericalSpiral(pts){
-      for(var i=0;i<=300;i++){
-        var t=i/300*Math.PI*5;
-        var r=1.0, k=.45;
-        pts.push([ r*Math.sin(k*t)*Math.cos(t), r*Math.cos(k*t), r*Math.sin(k*t)*Math.sin(t) ]);
-      }
-      return pts;
-    }
-
-    // 每个 3D 点保存 x,y 屏幕坐标、z 深度、来源分组（用于标架）
-    var parts=[];
-    var CURRENT_BUILD;
-
-    function buildShape(idx){
-      var pts=[];
-      SHAPES[idx].build(pts);
-      var mapped=mapShape3D(pts);
-      parts=[];
-      for(var i=0;i<mapped.length;i++){
-        var pr=project(mapped[i]);
-        parts.push({ x:pr[0], y:pr[1], z:pr[2], tx:mapped[i][0], ty:mapped[i][1], tz:mapped[i][2] });
-      }
-      CURRENT_BUILD=idx;
-      buildFrame(mapped);
-    }
-
-    // ---- 标架（Frenet / 曲面切标架）绘制数据 ----
-    var frameArrows=[]; // [{x,y,z,color,label}]
-    function buildFrame(pts){
-      // 用最后一个形态的采样点估算标架：取几个有代表性的点
-      frameArrows=[];
-      // 计算整个形状的重心附近的质心
-      var c=[0,0,0], n=0;
-      for(var i=0;i<pts.length;i+=7){ c[0]+=pts[i][0]; c[1]+=pts[i][1]; c[2]+=pts[i][2]; n++; }
-      c[0]/=n; c[1]/=n; c[2]/=n;
-      // 主方向：PCA 简化——用最大主轴作切向
-      var ax=0,ay=0,az=0;
-      for(i=0;i<pts.length;i+=5){
-        ax+=Math.abs(pts[i][0]-c[0]);
-        ay+=Math.abs(pts[i][1]-c[1]);
-        az+=Math.abs(pts[i][2]-c[2]);
-      }
-      var t;
-      if(ax>=ay && ax>=az) t=[1,0,0];
-      else if(ay>=ax && ay>=az) t=[0,1,0];
-      else t=[0,0,1];
-      // 与 t 不共线的参考
-      var ref = (Math.abs(t[2])<0.9)?[0,0,1]:[1,0,0];
-      var b = norm3(cross3(t,ref));
-      var nrm = norm3(cross3(b,t));
-      // 起点：放稍微偏向一侧，避免与几何重合遮挡
-      var base=[c[0]+nrm[0]*0.05, c[1]+nrm[1]*0.05, c[2]+nrm[2]*0.05];
-
-      frameArrows.push({ base:base, dir:t,    len:1.15, color:ACCENT, label:'T' });
-      frameArrows.push({ base:base, dir:nrm,  len:1.15, color:BLUE,   label:'N' });
-      frameArrows.push({ base:base, dir:b,    len:1.15, color:GOLD,   label:'B' });
-    }
-
-    function switchFrame(idx){
-      var pts=[];
-      SHAPES[idx].build(pts);
-      var mapped=mapShape3D(pts);
-      buildFrame(mapped);
-      CURRENT_BUILD=idx;
-    }
-
-    // ---- 变形 ----
-    function switchShape(idx){
-      var pts=[];
-      SHAPES[idx].build(pts);
-      var mapped=mapShape3D(pts);
-      // 目标：把现有粒子的 (x,y) 逐步位移到新位置
-      if(parts.length === mapped.length){
-        for(var i=0;i<parts.length;i++){
-          var pr=project(mapped[i]);
-          parts[i].tx=mapped[i][0]; parts[i].ty=mapped[i][1]; parts[i].tz=mapped[i][2];
-          parts[i].tx2=pr[0]; parts[i].ty2=pr[1]; parts[i].tz2=pr[2];
-        }
-        switchFrame(idx);
-      } else {
-        buildShape(idx);
-      }
-    }
-
-    // ---------- 主循环 ----------
-    var shapeIdx = 0;
-    var HOLD=200, MORPH=120;
-    var frameHold=0, frameMorph=0;
-    var frame=0;
-
-    function drawArrow(ax,ay,az,bx,by,bz,color,lbl){
-      var d=Math.sqrt((bx-ax)*(bx-ax)+(by-ay)*(by-ay)+(bz-az)*(bz-az))||0.0001;
-      var ux=(bx-ax)/d, uy=(by-ay)/d, uz=(bz-az)/d;
-      // 简化箭头（只画带尖的线段）
-      ctx.strokeStyle=color;
-      ctx.lineWidth=2.4;
-      ctx.beginPath();
-      ctx.moveTo(ax,ay);
-      ctx.lineTo(bx,by);
-      ctx.stroke();
-      // 箭头头部两条短线（略往屏幕方向抬）
-      var hd=Math.min(12,d);
-      ctx.lineWidth=2.4;
-      ctx.beginPath();
-      ctx.moveTo(bx,by);
-      ctx.lineTo(bx-ux*hd-0.25*hd, by-uy*hd-0.25*hd);
-      ctx.moveTo(bx,by);
-      ctx.lineTo(bx-ux*hd+0.25*hd, by-uy*hd+0.25*hd);
-      ctx.stroke();
-      ctx.fillStyle=color;
-      ctx.font='bold 15px Space Mono, monospace';
-      ctx.fillText(lbl, bx+8, by-6);
-    }
-
-    function step(){
-      ctx.clearRect(0,0,W,H);
-
-      // 背景暗化 + 网格
-      ctx.fillStyle=BG;
-      ctx.fillRect(0,0,W,H);
-      drawGrid();
-
-      // 推进形态动画
-      animationTick();
-
-      // 绘制所有粒子（带深度明暗、鼠标排斥）
-      for(var i=0;i<parts.length;i++){
-        var p=parts[i];
-        var px=p.x, py=p.y;
-        if(mouse.active){
-          var dx=px-mouse.x, dy=py-mouse.y, d2=dx*dx+dy*dy, R=95;
-          if(d2<R*R){
-            var d=Math.sqrt(d2)+1e-6, f=1-(d/R);
-            px+=dx/d*f*26; py+=dy/d*f*26;
-          }
-        }
-        // 深度层次：近亮远暗
-        var depth=clamp01((p.z+2)/4);
-        var r=1.1+depth*1.6;
-        ctx.globalAlpha=0.45+0.5*depth;
-        ctx.fillStyle=ACCENT;
-        ctx.beginPath(); ctx.arc(px,py,r,0,Math.PI*2); ctx.fill();
-      }
-
-      // 标架箭头（始终可见，鼠标也会略受影响但保持)
-      for(var fa=0; fa<frameArrows.length; fa++){
-        var fr=frameArrows[fa];
-        var A=project(fr.base);
-        var B=project([fr.base[0]+fr.dir[0]*fr.len, fr.base[1]+fr.dir[1]*fr.len, fr.base[2]+fr.dir[2]*fr.len]);
-        var ax=A[0], ay=A[1], bx=B[0], by=B[1];
-        if(mouse.active){
-          var mdx=A[0]-mouse.x, mdy=A[1]-mouse.y, md2=mdx*mdx+mdy*mdy, RR=80;
-          if(md2<RR*RR){ var m2=Math.sqrt(md2)+1e-6, ff=1-Math.sqrt(md2)/RR; bx+=mdx/m2*ff*18; by+=mdy/m2*ff*18; }
-        }
-        drawArrow(ax,ay,bx,by,fr.color,fr.label);
-      }
-
-      // 右下角名称标签
-      drawNameLabel();
-
-      frame++;
-      requestAnimationFrame(step);
-    }
-
-    function clamp01(x){ return x<0?0:x>1?1:x; }
-
     function drawGrid(){
-      ctx.strokeStyle='rgba(200,189,174,0.3)';
-      ctx.lineWidth=1;
-      for(var g=-6;g<=6;g++){
-        // y-z plane 参考网格线（水平）
-        ctx.beginPath();
-        ctx.moveTo(0, H/2+g*(H*0.05));
-        ctx.lineTo(W, H/2+g*(H*0.05));
-        ctx.stroke();
-      }
-      for(g=-8;g<=8;g++){
-        ctx.beginPath();
-        ctx.moveTo(W/2+g*(W*0.04), 0);
-        ctx.lineTo(W/2+g*(W*0.04), H);
-        ctx.stroke();
-      }
+      var x=30,y=105,w=W-60,h=H-150;ctx.save();roundedRect(x,y,w,h,12);ctx.clip();
+      ctx.strokeStyle='rgba(160,148,130,.13)';ctx.lineWidth=1;
+      for(var i=-6;i<=6;i++){var gx=W/2+i*W*.075;ctx.beginPath();ctx.moveTo(gx,y);ctx.lineTo(gx,y+h);ctx.stroke();var gy=H*.57+i*H*.065;ctx.beginPath();ctx.moveTo(x,gy);ctx.lineTo(x+w,gy);ctx.stroke();}
+      ctx.restore();
     }
-
-    function drawNameLabel(){
-      var name=SHAPES[shapeIdx].name;
-      var px=W-24, py=H-22;
-      // 半透明底
-      var tw=ctx.measureText(name).width;
-      ctx.globalAlpha=0.82;
-      ctx.fillStyle='#1e1c18';
-      roundRect(px-tw-22,py-16,tw+46,34,7);
-      ctx.fill();
-      ctx.globalAlpha=1;
-      ctx.fillStyle='#f5efe4';
-      ctx.font="600 12px 'Noto Sans SC', sans-serif";
-      ctx.textAlign='right';
-      ctx.fillText(name, px-12, py-1);
+    function drawAxis(){
+      var ox=54,oy=H-62,len=34;var axes=[{x:1,y:0,c:palette.accent,t:'x'},{x:0,y:-1,c:palette.blue,t:'y'},{x:.55,y:-.48,c:palette.gold,t:'z'}];
+      ctx.save();ctx.lineWidth=1.35;ctx.font="10px 'Space Mono',monospace";axes.forEach(function(a){ctx.strokeStyle=a.c;ctx.fillStyle=a.c;ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(ox+a.x*len,oy+a.y*len);ctx.stroke();ctx.beginPath();ctx.arc(ox+a.x*len,oy+a.y*len,2,0,TAU);ctx.fill();ctx.fillText(a.t,ox+a.x*(len+8),oy+a.y*(len+8));});ctx.restore();
     }
-
-    function roundRect(x,y,w,h,r){
-      ctx.beginPath();
-      ctx.moveTo(x+r,y);
-      ctx.arcTo(x+w,y,x+w,y+h,r);
-      ctx.arcTo(x+w,y+h,x,y+h,r);
-      ctx.arcTo(x,y+h,x,y,r);
-      ctx.arcTo(x,y,x+w,y,r);
-      ctx.closePath();
+    function drawTitle(){
+      ctx.save();ctx.textAlign='center';ctx.fillStyle='rgba(140,45,64,.72)';ctx.font="9px 'Space Mono',monospace";ctx.fillText(shapes[shapeIndex].sub.toUpperCase(),W/2,98);
+      var ordered=titleParticles.slice().sort(function(a,b){return a.y-b.y;});
+      ordered.forEach(function(p,i){var d=Math.hypot(p.x-mouse.x,p.y-mouse.y),glow=mouse.active&&d<75?1.8:1;ctx.globalAlpha=.60+Math.min(.35,glow*.15);ctx.fillStyle=i%7===0?palette.gold:palette.accent;ctx.beginPath();ctx.arc(p.x,p.y,1.05*glow,0,TAU);ctx.fill();});ctx.globalAlpha=1;ctx.restore();
     }
+    function drawFooter(){ctx.save();ctx.fillStyle='rgba(110,99,86,.78)';ctx.font="9px 'Space Mono',monospace";ctx.textAlign='center';ctx.fillText('MOVE TO DISTURB  ·  PARTICLES MORPH IN 3D SPACE',W/2,H-28);ctx.restore();}
+    function drawMouse(){if(!mouse.active)return;ctx.save();var g=ctx.createRadialGradient(mouse.x,mouse.y,2,mouse.x,mouse.y,74);g.addColorStop(0,'rgba(140,45,64,.12)');g.addColorStop(1,'rgba(140,45,64,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(mouse.x,mouse.y,74,0,TAU);ctx.fill();ctx.strokeStyle='rgba(140,45,64,.34)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(mouse.x,mouse.y,12,0,TAU);ctx.stroke();ctx.restore();}
 
-    // ---- 动画状态机 ----
-    function animationTick(){
-      if(frameMorph>0){
-        frameMorph--;
-        morphProgress();
-      } else if(frameHold>0){
-        frameHold--;
-      } else {
-        shapeIdx=(shapeIdx+1)%SHAPES.length;
-        switchShape(shapeIdx);
-        frameHold=HOLD;
-        frameMorph=MORPH;
-      }
+    function update(dt){
+      if(morphing){morphElapsed+=dt;var t=Math.min(1,morphElapsed/MORPH),ease=t*t*(3-2*t);for(var i=0;i<COUNT;i++)for(var k=0;k<3;k++)current[i][k]+=(target[i][k]-current[i][k])*Math.min(1,.10+ease*.20);for(var j=0;j<TITLE_COUNT;j++){var tp=titleParticles[j],tt=titleTarget[j];tp.x+=(tt[0]-tp.x)*Math.min(1,.09+ease*.35);tp.y+=(tt[1]-tp.y)*Math.min(1,.09+ease*.35);}if(t>=1){current=target.map(function(p){return p.slice();});morphing=false;elapsed=0;}}
+      else {elapsed+=dt;if(elapsed>=HOLD){var next=(shapeIndex+1)%shapes.length;setShape(next,false);}}
+      spin+=dt*.000095;var radius=92,force=mouse.down?2.3:1.45;
+      for(var j=0;j<COUNT;j++){var p=particles[j],screen=project(current[j]);if(mouse.active){var dx=screen.x+p.ox-mouse.x,dy=screen.y+p.oy-mouse.y,d2=dx*dx+dy*dy;if(d2<radius*radius){var d=Math.sqrt(d2)+.001,push=(1-d/radius)*force;p.vx+=dx/d*push*dt*.055;p.vy+=dy/d*push*dt*.055;}}p.vx*=Math.pow(.91,dt/16.7);p.vy*=Math.pow(.91,dt/16.7);p.ox+=p.vx*dt*.06;p.oy+=p.vy*dt*.06;p.vx+=(-p.ox)*.0009*dt;p.vy+=(-p.oy)*.0009*dt;p.ox=Math.max(-75,Math.min(75,p.ox));p.oy=Math.max(-75,Math.min(75,p.oy));}
+      for(var z=0;z<TITLE_COUNT;z++){var a=titleParticles[z],dx=a.x-mouse.x,dy=a.y-mouse.y,d2=dx*dx+dy*dy;if(mouse.active&&d2<85*85){var d=Math.sqrt(d2)+.001,push=(1-d/85)*(mouse.down?2.2:1.25);a.vx+=dx/d*push*dt*.045;a.vy+=dy/d*push*dt*.045;}a.vx*=Math.pow(.88,dt/16.7);a.vy*=Math.pow(.88,dt/16.7);a.x+=a.vx*dt*.055;a.y+=a.vy*dt*.055;var home=titleTarget[z];a.vx+=(home[0]-a.x)*.00085*dt;a.vy+=(home[1]-a.y)*.00085*dt;}
     }
-    function morphProgress(){
-      var k=Math.min(1,(MORPH-frameMorph)/MORPH);
-      for(var i=0;i<parts.length;i++){
-        parts[i].x += (parts[i].tx2-parts[i].x)*0.24;
-        parts[i].y += (parts[i].ty2-parts[i].y)*0.24;
-        parts[i].z += (parts[i].tz2-parts[i].z)*0.24;
-      }
+    function render(){
+      ctx.clearRect(0,0,W,H);ctx.fillStyle=palette.bg;ctx.fillRect(0,0,W,H);drawFrame();drawGrid();
+      ctx.save();roundedRect(30,105,W-60,H-150,12);ctx.clip();var draw=[];
+      for(var i=0;i<COUNT;i++){var q=project(current[i]);draw.push({x:q.x+particles[i].ox,y:q.y+particles[i].oy,z:q.z,idx:i});}
+      ctx.lineWidth=.65;for(var e=0;e<COUNT;e++){var a=draw[e];[e+1,e+30].forEach(function(k){if(k<COUNT){var b=draw[k],dd=Math.hypot(a.x-b.x,a.y-b.y);if(dd<34){ctx.strokeStyle='rgba(112,91,103,'+(0.075*(1-dd/34))+')';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}});}
+      draw.sort(function(a,b){return a.z-b.z;});
+      for(var n=0;n<draw.length;n++){var d=draw[n],depth=Math.max(0,Math.min(1,(d.z+1.8)/3.6));ctx.globalAlpha=.24+.68*depth;ctx.fillStyle=depth>.58?palette.accent:(depth>.32?palette.blue:palette.muted);var rr=.85+depth*1.45;ctx.beginPath();ctx.arc(d.x,d.y,rr,0,TAU);ctx.fill();}
+      ctx.globalAlpha=1;ctx.restore();drawTitle();drawAxis();drawFooter();drawMouse();
     }
-
-    function resize(){
-      var rect=canvas.getBoundingClientRect();
-      W=Math.max(1,rect.width);
-      H=Math.max(1,rect.height);
-      canvas.width=W*DPR;
-      canvas.height=H*DPR;
-      ctx.setTransform(DPR,0,0,DPR,0,0);
-      buildShape(shapeIdx);
-    }
-
-    window.addEventListener('resize', function(){ resize(); });
-    canvas.addEventListener('mousemove', function(e){
-      var rect=canvas.getBoundingClientRect();
-      mouse.x=e.clientX-rect.left; mouse.y=e.clientY-rect.top; mouse.active=true;
-    });
-    canvas.addEventListener('mouseleave', function(){ mouse.active=false; });
-
-    console.log('DG 3D particle morph ready');
-    resize();
-    step();
+    function frame(now){if(!lastTime)lastTime=now;var dt=Math.min(32,now-lastTime);lastTime=now;update(dt);render();requestAnimationFrame(frame);}
+    function resize(){var rect=canvas.getBoundingClientRect();W=Math.max(1,rect.width);H=Math.max(1,rect.height);DPR=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);if(titleParticles.length){titleTarget=makeTitleTarget(shapes[shapeIndex].name);}}
+    for(var i=0;i<COUNT;i++)particles.push({ox:0,oy:0,vx:0,vy:0});
+    setShape(0,true);resize();
+    window.addEventListener('resize',resize,{passive:true});
+    canvas.addEventListener('pointermove',function(e){var r=canvas.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;mouse.active=true;});
+    canvas.addEventListener('pointerdown',function(){mouse.down=true;});
+    window.addEventListener('pointerup',function(){mouse.down=false;});
+    canvas.addEventListener('pointerleave',function(){mouse.active=false;mouse.down=false;});
+    if('ResizeObserver' in window){new ResizeObserver(resize).observe(canvas);}
+    requestAnimationFrame(frame);
   })();
 </script>
 </body>
