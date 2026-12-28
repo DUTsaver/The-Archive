@@ -54,6 +54,7 @@
     .profile-row{display:flex;align-items:center;gap:11px}
     .avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.9);box-shadow:0 4px 12px rgba(0,0,0,.1);background:#ddd6ca}
     .profile-name{font-weight:700;font-size:14px}.profile-sub{margin-top:2px;color:var(--muted);font:9px 'Space Mono',monospace}
+    .author-link{color:var(--ink);font-weight:700;border-bottom:1px solid rgba(23,23,23,.14)}.author-link:hover{color:var(--accent);border-color:var(--accent)}
     .profile-links{display:flex;gap:7px;margin-top:10px}
     .profile-link{display:flex;align-items:center;justify-content:center;min-width:31px;height:31px;padding:0 9px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.42);font:700 9px 'Space Mono',monospace;transition:.2s}
     .profile-link:hover{transform:translateY(-2px);background:#fff}
@@ -85,6 +86,9 @@
       border-radius:12px;background:#fbf8f1;overflow:auto;text-align:center}
     .proof{padding:15px 17px;margin:17px 0;background:rgba(242,238,230,.62);border-radius:12px;border:1px solid var(--line)}
     .note{padding:15px 17px;margin:19px 0;border-left:3px solid var(--accent);background:rgba(140,45,64,.035);border-radius:0 12px 12px 0;color:#5f584f;font-size:12px;line-height:1.9}
+    .tag{display:inline-block;padding:2px 8px;margin-right:3px;border:1px solid rgba(140,45,64,.25);border-radius:999px;background:rgba(140,45,64,.06);color:var(--accent);font:700 9px 'Space Mono',monospace;letter-spacing:.05em;vertical-align:1px}
+    .theorem{padding:16px 18px;margin:18px 0;border:1px solid rgba(23,23,23,.1);border-left:3px solid var(--accent);border-radius:12px;background:rgba(255,255,255,.5);font-size:13px;line-height:1.95;color:#454039}
+    .theorem-title{display:block;margin:-3px 0 8px;font:700 11px/1.4 'Space Mono',monospace;letter-spacing:.05em;color:var(--accent)}
     .result{padding:15px 17px;margin:18px 0;background:rgba(222,223,240,.34);border:1px solid rgba(23,23,23,.08);border-radius:12px}
     .example{padding:18px 19px;margin:19px 0;background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:14px}
     .example-title{display:flex;align-items:center;gap:9px;margin-bottom:10px;font-weight:700;font-size:13px}
@@ -123,6 +127,21 @@
   </style>
 </head>
 <body>
+  <!-- ================================================================
+       [作者设置]
+       这里只改 authorName 和作者页路径即可。
+       本文所在结构建议：
+       Archives/文章文件夹/文章名.html
+       作者页：authors/AsakaMath/AsakaMath.html
+       所以这里使用 ../../authors/AsakaMath/AsakaMath.html
+       ================================================================ -->
+  <script>
+    const ARTICLE_CONFIG = {
+      authorName: "AsakaMath",
+      authorPagePath: "../../authors/AsakaMath/AsakaMath.html",
+      authorSourcePath: "../../authors/AsakaMath/AsakaMath.html"
+    };
+  </script>
 <aside>
   <div class="eyebrow">Article / Mathematics</div>
   <div class="brand">notebook.</div>
@@ -146,7 +165,7 @@
   <div class="profile">
     <div class="profile-row">
       <img class="avatar" src="https://github.com/AsakaMath.png?size=160" alt="AsakaMath avatar">
-      <div><div class="profile-name">AsakaMath</div><div class="profile-sub">AsakaMath · MATH NOTES</div></div>
+      <div><div class="profile-name"><a id="authorNameLink" class="author-link" href="../../authors/AsakaMath/AsakaMath.html">AsakaMath</a></div><div class="profile-sub">AsakaMath · MATH NOTES</div></div>
     </div>
     <div class="profile-links">
       <a class="profile-link" href="https://github.com/AsakaMath" target="_blank" rel="noopener">GH</a>
@@ -168,7 +187,7 @@
       <h1>从欧氏空间到外微分：第一章基础详记</h1>
       <p class="dek">以刘世平老师讲义为主线，完整整理欧氏空间、向量运算、标架、合同变换、向量值函数微分、切向量、微分形式与外微分，并补充证明、例题、几何解释和历史背景。</p>
       <div class="meta-line">
-        <span>AsakaMath</span><span>·</span><span>2026.12.28</span><span>·</span>
+        <span><a id="headerAuthorLink" class="author-link" href="../../authors/AsakaMath/AsakaMath.html">AsakaMath</a></span><span>·</span><span>2026.12.28</span><span>·</span>
         <span class="pill">微分几何</span><span class="pill">第一章</span><span class="pill">学习记录</span>
       </div>
     </header>
@@ -603,6 +622,11 @@
   </div>
 </main>
 <script>
+  // 作者页链接
+  document.querySelectorAll('.author-link').forEach(a => {
+    a.href = ARTICLE_CONFIG.authorPagePath;
+  });
+
   const links=[...document.querySelectorAll('#toc a')];
   const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
   const observer=new IntersectionObserver(entries=>{
