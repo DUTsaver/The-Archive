@@ -52,9 +52,147 @@
     .source-box .k{font:700 10px/1 Space Mono,monospace;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
     @media (max-width:1000px){:root{--sidebar:220px}main{padding-left:30px;padding-right:28px}}
     @media (max-width:740px){aside{position:sticky;top:0;bottom:auto;width:100%;height:auto;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);flex-direction:row;align-items:center;gap:10px}.eyebrow,.brand,.toc-label,.profile{display:none}.toc{display:flex;gap:4px;overflow:auto;width:100%}.toc a{white-space:nowrap;padding:7px 9px}main{margin-left:0;padding:14px 12px 50px}.topbar{padding-bottom:11px}.date-now{display:none}header{padding:36px 0 24px}h1{font-size:54px}.dek{font-size:12px}.hero{border-radius:17px;margin-bottom:24px}.hero img{max-height:300px}article{padding:24px 20px 32px;border-radius:17px}article h2{font-size:24px;margin-top:38px}article p{font-size:13px;line-height:1.95}.equation{font-size:13px;padding:13px 8px}footer{flex-direction:column}}
+
+
+    /* ================================================================
+       Editorial refinement · paper, hierarchy, links and micro-interaction
+       ================================================================ */
+    :root{
+      --accent-deep:#6f2032;
+      --accent-soft:rgba(140,45,64,.075);
+      --gold:#ad8a59;
+      --card-line:rgba(53,45,36,.12);
+      --ease:cubic-bezier(.22,.68,0,1);
+    }
+    body{
+      background:
+        radial-gradient(ellipse at 78% 4%,rgba(140,45,64,.075),transparent 30%),
+        radial-gradient(ellipse at 12% 68%,rgba(165,137,92,.07),transparent 27%),
+        linear-gradient(rgba(88,75,57,.025) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(88,75,57,.025) 1px,transparent 1px),
+        var(--bg);
+      background-size:auto,auto,42px 42px,42px 42px,auto;
+      background-attachment:fixed;
+    }
+    ::selection{background:rgba(140,45,64,.18);color:var(--accent-deep)}
+    .reading-progress{position:fixed;left:0;top:0;width:100%;height:3px;z-index:100;background:rgba(140,45,64,.08);pointer-events:none}
+    .reading-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#8c2d40,#b78b68);box-shadow:0 0 12px rgba(140,45,64,.28);transition:width .08s linear}
+    aside{box-shadow:8px 0 32px rgba(45,38,28,.025)}
+    .brand{position:relative;width:max-content}
+    .brand::after{content:"";position:absolute;left:1px;bottom:-9px;width:32px;height:2px;background:var(--accent);border-radius:2px}
+    .toc a{position:relative;border:1px solid transparent}
+    .toc a.active{box-shadow:0 5px 16px rgba(23,23,23,.12);border-color:rgba(255,255,255,.12)}
+    .toc a:not(.active):hover{transform:translateX(3px)}
+    .profile{padding-top:19px}
+    .avatar{transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+    .profile-row:hover .avatar{transform:rotate(-5deg) scale(1.04);box-shadow:0 7px 20px rgba(140,45,64,.16)}
+    main{padding-top:22px}
+    .topbar{position:sticky;top:0;z-index:18;margin:0 -12px;padding:13px 12px 15px;background:rgba(242,238,230,.83);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+    .back{display:inline-flex;align-items:center;gap:8px;transition:color .2s ease,transform .2s ease}
+    .back:hover{transform:translateX(-3px);color:var(--accent)}
+    .date-now{letter-spacing:.13em}
+    .article-wrap{max-width:1360px}
+    header{position:relative;padding-top:70px;padding-bottom:36px}
+    header::after{content:"";position:absolute;right:2%;top:65px;width:clamp(110px,17vw,230px);height:clamp(110px,17vw,230px);border:1px solid rgba(140,45,64,.12);border-radius:50%;background:radial-gradient(circle,rgba(140,45,64,.045) 0 2px,transparent 3px);background-size:13px 13px;mask-image:radial-gradient(circle,black 20%,transparent 70%);pointer-events:none;opacity:.75}
+    .kicker{display:inline-flex;align-items:center;gap:10px}
+    .kicker::before{content:"";display:inline-block;width:22px;height:1px;background:var(--accent)}
+    h1{position:relative;z-index:1;text-wrap:balance;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+    .dek{position:relative;z-index:1}
+    .meta-line{gap:9px}
+    .pill{transition:background .2s ease,border-color .2s ease}
+    .pill:hover{background:#fff;border-color:rgba(140,45,64,.22)}
+    article{position:relative;max-width:1220px;margin:0 auto;background:rgba(255,253,248,.82);box-shadow:0 18px 54px rgba(45,38,28,.055),0 2px 5px rgba(45,38,28,.025);}
+    article::before{content:"";position:absolute;top:0;left:44px;right:44px;height:1px;background:linear-gradient(90deg,transparent,rgba(140,45,64,.32),transparent)}
+    article p{letter-spacing:.012em}
+    article h2{position:relative;display:flex;align-items:center;gap:13px;margin-top:58px;padding-top:24px;border-top:1px solid rgba(23,23,23,.09);font-family:'Noto Sans SC',sans-serif;font-size:23px;letter-spacing:-.035em}
+    article h2::before{content:"";flex:0 0 4px;width:4px;height:25px;border-radius:5px;background:linear-gradient(180deg,var(--accent),#bc9270);box-shadow:0 3px 10px rgba(140,45,64,.16)}
+    article h2::after{content:"";position:absolute;left:0;top:-1px;width:72px;height:1px;background:var(--accent);opacity:.42}
+    article h3{font-family:'Noto Sans SC',sans-serif}
+    article > img{display:block;width:100%;height:auto;max-height:390px;object-fit:cover;margin:22px 0 24px;border-radius:15px;border:1px solid rgba(23,23,23,.09);box-shadow:0 12px 30px rgba(45,38,28,.09);transition:transform .55s var(--ease),box-shadow .55s var(--ease),filter .55s var(--ease);filter:saturate(.93)}
+    article > img:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(45,38,28,.13);filter:saturate(1.04)}
+    .lead{padding:18px 21px;border:1px solid rgba(140,45,64,.12);border-left:3px solid var(--accent);border-radius:0 14px 14px 0;background:linear-gradient(100deg,rgba(140,45,64,.045),rgba(255,255,255,.34));font-size:15px}
+    .quote{position:relative;margin:28px 0;padding:19px 23px 19px 54px;border:1px solid rgba(173,138,89,.19);border-left:0;border-radius:13px;background:linear-gradient(110deg,rgba(173,138,89,.09),rgba(255,255,255,.45));color:#62584b;line-height:1.9}
+    .quote::before{content:"“";position:absolute;left:18px;top:2px;color:rgba(140,45,64,.5);font:700 48px/1 'Cormorant Garamond',serif}
+    .article-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:28px 0 34px;padding:15px;border:1px solid var(--card-line);border-radius:16px;background:linear-gradient(135deg,rgba(255,255,255,.76),rgba(249,246,239,.75));box-shadow:0 8px 22px rgba(45,38,28,.035)}
+    .overview-label{grid-column:1/-1;margin:0 0 2px 3px;color:var(--soft);font:700 9px Space Mono,monospace;letter-spacing:.16em}
+    .article-overview>a{display:flex;align-items:center;gap:10px;min-width:0;padding:11px 10px;border:1px solid transparent;border-radius:11px;transition:background .25s ease,border-color .25s ease,transform .25s var(--ease)}
+    .article-overview>a:hover{transform:translateY(-3px);background:#fff;border-color:rgba(140,45,64,.13)}
+    .overview-no{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:9px;background:var(--accent-soft);color:var(--accent);font:700 10px Space Mono,monospace}
+    .article-overview strong{display:block;font:600 11px/1.35 'Noto Sans SC',sans-serif;color:#39342e}
+    .article-overview small{display:block;margin-top:3px;color:var(--soft);font-size:9px;line-height:1.4}
+
+    /* Resource cards replace naked URLs with a clear, scannable link system. */
+    .resource-panel{position:relative;margin:24px 0 34px;padding:20px;border:1px solid rgba(53,45,36,.12);border-radius:17px;background:linear-gradient(145deg,rgba(250,247,240,.94),rgba(255,253,248,.9));box-shadow:0 10px 28px rgba(45,38,28,.045);overflow:hidden}
+    .resource-panel::before{content:"";position:absolute;right:-58px;top:-86px;width:190px;height:190px;border:1px solid rgba(140,45,64,.10);border-radius:50%;box-shadow:0 0 0 17px rgba(140,45,64,.018),0 0 0 34px rgba(140,45,64,.012);pointer-events:none}
+    .resource-panel-head{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:15px;padding:0 2px 13px;border-bottom:1px solid rgba(23,23,23,.09)}
+    .resource-kicker{display:block;margin-bottom:6px;color:var(--accent);font:700 8px Space Mono,monospace;letter-spacing:.16em}
+    .resource-panel-head h3{margin:0;color:#29251f;font-size:16px;font-weight:700}
+    .resource-count{flex:none;padding:5px 8px;border:1px solid rgba(23,23,23,.09);border-radius:999px;color:var(--soft);background:rgba(255,255,255,.65);font:700 8px Space Mono,monospace;letter-spacing:.08em}
+    .resource-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .resource-card{position:relative;display:flex;flex-direction:column;min-width:0;min-height:150px;padding:15px 16px 13px;border:1px solid rgba(53,45,36,.105);border-radius:13px;background:rgba(255,255,255,.77);box-shadow:0 2px 5px rgba(45,38,28,.018);transition:transform .28s var(--ease),border-color .28s ease,box-shadow .28s ease,background .28s ease;overflow:hidden}
+    .resource-card::after{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--accent),rgba(173,138,89,.7));opacity:0;transition:opacity .25s ease}
+    .resource-card:hover{transform:translateY(-4px);border-color:rgba(140,45,64,.24);background:#fff;box-shadow:0 12px 26px rgba(45,38,28,.085)}
+    .resource-card:hover::after{opacity:1}
+    .resource-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .resource-type{display:inline-flex;align-items:center;min-height:19px;padding:3px 7px;border-radius:5px;background:rgba(140,45,64,.075);color:var(--accent);font:700 8px Space Mono,monospace;letter-spacing:.075em}
+    .resource-index{color:#b8afa2;font:700 9px Space Mono,monospace}
+    .resource-title{margin:13px 0 5px;color:#29251f;font-size:13px;font-weight:700;line-height:1.55;letter-spacing:.005em}
+    .resource-desc{margin:0 0 13px;color:#777066;font-size:10px;line-height:1.75}
+    .resource-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px;border-top:1px solid rgba(23,23,23,.065)}
+    .resource-domain{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#a19a8f;font:8px Space Mono,monospace}
+    .resource-arrow{display:grid;place-items:center;flex:none;width:23px;height:23px;border:1px solid rgba(140,45,64,.15);border-radius:50%;color:var(--accent);font-size:13px;transition:transform .25s var(--ease),background .25s ease,color .25s ease}
+    .resource-card:hover .resource-arrow{transform:translate(2px,-2px);background:var(--accent);color:white}
+    .inline-resource{display:inline-flex;align-items:center;gap:5px;padding:1px 7px;border-radius:6px;background:rgba(140,45,64,.07);color:var(--accent);font-weight:600;white-space:nowrap;transition:background .2s ease}
+    .inline-resource:hover{background:rgba(140,45,64,.14)}
+    .inline-resource span{font-size:.85em}
+    .source-box{position:relative;overflow:hidden;margin-top:42px;padding:24px 25px;border-radius:17px;background:linear-gradient(135deg,#f9f6ef,#fffdf8);box-shadow:0 8px 24px rgba(45,38,28,.035)}
+    .source-box::after{content:"SOURCE";position:absolute;right:18px;top:13px;color:rgba(140,45,64,.08);font:700 25px 'Cormorant Garamond',serif;letter-spacing:.08em;pointer-events:none}
+    .source-box .k{position:relative;z-index:1;color:var(--accent)}
+    .source-link{position:relative;z-index:1;align-items:center;gap:7px;padding:9px 13px;border-color:rgba(140,45,64,.16);color:var(--accent);font-weight:600}
+    .source-link:hover{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 7px 16px rgba(140,45,64,.16)}
+    .notice{border:1px solid rgba(140,45,64,.09);background:rgba(140,45,64,.035)}
+    .notice a{color:var(--accent);border-bottom:1px solid rgba(140,45,64,.24)}
+    footer{max-width:1220px;margin:24px auto 0;padding:18px 4px 0;color:#999185;letter-spacing:.025em}
+    .back-to-top{position:fixed;right:25px;bottom:25px;z-index:40;display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(23,23,23,.12);border-radius:50%;background:rgba(255,253,248,.88);color:var(--accent);font-size:19px;box-shadow:0 8px 24px rgba(45,38,28,.12);backdrop-filter:blur(12px);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s ease,visibility .25s ease,transform .25s var(--ease),background .2s ease}
+    .back-to-top.visible{opacity:1;visibility:visible;transform:translateY(0)}
+    .back-to-top:hover{background:var(--accent);color:#fff;transform:translateY(-3px)}
+
+    @media(max-width:1100px){.article-overview{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:740px){
+      body{background-size:auto,auto,32px 32px,32px 32px,auto}
+      .topbar{margin:0 -4px;padding:10px 4px 12px}
+      header{padding-top:40px}
+      header::after{right:0;top:28px;width:105px;height:105px;opacity:.45}
+      .article-overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:9px}
+      .article-overview>a{padding:9px 6px;gap:7px}
+      .overview-no{width:26px;height:26px;flex-basis:26px}
+      .article-overview strong{font-size:10px}
+      .article-overview small{font-size:8px}
+      article::before{left:20px;right:20px}
+      article h2{font-size:19px;margin-top:43px;padding-top:21px}
+      article h2::before{height:21px}
+      article > img{max-height:250px;border-radius:11px;margin:18px 0 20px}
+      .resource-panel{padding:13px;margin:20px 0 27px;border-radius:14px}
+      .resource-panel-head{align-items:flex-start}
+      .resource-panel-head h3{font-size:14px}
+      .resource-grid{grid-template-columns:1fr;gap:8px}
+      .resource-card{min-height:0;padding:13px 14px}
+      .resource-title{margin-top:9px}
+      .resource-desc{margin-bottom:10px}
+      .resource-foot{padding-top:8px}
+      .quote{padding:16px 15px 16px 44px}
+      .quote::before{left:13px;font-size:42px}
+      .back-to-top{right:15px;bottom:15px;width:38px;height:38px}
+      .source-box{padding:19px 17px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+    }
+
   </style>
 </head>
 <body>
+  <div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
 
   <!-- ================================================================
        [作者设置]
@@ -125,6 +263,13 @@
         <p class="lead">
           注意：本文所列的链接均为各课程的官方入口或主办院系主页，具体到每一年的报名时间、面向对象与费用，请以各主办方当年公布的正式通知为准。下面的顺序按我个人的推荐程度排列，从左到右、从上到下都只代表个人口味。
         </p>
+        <div class="article-overview" aria-label="文章主题概览">
+          <div class="overview-label">IN THIS GUIDE</div>
+          <a href="#s2"><span class="overview-no">01</span><span><strong>AI × Mathematics</strong><small>形式化证明 · 数学与 AI</small></span></a>
+          <a href="#s3"><span class="overview-no">02</span><span><strong>Geometry &amp; Graphics</strong><small>几何计算 · 计算机图形学</small></span></a>
+          <a href="#s4"><span class="overview-no">03</span><span><strong>Algebra &amp; Number Theory</strong><small>代数数论 · 纯数学</small></span></a>
+          <a href="#s5"><span class="overview-no">04</span><span><strong>Differential Geometry</strong><small>微分几何 · 几何分析</small></span></a>
+        </div>
 
         <h2 id="s1">一、写在前面</h2>
         <p>
@@ -147,13 +292,33 @@
         <p>
           团队主页一般会发布最新的课程信息、讲义、练习项目以及成果展示，是第一时间获取报名与日程安排的渠道。该暑期课程一般在每年七月或八月由北京大学和上海交通大学一起开办。
         </p>
-        <div class="result">
-          <strong>相关链接</strong><br>
-          2026年的课程主页：<a href="https://sjtu-ai4math.github.io/summer-school/2026/" target="_blank" rel="noopener">https://sjtu-ai4math.github.io/summer-school/2026/</a><br>
-          上海交通大学数学科学学院：<a href="https://math.sjtu.edu.cn/" target="_blank" rel="noopener">https://math.sjtu.edu.cn/</a><br>
-          上海交通大学 AI4MATH 团队主页：<a href="https://sjtu-ai4math.github.io/" target="_blank" rel="noopener">https://sjtu-ai4math.github.io/</a><br>
-          相关网址SNL Doc：<a href="https://github.com/SJTU-AI4Math" target="_blank" rel="noopener">https://github.com/SJTU-AI4Math</a>
-        </div>
+        <section class="resource-panel" aria-label="课程与团队入口">
+      <div class="resource-panel-head">
+        <div><span class="resource-kicker">OFFICIAL LINKS · 01</span><h3>课程与团队入口</h3></div>
+        <span class="resource-count">04 LINKS</span>
+      </div>
+      <div class="resource-grid"><a class="resource-card" href="https://sjtu-ai4math.github.io/summer-school/2026/" target="_blank" rel="noopener noreferrer">
+      <div class="resource-card-top"><span class="resource-type">COURSE</span><span class="resource-index">01</span></div>
+      <div class="resource-title">2026 年课程主页</div>
+      <p class="resource-desc">本届暑期课程的日程、课程内容与项目安排。</p>
+      <div class="resource-foot"><span class="resource-domain">sjtu-ai4math.github.io</span><span class="resource-arrow" aria-hidden="true">↗</span></div>
+    </a><a class="resource-card" href="https://math.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer">
+      <div class="resource-card-top"><span class="resource-type">DEPARTMENT</span><span class="resource-index">02</span></div>
+      <div class="resource-title">上海交通大学数学科学学院</div>
+      <p class="resource-desc">学院官方主页，可关注教学、科研与学术活动信息。</p>
+      <div class="resource-foot"><span class="resource-domain">math.sjtu.edu.cn</span><span class="resource-arrow" aria-hidden="true">↗</span></div>
+    </a><a class="resource-card" href="https://sjtu-ai4math.github.io/" target="_blank" rel="noopener noreferrer">
+      <div class="resource-card-top"><span class="resource-type">RESEARCH GROUP</span><span class="resource-index">03</span></div>
+      <div class="resource-title">上海交通大学 AI4MATH 团队</div>
+      <p class="resource-desc">了解 AI for Mathematics 团队的研究方向与最新动态。</p>
+      <div class="resource-foot"><span class="resource-domain">sjtu-ai4math.github.io</span><span class="resource-arrow" aria-hidden="true">↗</span></div>
+    </a><a class="resource-card" href="https://github.com/SJTU-AI4Math" target="_blank" rel="noopener noreferrer">
+      <div class="resource-card-top"><span class="resource-type">GITHUB</span><span class="resource-index">04</span></div>
+      <div class="resource-title">AI4MATH 社区与代码仓库</div>
+      <p class="resource-desc">项目、练习与社区相关资源的 GitHub 入口。</p>
+      <div class="resource-foot"><span class="resource-domain">github.com / SJTU-AI4Math</span><span class="resource-arrow" aria-hidden="true">↗</span></div>
+    </a></div>
+    </section>
 
         <h2 id="s3">三、中国科学技术大学 · 计算机图形学前沿暑期课程</h2>
         <img src="assets/2.JPG" alt="计算机图形学前沿暑期课程" width="3000" height="800px"> 
@@ -167,12 +332,28 @@
           所以，这个暑期课程存在会议注册费，中国科学技术大学会发放可以在职工食堂免费用餐的会议用餐券，并且每个报告结束后会有一段时间的茶歇时间。
           刘老师会在课程期间的晚上安排一个晚宴（自助餐），晚宴的费用由GCL实验室承担。
         </p>
-        <div class="result">
-          <strong>相关链接</strong><br>
-          中科大 GCL 实验室主页：<a href="http://gcl.ustc.edu.cn/" target="_blank" rel="noopener">gcl.ustc.edu.cn</a><br>
-          中科大图形学暑期课程主页：<a href="http://staff.ustc.edu.cn/~lgliu/Courses/SummerSchool/USTC-summer-school.html" target="_blank" rel="noopener">http://staff.ustc.edu.cn/~lgliu/Courses/SummerSchool/USTC-summer-school.html</a><br>
-          课程与前沿漫谈专栏：<a href="http://gcl.ustc.edu.cn/popular-science/ps-course/" target="_blank" rel="noopener">gcl.ustc.edu.cn/popular-science/ps-course/</a>
-        </div>
+        <section class="resource-panel" aria-label="实验室与暑期课程入口">
+      <div class="resource-panel-head">
+        <div><span class="resource-kicker">OFFICIAL LINKS · 02</span><h3>实验室与暑期课程入口</h3></div>
+        <span class="resource-count">03 LINKS</span>
+      </div>
+      <div class="resource-grid"><a class="resource-card" href="http://gcl.ustc.edu.cn/" target="_blank" rel="noopener noreferrer">
+      <div class="resource-card-top"><span class="resource-type">LABORATORY</span><span class="resource-index">01</span></div>
+      <div class="resource-title">中科大 GCL 实验室</div>
+      <p class="resource-desc">实验室主页，关注研究方向、团队动态与活动通知。</p>
+      <div class="resource-foot"><span class="resource-domain">gcl.ustc.edu.cn</span><span class="resource-arrow" aria-hidden="true">↗</span></div>
+    </a><a class="resource-card" href="http://staff.ustc.edu.cn/~lgliu/Courses/SummerSchool/USTC-summer-school.html" target="_blank" rel="noopener noreferrer">
+      <div class="resource-card-top"><span class="resource-type">SUMMER SCHOOL</span><span class="resource-index">02</span></div>
+      <div class="resource-title">计算机图形学前沿暑期课程</div>
+      <p class="resource-desc">课程专题主页，查看暑期课程的相关介绍与安排。</p>
+      <div class="resource-foot"><span class="resource-domain">staff.ustc.edu.cn / USTC</span><span class="resource-arrow" aria-hidden="true">↗</span></div>
+    </a><a class="resource-card" href="http://gcl.ustc.edu.cn/popular-science/ps-course/" target="_blank" rel="noopener noreferrer">
+      <div class="resource-card-top"><span class="resource-type">COURSE ARCHIVE</span><span class="resource-index">03</span></div>
+      <div class="resource-title">课程与前沿漫谈专栏</div>
+      <p class="resource-desc">实验室发布课程、科普与前沿专题内容的入口。</p>
+      <div class="resource-foot"><span class="resource-domain">gcl.ustc.edu.cn / popular-science</span><span class="resource-arrow" aria-hidden="true">↗</span></div>
+    </a></div>
+    </section>
 
         <h2 id="s4">四、北京大学 · “代数与数论”暑期学校</h2>
         <img src="assets/3.png" alt="北京大学代数数论暑期学校" width="3000" height="800px">
@@ -182,12 +363,28 @@
         <p>
           BICMR 的“Conference / Mini-Course / Calendar”板块会滚动发布各类学术活动与暑期学校安排，值得定期关注。
         </p>
-        <div class="result">
-          <strong>相关链接</strong><br>
-          北京国际数学研究中心（BICMR）主页：<a href="https://bicmr.pku.edu.cn/" target="_blank" rel="noopener">bicmr.pku.edu.cn</a><br>
-          2026 年代数数论暑期学校课程信息：<a href="http://antss.amss.ac.cn/client/index" target="_blank" rel="noopener">http://antss.amss.ac.cn/client/index</a><br>
-          学术活动（会议 / 短课程）：<a href="https://bicmr.pku.edu.cn/content/lists/17.html" target="_blank" rel="noopener">bicmr.pku.edu.cn/content/lists/17.html</a>
-        </div>
+        <section class="resource-panel" aria-label="代数数论课程与学术活动">
+      <div class="resource-panel-head">
+        <div><span class="resource-kicker">OFFICIAL LINKS · 03</span><h3>代数数论课程与学术活动</h3></div>
+        <span class="resource-count">03 LINKS</span>
+      </div>
+      <div class="resource-grid"><a class="resource-card" href="https://bicmr.pku.edu.cn/" target="_blank" rel="noopener noreferrer">
+      <div class="resource-card-top"><span class="resource-type">RESEARCH CENTER</span><span class="resource-index">01</span></div>
+      <div class="resource-title">北京国际数学研究中心（BICMR）</div>
+      <p class="resource-desc">关注中心主页发布的学术活动、会议与短课程信息。</p>
+      <div class="resource-foot"><span class="resource-domain">bicmr.pku.edu.cn</span><span class="resource-arrow" aria-hidden="true">↗</span></div>
+    </a><a class="resource-card" href="http://antss.amss.ac.cn/client/index" target="_blank" rel="noopener noreferrer">
+      <div class="resource-card-top"><span class="resource-type">SUMMER SCHOOL</span><span class="resource-index">02</span></div>
+      <div class="resource-title">2026 年代数数论暑期学校</div>
+      <p class="resource-desc">代数数论暑期学校的课程信息入口。</p>
+      <div class="resource-foot"><span class="resource-domain">antss.amss.ac.cn</span><span class="resource-arrow" aria-hidden="true">↗</span></div>
+    </a><a class="resource-card" href="https://bicmr.pku.edu.cn/content/lists/17.html" target="_blank" rel="noopener noreferrer">
+      <div class="resource-card-top"><span class="resource-type">EVENTS</span><span class="resource-index">03</span></div>
+      <div class="resource-title">会议与短课程列表</div>
+      <p class="resource-desc">集中查看 BICMR 发布的会议、短课程与学术活动。</p>
+      <div class="resource-foot"><span class="resource-domain">bicmr.pku.edu.cn / events</span><span class="resource-arrow" aria-hidden="true">↗</span></div>
+    </a></div>
+    </section>
 
         <h2 id="s5">五、北京大学 · 微分几何暑期学校</h2>
         <img src="assets/4.JPG" alt="北京大学微分几何暑期学校" width="3000" height="800px">
@@ -197,12 +394,28 @@
         <p>
           相关活动同样通过 BICMR 的会议与短课程板块发布，报名信息通常每年春季公布。
         </p>
-        <div class="result">
-          <strong>相关链接</strong><br>
-          北京国际数学研究中心（BICMR）主页：<a href="https://bicmr.pku.edu.cn/" target="_blank" rel="noopener">bicmr.pku.edu.cn</a><br>
-          北京大学微分几何暑期学校2026课程信息：<a href="https://bicmr.pku.edu.cn/content/show/17-3857.html" target="_blank" rel="noopener">bicmr.pku.edu.cn/content/show/17-3857.html</a><br>
-          数学科学学院（报名与课程信息渠道之一）：<a href="https://www.math.pku.edu.cn/" target="_blank" rel="noopener">www.math.pku.edu.cn</a>
-        </div>
+        <section class="resource-panel" aria-label="微分几何课程与院系入口">
+      <div class="resource-panel-head">
+        <div><span class="resource-kicker">OFFICIAL LINKS · 04</span><h3>微分几何课程与院系入口</h3></div>
+        <span class="resource-count">03 LINKS</span>
+      </div>
+      <div class="resource-grid"><a class="resource-card" href="https://bicmr.pku.edu.cn/" target="_blank" rel="noopener noreferrer">
+      <div class="resource-card-top"><span class="resource-type">RESEARCH CENTER</span><span class="resource-index">01</span></div>
+      <div class="resource-title">北京国际数学研究中心（BICMR）</div>
+      <p class="resource-desc">关注几何方向的学术活动、会议与短课程公告。</p>
+      <div class="resource-foot"><span class="resource-domain">bicmr.pku.edu.cn</span><span class="resource-arrow" aria-hidden="true">↗</span></div>
+    </a><a class="resource-card" href="https://bicmr.pku.edu.cn/content/show/17-3857.html" target="_blank" rel="noopener noreferrer">
+      <div class="resource-card-top"><span class="resource-type">SUMMER SCHOOL</span><span class="resource-index">02</span></div>
+      <div class="resource-title">北京大学微分几何暑期学校 2026</div>
+      <p class="resource-desc">本届微分几何暑期学校的课程信息页面。</p>
+      <div class="resource-foot"><span class="resource-domain">bicmr.pku.edu.cn / 17-3857</span><span class="resource-arrow" aria-hidden="true">↗</span></div>
+    </a><a class="resource-card" href="https://www.math.pku.edu.cn/" target="_blank" rel="noopener noreferrer">
+      <div class="resource-card-top"><span class="resource-type">DEPARTMENT</span><span class="resource-index">03</span></div>
+      <div class="resource-title">北京大学数学科学学院</div>
+      <p class="resource-desc">院系主页，也是课程与报名信息的关注渠道之一。</p>
+      <div class="resource-foot"><span class="resource-domain">math.pku.edu.cn</span><span class="resource-arrow" aria-hidden="true">↗</span></div>
+    </a></div>
+    </section>
 
         <h2 id="s6">六、一些小建议</h2>
         <p>
@@ -215,7 +428,7 @@
         </ol>
         <p>
           以上就是我目前整理出来的四个推荐课程与对应入口。如果你也在关注其他值得推荐的暑期课程，欢迎联系我补充。
-          当然，你也许可以直接去访问北京国际数学中心BICMR的mini-Course板块，那里会有更多的数学暑期课程信息：https://bicmr.pku.edu.cn/content/lists/70.html
+          当然，你也可以直接访问北京国际数学中心 BICMR 的 <a class="inline-resource" href="https://bicmr.pku.edu.cn/content/lists/70.html" target="_blank" rel="noopener noreferrer">Mini-Course 板块 <span aria-hidden="true">↗</span></a>，那里还有更多数学暑期课程信息。
         </p>
 
         <div class="source-box">
@@ -238,6 +451,8 @@
       </footer>
     </div>
   </main>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到页面顶部" title="回到顶部">↑</button>
 
   <script>
     // ==============================================================
@@ -319,6 +534,9 @@
     const tocLinks = [...document.querySelectorAll('#toc a')];
     const sections = [...document.querySelectorAll('article h2[id]')];
 
+    const progressFill = document.getElementById('readingProgress');
+    const backToTop = document.getElementById('backToTop');
+
     function updateScrollState() {
       const offset = 150;
       let active = sections[0]?.id;
@@ -328,9 +546,16 @@
       tocLinks.forEach(a => {
         a.classList.toggle('active', a.getAttribute('href') === `#${active}`);
       });
+
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? Math.min(100, Math.max(0, window.scrollY / scrollable * 100)) : 0;
+      if (progressFill) progressFill.style.width = `${progress}%`;
+      if (backToTop) backToTop.classList.toggle('visible', window.scrollY > 520);
     }
 
+    backToTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
     window.addEventListener('scroll', updateScrollState, { passive:true });
+    window.addEventListener('resize', updateScrollState, { passive:true });
     window.addEventListener('load', () => {
       updateScrollState();
       loadAuthor();
