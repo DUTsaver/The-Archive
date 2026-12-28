@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="article-title" content="古典微分几何">
+  <meta name="article-date" content="2026-12-27">
+  <meta name="article-category" content="math">
+  <meta name="article-author" content="AsakaMath">
+  <meta name="article-excerpt" content="本科阶段的微分几何，这不包括微分流形，黎曼流形等内容，是古典的微分几何。笔记主要参考刘世平老师的课堂讲义，并补充证明、例题、几何解释和历史背景。">
+  <meta name="article-tag" content="数学">
+  <meta name="article-tag" content="几何">
+  <meta name="article-tag" content="微分几何">
+  <meta name="article-symbol" content="dω">
+  <meta name="description" content="从欧氏空间到外微分的微分几何学习记录。">
+  <meta name="author" content="AsakaMath">
+  <title>从欧氏空间到外微分 · AsakaMath</title>
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <style>
+    :root{
+      --bg:#f2eee6;--paper:#fffdf8;--paper-2:#f9f6ef;--ink:#171717;
+      --muted:#777269;--soft:#9b958b;--line:rgba(23,23,23,.11);
+      --accent:#8c2d40;--sidebar:260px;--shadow:0 20px 60px rgba(45,38,28,.10);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:28px}
+    body{margin:0;color:var(--ink);background:
+      radial-gradient(circle at 82% 8%,rgba(140,45,64,.055),transparent 26%),
+      radial-gradient(circle at 18% 48%,rgba(42,64,89,.035),transparent 25%),var(--bg);
+      font-family:'Noto Sans SC',system-ui,sans-serif;overflow-x:hidden}
+    body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;z-index:50;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+    a{color:inherit;text-decoration:none}a:hover{color:var(--accent)}img,svg{max-width:100%}
+    aside{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar);padding:28px 22px 24px;border-right:1px solid var(--line);
+      background:rgba(242,238,230,.90);backdrop-filter:blur(18px);z-index:20;display:flex;flex-direction:column}
+    .eyebrow{font:700 10px/1 'Space Mono',monospace;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+    .brand{margin:10px 0 26px;font:700 31px/1 'Cormorant Garamond',serif;letter-spacing:-.03em}
+    .toc-label{font:700 9px 'Space Mono',monospace;letter-spacing:.15em;color:var(--soft);text-transform:uppercase;margin:0 0 10px 12px}
+    .toc{display:grid;gap:3px;overflow:auto;padding-right:3px}
+    .toc a{display:block;padding:8px 10px;border-radius:10px;font-size:11px;line-height:1.45;color:#5b564f;transition:.2s}
+    .toc a:hover{background:rgba(255,255,255,.55);color:var(--ink)}
+    .toc a.active{background:var(--ink);color:#fff}
+    .profile{margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+    .profile-row{display:flex;align-items:center;gap:11px}
+    .avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.9);box-shadow:0 4px 12px rgba(0,0,0,.1);background:#ddd6ca}
+    .profile-name{font-weight:700;font-size:14px}.profile-sub{margin-top:2px;color:var(--muted);font:9px 'Space Mono',monospace}
+    .profile-links{display:flex;gap:7px;margin-top:10px}
+    .profile-link{display:flex;align-items:center;justify-content:center;min-width:31px;height:31px;padding:0 9px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.42);font:700 9px 'Space Mono',monospace;transition:.2s}
+    .profile-link:hover{transform:translateY(-2px);background:#fff}
+    .profile-note{margin-top:10px;color:var(--soft);font-size:9px;line-height:1.65}
+    main{margin-left:var(--sidebar);padding:24px 46px 80px}
+    .topbar{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line);color:var(--muted)}
+    .back,.date-now{font:700 9px 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+    .article-wrap{max-width:1180px;margin:0 auto}
+    header.article-head{padding:64px 0 30px;max-width:1200px}
+    .kicker{font:700 10px 'Space Mono',monospace;letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
+    h1{margin:13px 0 15px;font:600 clamp(48px,6vw,84px)/.98 'Cormorant Garamond',serif;letter-spacing:-.045em;max-width:1100px}
+    .dek{margin:0;max-width:980px;color:#625d55;font-size:15px;line-height:1.95}
+    .meta-line{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:20px;color:var(--muted);font:9px 'Space Mono',monospace}
+    .pill{padding:5px 8px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.48)}
+    .hero{margin:8px 0 42px;background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+    .hero-art{display:block;width:100%;height:auto;background:#f8f4eb}
+    .hero-caption{padding:13px 16px;color:var(--soft);font-size:10px;line-height:1.7;border-top:1px solid var(--line)}
+    article{background:rgba(255,253,248,.72);border:1px solid var(--line);border-radius:22px;padding:36px 44px 46px;box-shadow:0 3px 0 rgba(23,23,23,.018)}
+    .lead{font-size:16px!important;line-height:2.05!important;color:#393630!important}
+    article h2{scroll-margin-top:22px;margin:50px 0 18px;padding-top:23px;border-top:1px solid var(--line);
+      font:700 29px/1.2 'Cormorant Garamond','Noto Sans SC',serif;letter-spacing:-.01em}
+    article h3{margin:31px 0 12px;font:700 17px/1.4 'Noto Sans SC',sans-serif}
+    article h4{margin:24px 0 10px;font:700 11px/1.5 'Space Mono',monospace;letter-spacing:.05em;color:var(--accent)}
+    article p{margin:13px 0;font-size:13px;line-height:2.02;color:#454039}
+    article ul,article ol{padding-left:1.5em;color:#454039;font-size:13px;line-height:2}
+    article li{padding-left:3px;margin:4px 0}
+    article strong{color:#2b2823}
+    .equation{margin:20px 0;padding:16px 14px;border:1px solid rgba(23,23,23,.08);border-left:3px solid rgba(140,45,64,.48);
+      border-radius:12px;background:#fbf8f1;overflow:auto;text-align:center}
+    .proof{padding:15px 17px;margin:17px 0;background:rgba(242,238,230,.62);border-radius:12px;border:1px solid var(--line)}
+    .note{padding:15px 17px;margin:19px 0;border-left:3px solid var(--accent);background:rgba(140,45,64,.035);border-radius:0 12px 12px 0;color:#5f584f;font-size:12px;line-height:1.9}
+    .result{padding:15px 17px;margin:18px 0;background:rgba(222,223,240,.34);border:1px solid rgba(23,23,23,.08);border-radius:12px}
+    .example{padding:18px 19px;margin:19px 0;background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:14px}
+    .example-title{display:flex;align-items:center;gap:9px;margin-bottom:10px;font-weight:700;font-size:13px}
+    .num{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:50%;background:var(--accent);color:white;font:700 10px 'Space Mono',monospace}
+    .figure{margin:23px auto;max-width:760px;padding:13px;background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:15px}
+    .figure svg{display:block;width:100%;height:auto}
+    .figure figcaption{padding:9px 5px 1px;color:var(--soft);font-size:10px;line-height:1.7}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:20px 0}
+    .mini-card{padding:16px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.45)}
+    .mini-card .mini-k{font:700 9px 'Space Mono',monospace;color:var(--accent);letter-spacing:.1em}
+    .mini-card p{margin:7px 0 0}
+    .formula-label{font:700 9px 'Space Mono',monospace;letter-spacing:.1em;color:var(--soft);text-transform:uppercase}
+    table{width:100%;border-collapse:collapse;margin:17px 0;font-size:12px;color:#454039}
+    th,td{padding:10px 12px;border:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.8}
+    th{background:rgba(242,238,230,.65);font-weight:700;color:#2b2823}
+    .qa{padding:14px 17px;margin:12px 0;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.42)}
+    .qa h3{margin:0 0 7px;font-size:14px}
+    .qa p{margin:5px 0}
+    .source-box{margin-top:32px;padding:22px 24px;border:1px solid var(--line);border-radius:18px;background:rgba(255,253,248,.84)}
+    .source-box .k{font:700 9px 'Space Mono',monospace;letter-spacing:.13em;color:var(--soft);text-transform:uppercase}
+    .source-box p{margin:8px 0 0;font-size:11px;line-height:1.8;color:var(--muted)}
+    .source-link{display:inline-flex;margin-top:10px;padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:10px;transition:.2s}
+    .source-link:hover{transform:translateY(-2px)}
+    .notice{margin-top:12px;padding:14px;border-radius:12px;background:rgba(140,45,64,.045);color:#6f514f;font-size:10px;line-height:1.75}
+    footer{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;color:var(--soft);font-size:9px}
+    @media(max-width:1000px){:root{--sidebar:220px}main{padding-left:30px;padding-right:28px}}
+    @media(max-width:740px){
+      aside{position:sticky;top:0;bottom:auto;width:100%;height:auto;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);flex-direction:row;align-items:center;gap:10px}
+      .eyebrow,.brand,.toc-label,.profile{display:none}.toc{display:flex;gap:4px;overflow:auto;width:100%}.toc a{white-space:nowrap;padding:7px 9px}
+      main{margin-left:0;padding:14px 12px 50px}.topbar{padding-bottom:11px}.date-now{display:none}
+      header.article-head{padding:36px 0 24px}h1{font-size:53px}.dek{font-size:12px}
+      .hero{border-radius:17px;margin-bottom:24px}article{padding:24px 19px 32px;border-radius:17px}
+      article h2{font-size:25px;margin-top:40px}article p{font-size:12px;line-height:1.95}
+      .equation{font-size:12px;padding:13px 8px}.two-col{grid-template-columns:1fr}footer{flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+<aside>
+  <div class="eyebrow">Article / Mathematics</div>
+  <div class="brand">notebook.</div>
+  <div class="toc-label">Contents</div>
+  <nav class="toc" id="toc">
+    <a href="#s0">导读 · 笔记使用说明</a>
+    <a href="#s1">§1.1 欧氏空间与向量</a>
+    <a href="#s2">内积、外积与混合积</a>
+    <a href="#s3">标架与正交标架</a>
+    <a href="#s4">标架变换与定理 1.1</a>
+    <a href="#s5">向量值函数与四个微分公式</a>
+    <a href="#s6">长度不变与定理 1.2</a>
+    <a href="#s7">方向不变与固定方向垂直</a>
+    <a href="#s8">§1.2 切向量与向量场</a>
+    <a href="#s9">一形式与函数微分</a>
+    <a href="#s10">二形式、三形式与楔积</a>
+    <a href="#s11">外微分与坐标计算</a>
+    <a href="#s12">综合例题与易错点</a>
+    <a href="#s13">面试题型索引</a>
+  </nav>
+  <div class="profile">
+    <div class="profile-row">
+      <img class="avatar" src="https://github.com/AsakaMath.png?size=160" alt="AsakaMath avatar">
+      <div><div class="profile-name">AsakaMath</div><div class="profile-sub">AsakaMath · MATH NOTES</div></div>
+    </div>
+    <div class="profile-links">
+      <a class="profile-link" href="https://github.com/AsakaMath" target="_blank" rel="noopener">GH</a>
+      <a class="profile-link" href="mailto:your-email@example.com">MAIL</a>
+      <a class="profile-link" href="https://dutsaver.github.io/The-Archive/">ARCHIVE</a>
+    </div>
+    <div class="profile-note">数学 · 数值计算 · 计算机 · AI</div>
+  </div>
+</aside>
+
+<main>
+  <div class="topbar">
+    <a class="back" href="https://dutsaver.github.io/The-Archive/">← Back to Archive</a>
+    <div class="date-now">PERSONAL KNOWLEDGE ARCHIVE</div>
+  </div>
+  <div class="article-wrap">
+    <header class="article-head">
+      <div class="kicker">MATHEMATICS · DIFFERENTIAL GEOMETRY</div>
+      <h1>从欧氏空间到外微分：第一章基础详记</h1>
+      <p class="dek">以刘世平老师讲义为主线，完整整理欧氏空间、向量运算、标架、合同变换、向量值函数微分、切向量、微分形式与外微分，并补充证明、例题、几何解释和历史背景。</p>
+      <div class="meta-line">
+        <span>AsakaMath</span><span>·</span><span>2026.12.28</span><span>·</span>
+        <span class="pill">微分几何</span><span class="pill">第一章</span><span class="pill">学习记录</span>
+      </div>
+    </header>
+
+    <figure class="hero">
+      <svg class="hero-art" viewBox="0 0 1200 390" role="img" aria-label="三维欧氏空间中的坐标轴、标架、切向量和切平面示意图">
+        <defs>
+          <linearGradient id="plane" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7dfd1"/><stop offset="1" stop-color="#f5efe4"/></linearGradient>
+          <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#8c2d40" stroke-width="1.2"/></marker>
+          <marker id="arrdark" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#303b46" stroke-width="1.2"/></marker>
+        </defs>
+        <rect width="1200" height="390" fill="#f8f4eb"/>
+        <g opacity=".28" stroke="#c8bdae" stroke-width="1">
+          <path d="M0 70H1200M0 140H1200M0 210H1200M0 280H1200M0 350H1200"/>
+          <path d="M100 0V390M200 0V390M300 0V390M400 0V390M500 0V390M600 0V390M700 0V390M800 0V390M900 0V390M1000 0V390M1100 0V390"/>
+        </g>
+        <g transform="translate(300 250)">
+          <path d="M0 0 L245 0 L350 -85 L105 -85 Z" fill="url(#plane)" stroke="#b9ad9c" stroke-width="1.5"/>
+          <path d="M0 0 L0 -190" stroke="#303b46" stroke-width="2.4" marker-end="url(#arrdark)"/>
+          <path d="M0 0 L250 0" stroke="#303b46" stroke-width="2.4" marker-end="url(#arrdark)"/>
+          <path d="M0 0 L-115 90" stroke="#303b46" stroke-width="2.4" marker-end="url(#arrdark)"/>
+          <text x="12" y="-194" fill="#303b46" font-size="18" font-family="Space Mono">z</text>
+          <text x="258" y="7" fill="#303b46" font-size="18" font-family="Space Mono">x</text>
+          <text x="-130" y="105" fill="#303b46" font-size="18" font-family="Space Mono">y</text>
+          <path d="M0 0 L125 -110" stroke="#8c2d40" stroke-width="4" marker-end="url(#arr)"/>
+          <circle cx="0" cy="0" r="5" fill="#8c2d40"/>
+          <text x="132" y="-116" fill="#8c2d40" font-size="17" font-family="Noto Sans SC">向量 v</text>
+          <text x="-25" y="27" fill="#8c2d40" font-size="16" font-family="Noto Sans SC">O</text>
+        </g>
+        <g transform="translate(760 64)">
+          <path d="M40 230 L320 230 L260 70 L-20 70 Z" fill="#eee6d9" stroke="#b9ad9c" stroke-width="1.5"/>
+          <path d="M40 230 L40 30" stroke="#303b46" stroke-width="2" marker-end="url(#arrdark)"/>
+          <path d="M40 230 L300 230" stroke="#303b46" stroke-width="2" marker-end="url(#arrdark)"/>
+          <path d="M40 230 L-10 90" stroke="#303b46" stroke-width="2" marker-end="url(#arrdark)"/>
+          <path d="M40 230 L165 145" stroke="#8c2d40" stroke-width="3.5" marker-end="url(#arr)"/>
+          <path d="M40 230 L170 230" stroke="#8c2d40" stroke-width="2" stroke-dasharray="6 5"/>
+          <circle cx="40" cy="230" r="5" fill="#8c2d40"/>
+          <text x="53" y="252" font-size="16" fill="#8c2d40" font-family="Noto Sans SC">点 p</text>
+          <text x="176" y="139" font-size="16" fill="#8c2d40" font-family="Noto Sans SC">vₚ</text>
+          <text x="50" y="20" font-size="14" fill="#5c554c" font-family="Noto Sans SC">TₚE³ 的局部示意</text>
+        </g>
+        <text x="48" y="54" fill="#8c2d40" font-size="12" letter-spacing="3" font-family="Space Mono">GEOMETRY BEGINS WITH SPACE</text>
+        <text x="48" y="88" fill="#28241f" font-size="30" font-family="Cormorant Garamond">Euclidean Space · Frames · Tangent Vectors</text>
+        <text x="48" y="345" fill="#7b7368" font-size="13" font-family="Noto Sans SC">从自由向量到带有基点的切向量：几何对象开始具有局部性。</text>
+      </svg>
+      <figcaption class="hero-caption">Figure 01 · 欧氏空间中的坐标标架与带基点的切向量。示意图用于区分自由向量和点 \(p\) 处的切向量 \(v_p\)。</figcaption>
+    </figure>
+
+    <article id="article">
+      <p class="lead">这份笔记的目标不是把定义抄一遍，而是把每个定义背后的几何问题、代数结构、计算方法和证明套路连起来。阅读时建议始终追问四件事：对象是什么、它作用在什么对象上、它保留或测量什么几何量、题目给出它时应该怎样计算。</p>
+      <div class="note"><strong>资料依据与标记。</strong>正文的章节顺序、定理编号和讲义中的练习以《微分几何 H 笔记.pdf》第 2—4 页（刘世平老师课堂笔记，第一章 §1.1—§1.2）为依据。标注「讲义内容」的是讲义明确写出的定义、公式或命题；标注「解释与补充」的是为了帮助理解而展开的推导、历史背景或额外例题，不应误认为讲义原文。当前可读取的资料中没有找到《微分几何 彭家贵.pdf》的正文，因此本版不声称已逐页对照该书。</div>
+
+      <h2 id="s0">导读：这一段课程究竟在建立什么？</h2>
+      <p>第一章的起点是三维欧氏空间 \(E^3\)。它看起来是最熟悉的空间，但微分几何需要把「点」「向量」「基」「坐标」「变化」分开说清楚。后面研究曲线时，要对位置向量求导；研究曲面时，要在每个点的切平面中选基；研究微分形式时，要让形式作用在切向量上。因此，§1.1 不是与后续内容无关的线性代数复习，而是在准备整门课的语言。</p>
+      <div class="two-col">
+        <div class="mini-card"><div class="mini-k">GEOMETRY</div><p><strong>空间的几何结构</strong><br>长度、角度、面积、体积，以及平移和旋转下哪些量保持不变。</p></div>
+        <div class="mini-card"><div class="mini-k">CALCULUS</div><p><strong>随参数变化的向量</strong><br>向量值函数如何求导，长度不变和方向不变如何转化为代数条件。</p></div>
+      </div>
+      <div class="note"><strong>符号提醒。</strong>讲义在 §1.1 用 \(v_1\wedge v_2\) 表示三维向量的外积（叉积），它的结果仍是一个向量；在 §1.2 中，\(dx^i\wedge dx^j\) 表示微分形式的楔积，结果是二形式。两者共享楔积符号，都是反对称构造，但对象类型不同。做题时一定先看清楚输入输出是什么。</div>
+
+      <h2 id="s1">一、§1.1 欧氏空间：向量从哪里来？</h2>
+      <h3>1. 三维欧氏空间与向量</h3>
+      <p><span class="tag">讲义内容</span> 课程从三维欧氏空间 \(E^3\) 出发。向量是空间中具有长度和方向的量。欧氏空间具有两项重要的均匀性：</p>
+      <ul>
+        <li><strong>齐次性（homogeneity）：</strong>不同位置、不同原点没有本质区别。把一个向量平行移动到别处，不改变它的长度和方向。</li>
+        <li><strong>各向同性（isotropy）：</strong>不同方向没有本质区别。空间的度量结构不偏爱某一个方向，旋转坐标系不会改变长度和夹角。</li>
+      </ul>
+      <p>这两点解释了为什么欧氏几何里可以把向量看成「自由向量」：它不必绑定在某个固定起点。比如从 \(A\) 指向 \(B\) 的位移向量 \(\overrightarrow{AB}\)，可以平移到任意位置，只要方向和长度不变，仍代表同一个自由向量。</p>
+      <div class="figure"><svg viewBox="0 0 760 270" role="img" aria-label="同一个自由向量平移到不同起点的示意图"><defs><marker id="freearr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#8c2d40"/></marker></defs><rect width="760" height="270" rx="10" fill="#fbf8f1"/><g stroke="#c9c0b3" stroke-dasharray="4 6"><path d="M75 210H680M75 210L250 55M75 210L75 35"/></g><g stroke="#8c2d40" stroke-width="4" marker-end="url(#freearr)"><path d="M110 195L255 105"/><path d="M330 195L475 105"/><path d="M505 195L650 105"/></g><g fill="#8c2d40" font-family="Noto Sans SC" font-size="15"><text x="145" y="92">v</text><text x="365" y="92">v</text><text x="545" y="92">v</text></g><g fill="#5c554c" font-family="Noto Sans SC" font-size="13"><text x="95" y="230">起点 A</text><text x="315" y="230">起点 B</text><text x="490" y="230">起点 C</text><text x="255" y="255">长度与方向不变，因此表示同一个自由向量</text></g></svg><figcaption>Figure 02 · 齐次性使自由向量可以平行移动；图中三个箭头表示同一个向量。</figcaption></div>
+      <p><span class="tag">解释与补充</span> 齐次性不是说空间中的所有点都相同，而是说欧氏空间的度量结构在平移下不变；各向同性也不是说向量没有方向，而是说空间的几何规律不依赖方向选择。向量仍然有方向，只是空间本身没有特殊方向。</p>
+
+      <h3>2. 向量加法与数乘：线性结构</h3>
+      <p>向量加法和实数数乘满足向量空间公理。对任意向量 \(u,v,w\) 和实数 \(a,b\)：</p>
+      <div class="equation">\[u+v=v+u,\qquad (u+v)+w=u+(v+w),\qquad u+0=u,\qquad u+(-u)=0.\]</div>
+      <div class="equation">\[a(u+v)=au+av,\quad (a+b)u=au+bu,\quad a(bu)=(ab)u,\quad 1u=u.\]</div>
+      <p>因此，忘掉长度和角度，只保留加法、数乘，就得到一个实向量空间。欧氏空间比一般向量空间多出的结构，正是内积所提供的长度和角度。</p>
+      <h4>例 1：向量线性组合</h4>
+      <p>设 \(u=(1,2,0)\)、\(v=(2,-1,3)\)，计算 \(2u-3v\)。</p>
+      <div class="proof"><strong>解：</strong>逐坐标进行加法和数乘：\[2u-3v=(2,4,0)-(6,-3,9)=(-4,7,-9).\]这一步只使用向量空间结构，不需要内积或外积。</div>
+
+      <h2 id="s2">二、内积、外积与混合积：长度、面积和体积</h2>
+      <h3>1. 内积：测量长度和夹角</h3>
+      <p><span class="tag">讲义内容</span> 内积记作 \(\langle v_1,v_2\rangle\)，由余弦定理引入，具有交换性和双线性。几何上：</p>
+      <div class="equation">\[\boxed{\langle u,v\rangle=|u|\,|v|\cos\theta}\]</div>
+      <p>其中 \(\theta\) 是两个非零向量的夹角。特别地，令 \(u=v\)，得到 \(\langle v,v\rangle=|v|^2\)，所以长度可以由内积定义：</p>
+      <div class="equation">\[|v|=\sqrt{\langle v,v\rangle}.\]</div>
+      <p>在标准正交坐标下，若 \(u=(u_1,u_2,u_3)\)、\(v=(v_1,v_2,v_3)\)，则</p>
+      <div class="equation">\[\langle u,v\rangle=u_1v_1+u_2v_2+u_3v_3.\]</div>
+      <p><strong>内积的几何作用：</strong></p>
+      <ul><li>判断垂直：\(u\perp v\iff\langle u,v\rangle=0\)（非零向量时）。</li><li>计算夹角：\(\cos\theta=\langle u,v\rangle/(|u||v|)\)。</li><li>计算长度：\(|v|^2=\langle v,v\rangle\)。</li><li>计算投影：\(u\) 在非零向量 \(v\) 方向上的标量投影为 \(\langle u,v\rangle/|v|\)，向量投影为 \((\langle u,v\rangle/\langle v,v\rangle)v\)。</li></ul>
+      <p>双线性意味着对每个变量分别线性，例如 \(\langle au+bv,w\rangle=a\langle u,w\rangle+b\langle v,w\rangle\)。交换性意味着 \(\langle u,v\rangle=\langle v,u\rangle\)。</p>
+      <h4>例 2：利用内积判断夹角</h4>
+      <p>设 \(u=(1,1,0)\)、\(v=(1,0,1)\)。有 \(\langle u,v\rangle=1\)，且 \(|u|=|v|=\sqrt2\)，所以 \(\cos\theta=1/2\)，即 \(\theta=\pi/3\)。</p>
+      <h4>例 3：用内积求正交条件</h4>
+      <p>求实数 \(a\)，使 \((1,a,2)\) 与 \((2,1,-1)\) 垂直。条件是 \(2+a-2=0\)，故 \(a=0\)。</p>
+
+      <h3>2. 外积（叉积）：测量有向面积并给出法向量</h3>
+      <p><span class="tag">讲义内容</span> 在三维欧氏空间中，向量外积记为 \(u\wedge v\)。它满足双线性和反交换性：</p>
+      <div class="equation">\[u\wedge v=-(v\wedge u),\qquad u\wedge u=0.\]</div>
+      <p>几何上，\(u\wedge v\) 垂直于 \(u,v\) 张成的平面，其模长是以 \(u,v\) 为邻边的平行四边形面积：</p>
+      <div class="equation">\[|u\wedge v|=|u|\,|v|\,|\sin\theta|.\]</div>
+      <p>在右手定向的标准正交基中，坐标公式为</p>
+      <div class="equation">\[u\wedge v=(u_2v_3-u_3v_2,\ u_3v_1-u_1v_3,\ u_1v_2-u_2v_1).\]</div>
+      <p>叉积不仅告诉我们面积大小，还通过右手定则给出法向方向。交换两个向量，面积大小不变，但法向量反向。</p>
+      <div class="figure"><svg viewBox="0 0 760 300" role="img" aria-label="叉积表示平行四边形面积与垂直方向"><defs><marker id="crossarr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#8c2d40"/></marker></defs><rect width="760" height="300" rx="10" fill="#fbf8f1"/><path d="M150 220L470 220L570 95L250 95Z" fill="#e9decc" stroke="#aa9d8c" stroke-width="2"/><path d="M150 220L470 220" stroke="#303b46" stroke-width="4" marker-end="url(#crossarr)"/><path d="M150 220L250 95" stroke="#8c2d40" stroke-width="4" marker-end="url(#crossarr)"/><path d="M150 220L150 40" stroke="#6d8977" stroke-width="4" marker-end="url(#crossarr)"/><g font-family="Noto Sans SC" font-size="16"><text x="480" y="230" fill="#303b46">u</text><text x="245" y="118" fill="#8c2d40">v</text><text x="165" y="45" fill="#6d8977">u ∧ v</text><text x="320" y="165" fill="#5c554c">面积 = |u ∧ v|</text><text x="170" y="270" fill="#5c554c">法向方向由右手定则确定</text></g></svg><figcaption>Figure 03 · 向量外积的结果垂直于两向量张成的平面，模长等于平行四边形面积。</figcaption></div>
+      <h4>例 4：计算外积和面积</h4>
+      <p>取 \(u=(1,0,0)\)、\(v=(0,2,3)\)，则</p>
+      <div class="equation">\[u\wedge v=(0,-3,2),\qquad |u\wedge v|=\sqrt{13}.\]</div>
+      <p>所以由这两个向量张成的平行四边形面积为 \(\sqrt{13}\)。同时 \((0,-3,2)\) 是其所在平面的一个法向量。</p>
+      <h3>3. 混合积：测量有向体积</h3>
+      <p><span class="tag">讲义内容</span> 定义三个向量的混合积：</p>
+      <div class="equation">\[\boxed{(u,v,w)=\langle u,v\wedge w\rangle}.\]</div>
+      <p>它代表三个向量张成的平行六面体的有向体积。绝对值是普通体积，正负号记录由 \((u,v,w)\) 决定的定向。若三个向量线性相关，则混合积为零；反过来，在三维空间中混合积为零也意味着它们线性相关。</p>
+      <div class="equation">\[(u,v,w)=\det\begin{pmatrix}u_1&u_2&u_3\\v_1&v_2&v_3\\w_1&w_2&w_3\end{pmatrix}.\]</div>
+      <p>讲义列出循环置换性质：</p>
+      <div class="equation">\[(u,v,w)=(v,w,u)=(w,u,v).\]</div>
+      <p>循环置换是偶置换，因此不改变符号；交换任意两个向量则改变符号。</p>
+      <h4>例 5：用混合积求体积</h4>
+      <p>取 \(u=(1,0,0)\)、\(v=(0,2,0)\)、\(w=(0,0,3)\)，则 \((u,v,w)=6\)，平行六面体体积为 \(6\)。若交换 \(v,w\)，混合积变为 \(-6\)，几何体积仍为 \(6\)，但定向相反。</p>
+
+      <h3>4. 讲义列出的三条运算恒等式</h3>
+      <p><span class="tag">讲义内容</span> 下面三条公式是后续化简向量表达式的重要工具。</p>
+      <div class="equation">\[\boxed{u\wedge(v\wedge w)=\langle u,w\rangle v-\langle u,v\rangle w}\tag{1}\]</div>
+      <p>这是向量三重积公式。注意左侧是「向量与向量外积所得向量再做外积」，括号不能随意改变。它把三重外积化成两个内积的线性组合。</p>
+      <div class="equation">\[\boxed{\langle u\wedge v,w\wedge z\rangle=\langle u,w\rangle\langle v,z\rangle-\langle u,z\rangle\langle v,w\rangle}\tag{2}\]</div>
+      <p>这条恒等式把两个叉积的内积写成原向量之间的内积。令 \(w=u,z=v\)，便得到</p>
+      <div class="equation">\[|u\wedge v|^2=|u|^2|v|^2-\langle u,v\rangle^2,\]</div>
+      <p>即熟悉的 Gram 行列式面积公式。它也说明叉积面积平方只由两个向量的内积决定。</p>
+      <div class="equation">\[\boxed{(u,v,w)=(v,w,u)=(w,u,v)}\tag{3}\]</div>
+      <p><strong>补充说明：</strong>上面恒等式 (1) 和 (2) 都可以用坐标展开验证；面试中若要求证明，最稳妥的方法是先写叉积坐标公式，再逐分量计算。若允许调用标准恒等式，则应清楚指出使用的是哪一条。</p>
+
+      <h2 id="s3">三、标架与正交标架：怎样给空间建立坐标？</h2>
+      <h3>1. 一般标架</h3>
+      <p><span class="tag">讲义内容</span> 任取欧氏空间中的一点 \(O\) 作为原点，再取三个线性无关向量 \(v_1,v_2,v_3\)，则</p>
+      <div class="equation">\[\{O;v_1,v_2,v_3\}\]</div>
+      <p>称为以 \(O\) 为原点的一个一般标架。三个向量线性无关，意味着它们构成三维向量空间的一组基。任意点 \(X\) 相对于这个标架可以唯一写成</p>
+      <div class="equation">\[\overrightarrow{OX}=x^1v_1+x^2v_2+x^3v_3.\]</div>
+      <p>三元数组 \((x^1,x^2,x^3)\) 就是点 \(X\) 在该标架下的坐标。于是，选定标架后，欧氏空间中的点可以与 \(\mathbb R^3\) 中的数组对应。但要注意：坐标是依赖标架的，点本身并不依赖坐标。</p>
+      <h3>2. 正交标架与标准正交标架</h3>
+      <p><span class="tag">讲义内容</span> 为了让坐标表达保留内积结构，讲义要求基向量满足</p>
+      <div class="equation">\[\langle v_i,v_j\rangle=\delta_{ij},\qquad i,j=1,2,3.\]</div>
+      <p>这意味着每个基向量长度为 1，且任意两个不同基向量互相垂直。因此它严格说是<strong>标准正交标架</strong>（orthonormal frame）。讲义简称正交标架。若只满足两两正交但长度不一定为 1，通常称正交基；两种术语不要混淆。</p>
+      <p>在标准正交标架中，若 \(u=\sum u^ie_i\)、\(v=\sum v^ie_i\)，则</p>
+      <div class="equation">\[\langle u,v\rangle=\sum_{i=1}^3u^iv^i,\qquad |u|^2=(u^1)^2+(u^2)^2+(u^3)^2.\]</div>
+      <p>这就是为什么正交标架特别方便：内积直接变成坐标分量的点积。叉积和混合积也能使用熟悉的坐标公式。</p>
+      <h4>例 6：一般基下的长度</h4>
+      <p>若 \(v=2e_1-e_2+3e_3\)，且 \(e_1,e_2,e_3\) 是标准正交标架，则</p>
+      <div class="equation">\[|v|^2=2^2+(-1)^2+3^2=14,\qquad |v|=\sqrt{14}.\]</div>
+      <p>若基不是正交基，就不能直接把坐标平方相加；必须使用 Gram 矩阵 \(G=(\langle v_i,v_j\rangle)\)，长度平方为 \(x^TGx\)。这是一个重要的面试易错点。</p>
+      <h3>3. 为什么坐标有缺点？</h3>
+      <p><span class="tag">讲义内容</span> 讲义指出，坐标方法的一个问题是：不同点、不同方向所使用的标架未必一致。一个固定的全局坐标系在欧氏空间中可以使用，但当研究曲线或曲面时，我们常常希望沿着曲线或曲面移动，并在每一点选取更适合几何问题的标架。例如曲线的切向量、法向量会随参数改变；曲面上的切平面也会随点改变。这正是后面引入活动标架的动机。</p>
+      <div class="note"><strong>理解要点。</strong>坐标是「用某组基描述向量」的数字；标架是「用于描述向量的基」本身。基变了，坐标通常也会变，但几何向量没有变。微分几何尤其关心标架随点移动时如何变化。</div>
+
+      <h2 id="s4">四、标架变换、定向与合同变换</h2>
+      <h3>1. 正交标架之间的变换</h3>
+      <p><span class="tag">讲义内容</span> 设两组正交标架的基向量按讲义的列向量记法满足</p>
+      <div class="equation">\[\begin{pmatrix}e'_1\\e'_2\\e'_3\end{pmatrix}=T\begin{pmatrix}e_1\\e_2\\e_3\end{pmatrix},\qquad T\in O(3).\]</div>
+      <p>正交矩阵满足 \(T^TT=I\)，因此保持内积。其行列式只能为 \(+1\) 或 \(-1\)：</p>
+      <ul><li>\(\det T=1\)：两组标架定向相同，属于旋转型变换（保定向）。</li><li>\(\det T=-1\)：两组标架定向相反，包含反射型变化（反定向）。</li></ul>
+      <p>若点 \(X\) 在旧标架和新标架下的坐标分别为 \(x=(x^1,x^2,x^3)\)、\(y=(y^1,y^2,y^3)\)，且新旧原点相差平移向量 \(c\)，讲义给出的坐标关系为</p>
+      <div class="equation">\[(x^1,x^2,x^3)=(c^1,c^2,c^3)+(y^1,y^2,y^3)T.\]</div>
+      <p>这里的矩阵摆放取决于把坐标写成行向量还是列向量。做题时不要死记一个形式：先写「同一个几何点在两组标架下表示相同」，再按自己采用的行/列约定推导，避免转置错误。</p>
+      <h3>2. 合同变换的定义和几何意义</h3>
+      <p><span class="tag">讲义内容</span> 保持欧氏空间结构（度量）的变换称为<strong>合同变换</strong>。直观上，合同变换保持任意两点间距离，因此也保持长度、角度、面积和体积。典型例子包括平移、旋转和反射，以及它们的复合。</p>
+      <p>一般的线性变换不一定是合同变换。例如把 \((x,y,z)\) 变成 \((2x,y,z)\) 会沿一个方向拉伸长度，因此不保持欧氏度量；而正交矩阵变换保持长度。</p>
+      <h3>3. 定理 1.1：合同变换的表示</h3>
+      <div class="theorem"><div class="theorem-title">定理 1.1（讲义）</div>若 \(F\) 是 \(E^3\) 的合同变换，则存在正交矩阵 \(A\in O(3)\) 和向量 \(P\in E^3\)，使得对任意点 \(X\in E^3\)，\[\boxed{F(X)=XA+P.}\]这里讲义在定理中用同一个字母表示变换与其矩阵，本文用 \(F\) 表示几何变换、用 \(A\) 表示正交矩阵，以免混淆。</div>
+      <h4>证明思路逐步展开</h4>
+      <ol><li><strong>先消去平移。</strong>令 \(P=F(O)\)。考虑 \(G(X)=F(X)-P\)，则 \(G(O)=O\)，而且 \(G\) 仍保持距离。也就是说，通过平移输出空间，可以不妨设合同变换保持原点。</li><li><strong>由保距离推出保内积。</strong>对任意位置向量 \(x,y\)，由余弦定理/极化恒等式，\[2\langle x,y\rangle=|x|^2+|y|^2-|x-y|^2.\]由于 \(G\) 保持距离，右侧不变，因此 \(\langle G(x),G(y)\rangle=\langle x,y\rangle\)。</li><li><strong>证明线性。</strong>保内积且保持原点的映射保持向量长度。可以通过比较 \(G(x+y)\) 与 \(G(x)+G(y)\) 对任意向量的内积，或利用标准正交基的像仍为标准正交基，推出加法和数乘关系。因此 \(G\) 是线性映射。</li><li><strong>写出矩阵。</strong>线性且保内积的映射在标准正交基下由正交矩阵 \(A\) 表示，故 \(G(X)=XA\)。加回平移得到 \(F(X)=XA+P\)。</li></ol>
+      <p><strong>结论的含义：</strong>欧氏空间中的合同变换没有更神秘的形式；它们恰好是「正交变换 + 平移」。正交变换可以是旋转或反射。</p>
+      <h3>4. 正交标架全体与合同变换群</h3>
+      <p><span class="tag">讲义内容</span> 讲义指出：欧氏空间中正交标架全体与合同变换群一一对应。直观解释是：固定一个参考正交标架后，任何另一个正交标架都可由唯一的正交变换把参考标架送到它；再考虑原点位置，就得到平移与正交变换组成的合同变换。反过来，每个合同变换都把正交标架送成正交标架。</p>
+      <p>严格区分两种对象：只比较方向基的变化时，对应 \(O(3)\)；若连原点位置也一起变化，则还包含平移，得到欧氏群（刚体运动群）。</p>
+      <h4>例 7：判断一个变换是否合同</h4>
+      <p>考虑 \(F(x)=Ax+p\)。若 \(A^TA=I\)，则</p>
+      <div class="equation">\[|F(x)-F(y)|^2=|A(x-y)|^2=(x-y)^TA^TA(x-y)=|x-y|^2.\]</div>
+      <p>所以 \(F\) 是合同变换。若 \(A=\operatorname{diag}(2,1,1)\)，则 \(A^TA\ne I\)，例如单位向量 \(e_1\) 被拉长为长度 2，因此不是合同变换。</p>
+
+      <h2 id="s5">五、向量值函数与四个微分公式</h2>
+      <h3>1. 向量值函数是什么？</h3>
+      <p><span class="tag">讲义内容</span> 讲义考虑光滑向量值函数</p>
+      <div class="equation">\[a(t)=(a_1(t),a_2(t),a_3(t)).\]</div>
+      <p>它把一个实参数 \(t\) 对应到三维空间中的一个向量。每个分量都是普通实函数，因此可以逐分量求导：</p>
+      <div class="equation">\[a'(t)=(a_1'(t),a_2'(t),a_3'(t)).\]</div>
+      <p>这里的 \(a(t)\) 可以是随时间变化的向量，也可以是曲线上的切向量、法向量或某个几何量。求导描述向量随参数变化的瞬时变化率。若 \(r(t)\) 是位置向量，则 \(r'(t)\) 是速度向量，\(r''(t)\) 是加速度向量。</p>
+      <h3>2. 四个微分公式（讲义原列）</h3>
+      <p>以下设 \(a,b,c\) 为光滑向量值函数，\(\lambda\) 为光滑实函数。它们是普通求导法则在向量运算上的推广。</p>
+      <div class="theorem"><div class="theorem-title">公式 1 · 数乘的乘积法则</div>\[\boxed{\frac{d}{dt}(\lambda a)=\lambda'a+\lambda a'}\]解释：标量系数和向量本身都可能随 \(t\) 变化，因此两部分都要求导。不能只对向量求导，也不能只对系数求导。</div>
+      <div class="theorem"><div class="theorem-title">公式 2 · 内积求导法则</div>\[\boxed{\frac{d}{dt}\langle a,b\rangle=\langle a',b\rangle+\langle a,b'\rangle}\]解释：内积是双线性的，所以与普通乘积求导完全类似。两个向量都随参数变化，必须分别求导一次。</div>
+      <div class="theorem"><div class="theorem-title">公式 3 · 外积求导法则</div>\[\boxed{\frac{d}{dt}(a\wedge b)=a'\wedge b+a\wedge b'}\]解释：外积也是双线性运算，所以满足乘积法则。注意顺序不能交换；第二项是 \(a\wedge b'\)，不是 \(b'\wedge a\)。如果交换顺序，必须额外加负号。</div>
+      <div class="theorem"><div class="theorem-title">公式 4 · 混合积求导法则</div>\[\boxed{\frac{d}{dt}(a,b,c)=(a',b,c)+(a,b',c)+(a,b,c')}\]解释：混合积对三个变量分别线性，因此求导时每次只对一个变量求导，三项相加。</div>
+      <h3>3. 为什么这四个公式都成立？</h3>
+      <p>它们的共同原因是：向量加法、内积、外积和混合积在各自变量上都是线性的（更准确地说，内积/外积/混合积是多线性运算）。以第二个公式为例，在正交坐标中</p>
+      <div class="equation">\[\langle a(t),b(t)\rangle=\sum_{i=1}^3a_i(t)b_i(t).\]</div>
+      <p>对右侧逐项使用普通乘积求导，就得到</p>
+      <div class="equation">\[\sum_i(a_i'b_i+a_ib_i')=\langle a',b\rangle+\langle a,b'\rangle.\]</div>
+      <p>其他公式也可以逐分量验证；混合积公式则是三项乘积法则。这里的重点不是背四条互不相关的公式，而是理解它们统一来自多线性。</p>
+      <h4>例 8：向量值函数求导</h4>
+      <p>设 \(a(t)=(t,t^2,\sin t)\)，则</p>
+      <div class="equation">\[a'(t)=(1,2t,\cos t),\qquad a''(t)=(0,2,-\sin t).\]</div>
+      <p>设 \(\lambda(t)=e^t\)，则</p>
+      <div class="equation">\[(\lambda a)'=e^t(a+a')=e^t(t+1,t^2+2t,\sin t+\cos t).\]</div>
+      <h4>例 9：内积求导的实际用法</h4>
+      <p>若 \(|a(t)|\) 恒定，则 \(\langle a(t),a(t)\rangle\) 恒定。对它求导：</p>
+      <div class="equation">\[0=\frac{d}{dt}\langle a,a\rangle=\langle a',a\rangle+\langle a,a'\rangle=2\langle a,a'\rangle.\]</div>
+      <p>因此 \(\langle a,a'\rangle=0\)。这就是定理 1.2 的核心计算。</p>
+
+      <h2 id="s6">六、长度不变条件：定理 1.2</h2>
+      <div class="theorem"><div class="theorem-title">定理 1.2（讲义）</div>设 \(a(t)\) 是光滑向量值函数，则 \[\boxed{|a(t)|\text{ 恒定}\iff\langle a(t),a'(t)\rangle=0.}\]</div>
+      <h3>1. 几何直觉</h3>
+      <p>\(a(t)\) 的端点如果始终落在以原点为中心、半径固定的球面上，那么向量的变化只能沿球面切向方向发生，不能有沿径向的分量。而 \(a'(t)\) 与 \(a(t)\) 正交，恰好表达「瞬时变化方向沿球面切平面」。</p>
+      <div class="figure"><svg viewBox="0 0 760 290" role="img" aria-label="向量端点沿圆周运动，速度与位置向量垂直"><rect width="760" height="290" rx="10" fill="#fbf8f1"/><circle cx="250" cy="150" r="100" fill="#eee5d7" stroke="#b7aa98" stroke-width="2"/><path d="M250 150L320 78" stroke="#8c2d40" stroke-width="4"/><path d="M320 78L375 24" stroke="#6d8977" stroke-width="4"/><path d="M320 78L265 132" stroke="#8c2d40" stroke-dasharray="5 5"/><circle cx="320" cy="78" r="5" fill="#8c2d40"/><path d="M250 150L350 150" stroke="#aaa" stroke-dasharray="4 5"/><g fill="#5c554c" font-family="Noto Sans SC" font-size="15"><text x="230" y="170">O</text><text x="285" y="105">a(t)</text><text x="370" y="28">a′(t)</text><text x="390" y="95">a′ ⟂ a</text><text x="110" y="270">端点沿固定半径的圆周运动，速度方向与半径垂直。</text></g></svg><figcaption>Figure 04 · 长度不变时，向量端点沿以原点为中心的球面运动，导数与位置向量正交。</figcaption></div>
+      <h3>2. 证明（两个方向都要会）</h3>
+      <p><strong>必要性：</strong>若 \(|a(t)|\) 恒定，则 \(\langle a,a\rangle=|a|^2\) 是常数。由内积求导公式，</p>
+      <div class="equation">\[0=\frac{d}{dt}\langle a,a\rangle=2\langle a,a'\rangle,\]</div>
+      <p>所以 \(\langle a,a'\rangle=0\)。</p>
+      <p><strong>充分性：</strong>若 \(\langle a,a'\rangle=0\)，则</p>
+      <div class="equation">\[\frac{d}{dt}|a|^2=\frac{d}{dt}\langle a,a\rangle=2\langle a,a'\rangle=0.\]</div>
+      <p>因此 \(|a|^2\) 为常数，从而 \(|a|\) 恒定。证毕。</p>
+      <h3>3. 例题：判断向量值函数是否长度不变</h3>
+      <p>设 \(a(t)=(\cos t,\sin t,2)\)。则 \(a'(t)=(-\sin t,\cos t,0)\)，</p>
+      <div class="equation">\[\langle a,a'\rangle=-\cos t\sin t+\sin t\cos t=0.\]</div>
+      <p>所以长度不变。直接计算也有 \(|a(t)|^2=\cos^2t+\sin^2t+4=5\)。反过来，若给出 \(a(t)=(t,1,0)\)，则 \(\langle a,a'\rangle=t\)，一般不为零，因此长度不恒定。</p>
+
+      <h2 id="s7">七、方向不变与固定方向垂直：讲义练习的完整整理</h2>
+      <h3>1. 方向不变的充要条件</h3>
+      <div class="theorem"><div class="theorem-title">讲义练习 1</div>设 \(a(t)\) 是光滑非零向量值函数，则 \[\boxed{a(t)\text{ 方向不变}\iff a'(t)\wedge a(t)=0.}\]</div>
+      <p><strong>先理解「方向不变」：</strong>向量长度可以变化，但它始终平行于某个固定方向。也就是说存在固定非零向量 \(\alpha\) 和非零标量函数 \(f(t)\)，使 \(a(t)=f(t)\alpha\)。如果允许向量过零，方向会失去定义，所以讲义假设 \(a(t)\) 处处非零。</p>
+      <p><strong>证明：方向不变 \(\Rightarrow a'\wedge a=0\)。</strong>设 \(a(t)=f(t)\alpha\)，其中 \(\alpha\) 为固定向量。则 \(a'(t)=f'(t)\alpha\)，于是</p>
+      <div class="equation">\[a'\wedge a=f'\alpha\wedge f\alpha=ff'(\alpha\wedge\alpha)=0.\]</div>
+      <p><strong>证明：\(a'\wedge a=0\Rightarrow\) 方向不变。</strong>因为 \(a(t)\ne0\)，可写成 \(a(t)=f(t)\alpha(t)\)，其中 \(f(t)=|a(t)|\ne0\)，且 \(|\alpha(t)|=1\)。由乘积求导，</p>
+      <div class="equation">\[a'\wedge a=f'\alpha\wedge f\alpha+f\alpha'\wedge f\alpha=f^2\alpha'\wedge\alpha.\]</div>
+      <p>条件给出 \(\alpha'\wedge\alpha=0\)，因此 \(\alpha'\) 与 \(\alpha\) 平行。但 \(|\alpha|=1\)，由长度不变定理有 \(\langle\alpha,\alpha'\rangle=0\)。一个向量既平行于单位向量 \(\alpha\)，又垂直于 \(\alpha\)，只能是零向量，故 \(\alpha'=0\)。所以 \(\alpha(t)\) 是固定向量，方向不变。</p>
+      <h4>例 10：方向不变但长度变化</h4>
+      <p>令 \(a(t)=(e^t,2e^t,-e^t)=e^t(1,2,-1)\)。其方向固定，长度随 \(t\) 变化。并且 \(a'=a\)，所以 \(a'\wedge a=a\wedge a=0\)。</p>
+      <h4>例 11：长度不变但方向变化</h4>
+      <p>令 \(a(t)=(\cos t,\sin t,0)\)。它的长度恒为 1，但 \(a'\wedge a\ne0\)（除非写成零向量情况），所以方向在转动。这说明「长度不变」与「方向不变」是两件不同的事。</p>
+
+      <h3>2. 与固定方向垂直的充要刻画</h3>
+      <div class="theorem"><div class="theorem-title">讲义练习 2</div>设 \(a(t)\) 是光滑非零向量值函数。讲义给出：<br>（i）若 \(a(t)\) 与某固定方向垂直，则 \((a(t),a'(t),a''(t))=0\)。<br>（ii）反过来，若 \((a,a',a'')=0\)，且处处 \(a'\wedge a\ne0\)，则 \(a(t)\) 与某固定方向垂直。</div>
+      <p>这里的混合积为零，表示 \(a,a',a''\) 三个向量共面（线性相关）。但只知道它们共面还不够，反向命题额外要求 \(a'\wedge a\ne0\)，也就是 \(a,a'\) 处处线性无关，确保它们张成的平面确实是二维的。</p>
+      <h4>（i）证明：若始终垂直于固定方向，则混合积为零</h4>
+      <p>设固定非零方向为 \(\alpha\)，则 \(\langle a(t),\alpha\rangle=0\) 对所有 \(t\) 成立。对 \(t\) 求导：</p>
+      <div class="equation">\[\langle a'(t),\alpha\rangle=0.\]</div>
+      <p>再求导，得到 \(\langle a''(t),\alpha\rangle=0\)。所以 \(a,a',a''\) 全都位于垂直于 \(\alpha\) 的同一个二维平面中，三者线性相关，故</p>
+      <div class="equation">\[(a,a',a'')=0.\]</div>
+      <h4>（ii）证明：混合积为零且 \(a'\wedge a\ne0\) 时，存在固定垂直方向</h4>
+      <p>按讲义思路，写 \(a(t)=f(t)\alpha(t)\)，其中 \(f(t)\ne0\)、\(|\alpha(t)|=1\)。由混合积的多线性及乘积求导，可得</p>
+      <div class="equation">\[(a,a',a'')=f^3(\alpha,\alpha',\alpha'').\]</div>
+      <p>因此 \((\alpha,\alpha',\alpha'')=0\)，即</p>
+      <div class="equation">\[\langle\alpha',\alpha\wedge\alpha''\rangle=0.\]</div>
+      <p>令 \(\beta(t)=\alpha(t)\wedge\alpha'(t)\)。由 \(\alpha\wedge\alpha'\ne0\)，可知 \(\beta(t)\ne0\)。又因为 \(\langle\alpha,\alpha\rangle=1\)，求导得到 \(\langle\alpha,\alpha'\rangle=0\)，再求导得到 \(\langle\alpha,\alpha''\rangle=-|\alpha'|^2\)。另一方面，
+      \[ (\alpha,\alpha',\alpha'')=0\quad\Longleftrightarrow\quad\langle\alpha\wedge\alpha',\alpha''\rangle=0. \]
+      因此 \(\alpha''\) 垂直于 \(\beta=\alpha\wedge\alpha'\)，也就是 \(\alpha''\) 位于由 \(\alpha,\alpha'\) 张成的平面中。于是 \(\alpha\wedge\alpha''\) 与 \(\alpha\wedge\alpha'\) 平行。</p>
+      <p>现在对 \(\beta\) 求导：
+      \[\beta'=\alpha'\wedge\alpha'+\alpha\wedge\alpha''=\alpha\wedge\alpha''.\]
+      因为 \(\alpha\wedge\alpha''\) 与 \(\beta\) 平行，所以 \(\beta\wedge\beta'=0\)。由练习 1 的方向不变判别，非零向量值函数 \(\beta(t)\) 的方向恒定。设其方向为固定向量 \(b_0\)，则 \(b_0\) 始终垂直于 \(\alpha(t)\)，也就垂直于 \(a(t)=f(t)\alpha(t)\)。因此 \(a(t)\) 与某固定方向垂直。</p>
+      <div class="note"><strong>重要的非退化条件。</strong>条件 \(a'\wedge a\ne0\) 不能删去。若 \(a\) 与 \(a'\) 处处平行，二者不能确定唯一的瞬时平面，无法从混合积为零推出一个固定法向方向。做证明题时，要说明这个条件具体用在何处。</div>
+      <h4>例 12：一个可视化例子</h4>
+      <p>令 \(a(t)=(\cos t,\sin t,0)\)。它始终垂直于固定方向 \(e_3=(0,0,1)\)。并且 \(a'=(-\sin t,\cos t,0)\)、\(a''=-a\)，所以三个向量都在 \(xy\) 平面内，混合积为零；同时 \(a'\wedge a\) 始终非零，符合讲义练习的非退化条件。</p>
+
+      <h2 id="s8">八、§1.2 切向量与向量场</h2>
+      <h3>1. 自由向量与切向量的区别</h3>
+      <p><span class="tag">讲义定义 1.3</span> 切向量 \(v_p\) 包含两个信息：一个向量 \(v\)，以及它的起点 \(p\)。所以切向量不是单独的箭头方向或三个数字，而是「附着在点 \(p\) 处的向量」。</p>
+      <p>在欧氏空间中，所有点处的切空间都可以自然地与 \(\mathbb R^3\) 识别，但概念上仍然要区分 \(T_pE^3\) 和 \(T_qE^3\)。当 \(p\ne q\) 时，它们是附着在不同点的切空间。自由向量可以平移；切向量带有基点，不能在不说明平移或识别的情况下直接把基点丢掉。</p>
+      <h3>2. 标准坐标向量场</h3>
+      <p>讲义定义</p>
+      <div class="equation">\[u_1(p)=(1,0,0)_p,\quad u_2(p)=(0,1,0)_p,\quad u_3(p)=(0,0,1)_p.\]</div>
+      <p>注意这里的 \(u_i\) 是向量场：它对每一个点 \(p\) 都指定一个切向量 \(u_i(p)\)。写 \(u_i\) 时强调整个向量场；写 \(u_i(p)\) 时强调它在点 \(p\) 的取值。每个点的三个向量 \(u_1(p),u_2(p),u_3(p)\) 构成 \(T_pE^3\) 的一组基。</p>
+      <p><span class="tag">讲义性质</span> 任意向量场 \(V\) 在每一点都能写成这三个标准坐标向量场的组合：</p>
+      <div class="equation">\[V(p)=V^1(p)u_1(p)+V^2(p)u_2(p)+V^3(p)u_3(p).\]</div>
+      <p>若系数函数 \(V^i\) 光滑，则称 \(V\) 为光滑向量场。可以把向量场理解为「每个点都放着一个向量」的光滑分布。</p>
+      <h4>例 13：区分向量和向量场</h4>
+      <p>固定向量 \(v=(1,2,0)\) 是一个自由向量。向量场 \(V(x,y,z)=(1,2,z)\) 则在每一点赋予一个向量；在 \(p=(0,0,0)\) 处，\(V(p)=(1,2,0)_p\)，在 \(q=(0,0,1)\) 处，\(V(q)=(1,2,1)_q\)。两者是不同点处的切向量。</p>
+
+      <h2 id="s9">九、一形式与函数的微分</h2>
+      <h3>1. 一形式的定义</h3>
+      <p><span class="tag">讲义定义 1.4</span> \(E^3\) 上的一形式 \(\phi\)，是定义在所有切向量上的实值函数，并且在每个点处对切向量线性。也就是说，对任意 \(a,b\in\mathbb R\)、\(v_p,w_p\in T_pE^3\)：</p>
+      <div class="equation">\[\phi(av_p+bw_p)=a\phi(v_p)+b\phi(w_p).\]</div>
+      <p>一形式把一个切向量作为输入，输出一个实数。它不是向量，而是线性函数（协向量）。若对任意光滑向量场 \(V\)，函数 \(p\mapsto\phi(V)(p)=\phi(V(p))\) 光滑，则称 \(\phi\) 为光滑一形式。</p>
+      <p>若 \(\phi,\psi\) 是一形式、\(f\) 是光滑函数，则可定义加法和函数数乘：</p>
+      <div class="equation">\[(\phi+\psi)(v_p)=\phi(v_p)+\psi(v_p),\qquad(f\phi)(v_p)=f(p)\phi(v_p).\]</div>
+      <p>注意系数函数在点 \(p\) 处取值，所以 \((f\phi)(v_p)=f(p)\phi(v_p)\)，不是把 \(f\) 当作常数忘掉其点依赖。</p>
+      <h3>2. 一形式对向量场的作用</h3>
+      <p>若 \(V,W\) 是向量场，\(f,g\) 是光滑函数，则</p>
+      <div class="equation">\[\phi(fV+gW)=f\phi(V)+g\phi(W).\]</div>
+      <p>这是因为在每一点 \(p\) 上，一形式对切向量线性，而 \(f,g\) 在该点只是实数系数。它说明一形式是「逐点线性」的对象。</p>
+      <h3>3. 函数的微分 \(df\)</h3>
+      <p><span class="tag">讲义内容</span> 给定空间上的光滑函数 \(f:E^3\to\mathbb R\)，可定义一形式 \(df\)：</p>
+      <div class="equation">\[\boxed{df(v_p)=\left.\frac{d}{dt}\right|_{t=0}f(p+tv)}.\]</div>
+      <p>这里 \(p+tv\) 是从点 \(p\) 出发、初速度为 \(v\) 的直线。右侧是沿方向 \(v\) 的方向导数。讲义指出它等于 \(\langle\operatorname{grad}f,v_p\rangle\)，因此确实对 \(v_p\) 线性，是一个良定义的一形式。</p>
+      <p>若 \(f=f(x^1,x^2,x^3)\)，则</p>
+      <div class="equation">\[df=\frac{\partial f}{\partial x^1}dx^1+\frac{\partial f}{\partial x^2}dx^2+\frac{\partial f}{\partial x^3}dx^3.\]</div>
+      <h3>4. 坐标函数与坐标一形式</h3>
+      <p>对投影函数 \(x^i:E^3\to\mathbb R\)，讲义计算得到</p>
+      <div class="equation">\[dx^i(v_p)=v_p^i.\]</div>
+      <p>也就是说，\(dx^i\) 取出切向量的第 \(i\) 个坐标分量。因而 \(dx^1,dx^2,dx^3\) 是标准坐标向量场 \(u_1,u_2,u_3\) 的对偶基：</p>
+      <div class="equation">\[dx^i(u_j)=\delta^i_j.\]</div>
+      <p><span class="tag">讲义性质</span> 任意光滑一形式可以唯一表示为</p>
+      <div class="equation">\[\boxed{\phi=f_1dx^1+f_2dx^2+f_3dx^3},\qquad f_i=\phi(u_i).\]</div>
+      <p><strong>为什么系数就是 \(\phi(u_i)\)？</strong>把任意切向量写成 \(v_p=\sum_i v_p^iu_i(p)\)，则</p>
+      <div class="equation">\[\phi(v_p)=\sum_i v_p^i\phi(u_i)(p)=\sum_i f_i(p)dx^i(v_p),\]</div>
+      <p>这就证明了上面的表达式。</p>
+      <h4>例 14：求一形式在切向量上的值</h4>
+      <p>设 \(\phi=x\,dx+2y\,dy+z\,dz\)，点 \(p=(1,2,3)\)，切向量 \(v_p=(2,-1,4)_p\)。则</p>
+      <div class="equation">\[\phi(v_p)=1\cdot2+4\cdot(-1)+3\cdot4=10.\]</div>
+      <p>步骤一定是：先在基点 \(p\) 代入一形式的系数，再让 \(dx,dy,dz\) 读取向量分量。</p>
+
+      <h2 id="s10">十、二形式、三形式与楔积</h2>
+      <h3>1. 二形式：输入两个切向量</h3>
+      <p><span class="tag">讲义定义 1.5</span> 二形式 \(\eta\) 是定义在切向量对 \((v_p,w_p)\) 上的实值函数，并且每一点处满足双线性和反对称性：</p>
+      <div class="equation">\[\eta(av+bw,z)=a\eta(v,z)+b\eta(w,z),\qquad \eta(v,w)=-\eta(w,v).\]</div>
+      <p>反对称性立即给出 \(\eta(v,v)=0\)。几何上，二形式可以测量由两个切向量张成的有向面积，但它不必是普通面积本身，也可以是带有位置依赖系数的加权有向面积。</p>
+      <p>讲义定义基本坐标二形式</p>
+      <div class="equation">\[dx^i\wedge dx^j=dx^i\otimes dx^j-dx^j\otimes dx^i,\]</div>
+      <p>因此</p>
+      <div class="equation">\[(dx^i\wedge dx^j)(v_p,w_p)=v_p^iw_p^j-v_p^jw_p^i.\]</div>
+      <p>这是一个 \(2\times2\) 行列式，表示由 \(v,w\) 张成的平行四边形向 \(x^ix^j\) 坐标平面的有向投影面积。</p>
+      <div class="figure"><svg viewBox="0 0 760 280" role="img" aria-label="二维坐标平面投影上的有向平行四边形面积"><rect width="760" height="280" rx="10" fill="#fbf8f1"/><path d="M120 220H650M120 220V35" stroke="#aaa092" stroke-width="1.5"/><path d="M160 205L390 205L500 80L270 80Z" fill="#e9decc" stroke="#8c2d40" stroke-width="2"/><path d="M160 205L390 205M160 205L270 80" stroke="#303b46" stroke-width="3"/><g fill="#5c554c" font-family="Noto Sans SC" font-size="15"><text x="400" y="218">v 的投影分量</text><text x="280" y="68">w 的投影分量</text><text x="180" y="250">有向面积由 2×2 行列式给出</text></g></svg><figcaption>Figure 05 · 坐标二形式的值是两个向量在指定坐标平面上的有向投影面积。</figcaption></div>
+      <p><span class="tag">讲义性质</span> 任意光滑二形式可写成</p>
+      <div class="equation">\[\boxed{\eta=\eta(u_1,u_2)dx^1\wedge dx^2+\eta(u_1,u_3)dx^1\wedge dx^3+\eta(u_2,u_3)dx^2\wedge dx^3.}\]</div>
+      <p>为什么只有三个基形式？因为反对称性使 \(dx^i\wedge dx^i=0\)，且 \(dx^j\wedge dx^i=-dx^i\wedge dx^j\)，所以只需保留 \(i&lt;j\) 的三种组合。</p>
+      <h4>例 15：计算二形式</h4>
+      <p>令 \(\eta=2dx\wedge dy+3dy\wedge dz\)，\(v=(1,2,0)\)、\(w=(0,1,4)\)。先算 \((dx\wedge dy)(v,w)=1\cdot1-2\cdot0=1\)，再算 \((dy\wedge dz)(v,w)=2\cdot4-0\cdot1=8\)。所以 \(\eta(v,w)=2+24=26\)。</p>
+      <h3>2. 三形式：输入三个切向量</h3>
+      <p><span class="tag">讲义定义 1.6</span> 三形式 \(\psi\) 作用于三个切向量，并满足三重线性和交换反对称性：交换任意两个输入，数值变号。标准体积形式为</p>
+      <div class="equation">\[dx^1\wedge dx^2\wedge dx^3=\sum_{\sigma\in S_3}\operatorname{sgn}(\sigma)\,dx^{\sigma(1)}\otimes dx^{\sigma(2)}\otimes dx^{\sigma(3)}.\]</div>
+      <p>对三个向量 \(v,w,u\) 求值，得到三阶行列式，即它们张成平行六面体的有向体积：</p>
+      <div class="equation">\[(dx^1\wedge dx^2\wedge dx^3)(v,w,u)=\det\begin{pmatrix}v^1&v^2&v^3\\w^1&w^2&w^3\\u^1&u^2&u^3\end{pmatrix}.\]</div>
+      <p>三维空间中不存在非平凡四形式：任意四个向量必线性相关，而完全反对称的四线性函数在输入线性相关时必为零。类似地，更高次数形式也恒为零。讲义还扩充定义零形式，零形式就是普通光滑函数。</p>
+      <h3>3. 次数与几何意义总览</h3>
+      <table><thead><tr><th>形式次数</th><th>输入</th><th>典型基元素</th><th>几何测量</th></tr></thead><tbody><tr><td>0-形式</td><td>不输入向量</td><td>函数 \(f\)</td><td>点上的数值</td></tr><tr><td>1-形式</td><td>1 个切向量</td><td>\(dx^i\)</td><td>读取方向分量/线性测量</td></tr><tr><td>2-形式</td><td>2 个切向量</td><td>\(dx^i\wedge dx^j\)</td><td>有向面积</td></tr><tr><td>3-形式</td><td>3 个切向量</td><td>\(dx^1\wedge dx^2\wedge dx^3\)</td><td>有向体积</td></tr></tbody></table>
+      <h3>4. 楔积的基本计算规则</h3>
+      <p>楔积是产生高次反对称形式的运算。对于一形式 \(\phi,\psi\)，讲义使用</p>
+      <div class="equation">\[\phi\wedge\psi=\phi\otimes\psi-\psi\otimes\phi,\]</div>
+      <p>因此</p>
+      <div class="equation">\[(\phi\wedge\psi)(V,W)=\phi(V)\psi(W)-\phi(W)\psi(V).\]</div>
+      <p>重要规则：</p>
+      <ul><li>反交换：\(\phi\wedge\psi=-\psi\wedge\phi\)。</li><li>自身楔积为零：\(\phi\wedge\phi=0\)。</li><li>双线性：\((a\phi+b\psi)\wedge\omega=a\phi\wedge\omega+b\psi\wedge\omega\)。</li><li>换序符号：对 \(k\)-形式 \(\alpha\) 和 \(l\)-形式 \(\beta\)，\(\alpha\wedge\beta=(-1)^{kl}\beta\wedge\alpha\)。</li></ul>
+      <p>例如 \(dx\wedge dy=-dy\wedge dx\)，而 \(dx\wedge dx=0\)。计算时建议固定按 \(dx\wedge dy\)、\(dx\wedge dz\)、\(dy\wedge dz\) 的顺序整理；每交换一次相邻微分形式，乘一个负号。</p>
+
+      <h2 id="s11">十一、外微分：把函数和形式联系起来</h2>
+      <h3>1. 外微分的定义与作用方向</h3>
+      <p><span class="tag">讲义定义 1.7</span> 记 \(\Omega^k\) 为 \(E^3\) 上光滑 \(k\)-形式全体。外微分是一个把 \(k\)-形式变成 \((k+1)\)-形式的运算：</p>
+      <div class="equation">\[d:\Omega^k\longrightarrow\Omega^{k+1}.\]</div>
+      <p>它不是普通意义上「对一个向量求导」，而是对微分形式的系数函数求偏导，并用楔积把结果组织成高一阶形式。</p>
+      <h3>2. 0-形式的外微分</h3>
+      <p>零形式就是函数 \(f\)。讲义给出</p>
+      <div class="equation">\[\boxed{df=\sum_{i=1}^3\frac{\partial f}{\partial x^i}dx^i.}\]</div>
+      <p>这与上一节函数的微分一致。它把函数的梯度信息编码成一形式。对切向量 \(v\)，有 \(df(v)=D_vf=\langle\operatorname{grad}f,v\rangle\)。</p>
+      <h3>3. 一形式的外微分</h3>
+      <p>若</p>
+      <div class="equation">\[\phi=\sum_{i=1}^3\phi_i dx^i,\qquad \phi_i=\phi(u_i),\]</div>
+      <p>则讲义给出</p>
+      <div class="equation">\[\boxed{d\phi=\sum_{i,j}\frac{\partial\phi_i}{\partial x^j}\,dx^j\wedge dx^i.}\]</div>
+      <p>注意顺序是 \(dx^j\wedge dx^i\)，不能擅自改成 \(dx^i\wedge dx^j\) 而不改变符号。实际计算中，通常把同一对坐标的项合并。</p>
+      <h4>例 16：计算一形式的外微分</h4>
+      <p>设 \(\phi=Pdx+Qdy+Rdz\)，则</p>
+      <div class="equation">\[d\phi=(Q_x-P_y)dx\wedge dy+(R_x-P_z)dx\wedge dz+(R_y-Q_z)dy\wedge dz.\]</div>
+      <p>推导示例：\(d(Pdx)=dP\wedge dx=P_xdx\wedge dx+P_ydy\wedge dx+P_zdz\wedge dx\)。第一项为零，后两项分别是 \(-P_y dx\wedge dy\) 与 \(-P_zdx\wedge dz\)。对 \(Qdy\)、\(Rdz\) 同理，再合并系数即可。</p>
+      <h3>4. 二形式的外微分</h3>
+      <p>若</p>
+      <div class="equation">\[\eta=A\,dx\wedge dy+B\,dx\wedge dz+C\,dy\wedge dz,\]</div>
+      <p>则</p>
+      <div class="equation">\[\boxed{d\eta=(A_z-B_y+C_x)\,dx\wedge dy\wedge dz.}\]</div>
+      <p>因为三形式只有一个独立基元素 \(dx\wedge dy\wedge dz\)，所有项最后都合并到它上面。符号来自把微分形式换序到标准顺序。</p>
+      <h4>例 17：完整计算</h4>
+      <p>取 \(\eta=xy\,dx\wedge dy+xz\,dx\wedge dz+yz\,dy\wedge dz\)。这里 \(A=xy\)、\(B=xz\)、\(C=yz\)，于是 \(A_z=0\)、\(B_y=0\)、\(C_x=0\)，所以 \(d\eta=0\)。这类题目最容易错在对系数求偏导时把变量写错，或把楔积换序的负号漏掉。</p>
+      <h3>5. 外微分的运算法则</h3>
+      <p>讲义明确使用的基本规则包括线性性和乘积法则。对函数 \(f\) 与形式 \(\phi,\psi\)：</p>
+      <div class="equation">\[d(\phi+\psi)=d\phi+d\psi,\qquad d(f\phi)=df\wedge\phi+f\,d\phi.\]</div>
+      <p>第二条是外微分版本的乘积法则。注意 \(df\wedge\phi\) 的顺序；由于一形式反交换，交换顺序会产生负号。</p>
+      <h3>6. 为什么 \(d\circ d=0\)？</h3>
+      <p><span class="tag">讲义性质</span> 讲义指出，由于不同分量的混合偏导可以交换，可计算得</p>
+      <div class="equation">\[\boxed{d^2=0.}\]</div>
+      <p>先看函数 \(f\)：</p>
+      <div class="equation">\[d(df)=\sum_{i,j}\frac{\partial^2f}{\partial x^j\partial x^i}\,dx^j\wedge dx^i.\]</div>
+      <p>当 \(i=j\) 时楔积为零；当 \(i\ne j\) 时，交换 \(i,j\) 的两项具有相同的二阶偏导（混合偏导可交换），但楔积顺序相反，故两项相互抵消。因此 \(d(df)=0\)。对更高次形式同样是「混合偏导对称」与「楔积反对称」相互抵消。</p>
+      <h3>7. 与 grad、rot、div 的联系</h3>
+      <p><span class="tag">讲义性质</span> 讲义指出：\(d\Omega^0\) 的系数与 \(\operatorname{grad}\) 对应，\(d\Omega^1\) 的系数与 \(\operatorname{rot}\) 对应，\(d\Omega^2\) 的系数与 \(\operatorname{div}\) 对应。因此得到熟悉的恒等式：</p>
+      <div class="equation">\[\boxed{\operatorname{rot}(\operatorname{grad}f)=0,\qquad\operatorname{div}(\operatorname{rot}F)=0.}\]</div>
+      <p>要注意，严格地说，外微分作用于微分形式；grad、rot、div 是在欧氏度量和定向结构下，把向量场与微分形式对应后得到的向量分析表达。这里先掌握讲义给出的对应关系即可。</p>
+
+      <h2 id="s12">十二、综合例题、计算流程与易错点</h2>
+      <h3>例 18：从向量运算到几何量</h3>
+      <p>给定 \(u=(1,2,0)\)、\(v=(0,1,2)\)、\(w=(2,0,1)\)。求内积 \(\langle u,v\rangle\)、外积 \(u\wedge v\) 和混合积 \((u,v,w)\)。</p>
+      <div class="proof"><strong>解题步骤：</strong><br>1. 内积：\(\langle u,v\rangle=1\cdot0+2\cdot1+0\cdot2=2\)。<br>2. 外积：\(u\wedge v=(4,-2,1)\)。它是由 \(u,v\) 张成平面的法向量，平行四边形面积为 \(\sqrt{21}\)。<br>3. 混合积：\((u,v,w)=\langle u,v\wedge w\rangle\)。计算 \(v\wedge w=(1,4,-2)\)，故混合积为 \(1\cdot1+2\cdot4+0\cdot(-2)=9\)。因此平行六面体的有向体积为 9，普通体积为 9。</div>
+      <h3>例 19：用导数判断长度与方向</h3>
+      <p>给定非零光滑向量值函数 \(a(t)\)，题目问长度是否不变、方向是否不变时，依次计算</p>
+      <div class="equation">\[\langle a,a'\rangle\quad\text{与}\quad a'\wedge a.\]</div>
+      <p>若前者恒为零，则长度不变；若后者恒为零，则方向不变。两者不能互相替代。一个向量可以沿球面转动（长度不变但方向变），也可以沿固定射线伸缩（方向不变但长度变）。</p>
+      <h3>例 20：从一形式求值到外微分</h3>
+      <p>设 \(\phi=x^2dy+yz\,dz\)。先求外微分：</p>
+      <div class="equation">\[d\phi=d(x^2)\wedge dy+d(yz)\wedge dz=2x\,dx\wedge dy+(z\,dy+y\,dz)\wedge dz,\]</div>
+      <p>因为 \(dz\wedge dz=0\)，所以</p>
+      <div class="equation">\[d\phi=2x\,dx\wedge dy+z\,dy\wedge dz.\]</div>
+      <p>这一题同时考查函数求微分、楔积反对称性和整理标准顺序。</p>
+      <h3>本章常见错误清单</h3>
+      <ul><li>把自由向量与切向量混为一谈，忽略切向量带有基点。</li><li>把正交基与标准正交基混为一谈；非单位正交基不能直接使用坐标平方和计算长度。</li><li>把任意可逆矩阵都当成正交矩阵；合同变换的线性部分必须保内积。</li><li>把 \(\det A=1\) 和 \(\det A=-1\) 都叫作保定向；只有行列式为 1 保持定向。</li><li>求导外积时随意交换向量顺序，漏掉反交换产生的负号。</li><li>只证明定理的一个方向，忘记充要条件必须双向证明。</li><li>把 \(a'\wedge a=0\) 解释成「长度不变」；它实际判别方向不变。</li><li>计算二形式时忘记系数应在基点处取值。</li><li>外微分中忘记 \(dx^i\wedge dx^i=0\)，或换序时漏负号。</li></ul>
+
+      <h2 id="s13">十三、USTC 面试题型索引与复习检查</h2>
+      <table><thead><tr><th>题型</th><th>题目常见表述</th><th>核心工具</th><th>标准解题路线</th></tr></thead><tbody>
+      <tr><td>向量空间运算</td><td>线性组合、向量恒等式</td><td>加法、数乘、双线性</td><td>先按分量计算，再指出使用的线性性质</td></tr>
+      <tr><td>内积与角度</td><td>求长度、夹角、正交条件</td><td>\(\langle u,v\rangle\)</td><td>写坐标点积；必要时使用 Cauchy–Schwarz 或投影公式</td></tr>
+      <tr><td>外积与面积</td><td>求法向量、平行四边形面积</td><td>叉积坐标公式</td><td>计算叉积，再取模；方向用右手定则</td></tr>
+      <tr><td>混合积与体积</td><td>判断共面、求有向体积</td><td>三阶行列式</td><td>写行列式；为零等价于线性相关</td></tr>
+      <tr><td>标架变换</td><td>两组正交标架、坐标关系</td><td>正交矩阵、定向</td><td>检查 \(A^TA=I\)，用行列式判断定向</td></tr>
+      <tr><td>合同变换</td><td>证明变换保持距离</td><td>定理 1.1</td><td>拆成平移与正交线性变换</td></tr>
+      <tr><td>向量值函数求导</td><td>求 \(a'\)、内积/外积/混合积导数</td><td>讲义四个微分公式</td><td>多线性运算逐变量使用乘积法则</td></tr>
+      <tr><td>长度不变证明</td><td>证明 \(|a(t)|\) 恒定</td><td>定理 1.2</td><td>计算 \(\langle a,a'\rangle\)，双向证明</td></tr>
+      <tr><td>方向不变证明</td><td>证明向量始终平行固定方向</td><td>\(a'\wedge a=0\)</td><td>单位化 \(a=f\alpha\)，结合 \(|\alpha|=1\)</td></tr>
+      <tr><td>固定方向垂直</td><td>混合积 \((a,a',a'')\)</td><td>讲义练习 2</td><td>先证三个向量共面，再用非退化条件构造固定法向</td></tr>
+      <tr><td>一形式求值</td><td>\(\phi(v_p)\)</td><td>对偶基 \(dx^i\)</td><td>系数先代点，再代向量分量</td></tr>
+      <tr><td>二/三形式求值</td><td>反对称多线性函数</td><td>行列式</td><td>用楔积定义化成 2×2 或 3×3 行列式</td></tr>
+      <tr><td>外微分计算</td><td>求 \(df,d\phi,d\eta\)</td><td>偏导、楔积、\(d^2=0\)</td><td>对系数求偏导，整理楔积顺序并逐项检查符号</td></tr>
+      </tbody></table>
+      <div class="result"><strong>本阶段应达到的掌握程度</strong><ul><li>能解释齐次性和各向同性为何使向量可以不区分起点。</li><li>能从几何意义说清内积、外积、混合积分别测量什么。</li><li>能熟练使用讲义三条向量恒等式，并能用坐标验证。</li><li>能区分一般标架、正交标架、标准正交标架，理解正交矩阵与定向。</li><li>能陈述并解释定理 1.1，知道合同变换为何是正交变换加平移。</li><li>能熟练写出向量值函数四个微分公式，并用定理 1.2 判别长度不变。</li><li>能证明方向不变的充要条件，并理解讲义固定方向垂直练习中的非退化条件。</li><li>能区分切向量、向量场、一形式、二形式和三形式，并完成外微分计算。</li></ul></div>
+
+      <h2>补充：一点历史脉络（非讲义定理）</h2>
+      <p>向量的现代观点逐渐形成于 19 世纪。Hamilton 的四元数研究、Grassmann 的外代数思想，以及 Gibbs、Heaviside 对向量分析的整理，共同推动了今天熟悉的点积、叉积和向量分析记号的发展。内积把长度和角度纳入线性空间；三维叉积把定向面积与法向方向结合；混合积则把三维定向体积写成行列式。现代微分几何进一步把这些概念推广到每一点的切空间，并用微分形式与外微分组织局部几何和积分理论。</p>
+      <p>这一历史线索也解释了课程的安排：先在熟悉的 \(E^3\) 中建立向量与度量，再把向量附着到点上形成切向量，随后用微分形式描述方向、面积和体积，最后进入曲线、曲面及其内蕴几何。</p>
+
+      <div class="source-box">
+        <div class="k">SOURCE & COURSE</div>
+        <p><strong>主要依据：</strong>刘世平老师 USTC 2022 Fall《Differential Geometry H》课堂笔记，《微分几何 H 笔记.pdf》第 2—4 页，第一章 §1.1「欧氏空间」与 §1.2「微分形式」。定理 1.1、定理 1.2、四个微分公式、向量值函数练习和微分形式定义均按该讲义整理。</p>
+        <p><strong>补充说明：</strong>历史背景、坐标推导、例题和部分解释为辅助学习而添加，已与讲义原有内容区分。讲义中向量外积与形式楔积都使用 \(\wedge\) 记号，本文按输入对象区分其含义。</p>
+        <a class="source-link" href="http://staff.ustc.edu.cn/~spliu/Teach_DG2022.html" target="_blank" rel="noopener">↗ Course Homepage</a>
+        <div class="notice">本文为持续更新的第一章学习档案。本版重点补全 §1.1 与 §1.2 的基础内容；后续新增课堂内容时应在对应章节增补，保留现有结构和视觉风格。下一节课程内容是 §1.3「平面曲线」。</div>
+      </div>
+      <footer><span>© 2026 · AsakaMath / Personal Knowledge Archive</span><span>Built for GitHub Pages · Mathematics</span></footer>
+    </article>
+  </div>
+</main>
+<script>
+  const links=[...document.querySelectorAll('#toc a')];
+  const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));
+      }
+    });
+  },{rootMargin:'-12% 0px -72% 0px'});
+  sections.forEach(section=>observer.observe(section));
+</script>
+</body>
+</html>
