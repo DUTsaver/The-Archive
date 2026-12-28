@@ -1,5 +1,29 @@
 [
   {
+    "title": "古典微分几何",
+    "date": "2026-12-27",
+    "category": "math",
+    "author": "AsakaMath",
+    "excerpt": "本科阶段的微分几何，这不包括微分流形，黎曼流形等内容，是古典的微分几何。笔记主要参考刘世平老师的课堂讲义，并补充证明、例题、几何解释和历史背景。",
+    "symbol": "dω",
+    "cover": "",
+    "tags": [
+      [
+        "数学",
+        "math"
+      ],
+      [
+        "几何",
+        "math"
+      ],
+      [
+        "微分几何",
+        "math"
+      ]
+    ],
+    "url": "Archives/古典微分几何笔记2026.12.28/differential-geometry-euclidean-to-exterior-derivative-v3.html"
+  },
+  {
     "title": "一些数学短期课程推荐",
     "date": "2026-12-22",
     "category": "math",
