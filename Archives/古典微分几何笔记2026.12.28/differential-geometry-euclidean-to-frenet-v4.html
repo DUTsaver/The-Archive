@@ -12,7 +12,7 @@
   <meta name="article-tag" content="几何">
   <meta name="article-tag" content="微分几何">
   <meta name="article-symbol" content="dω">
-  <meta name="article-cover" content="cover.jpg">
+  <meta name="article-cover" content="assets/cover.jpg">
   <meta name="description" content="本科阶段的微分几何，这不包括微分流形，黎曼流形等内容，是古典的微分几何。笔记主要参考刘世平老师的课堂讲义，并补充证明、例题、几何解释和历史背景。">
   <meta name="author" content="AsakaMath">
   <title>古典微分几何Note · AsakaMath</title>
@@ -72,6 +72,7 @@
     .pill{padding:5px 8px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.48)}
     .hero{margin:8px 0 42px;background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
     .hero-art{display:block;width:100%;height:auto;background:#f8f4eb}
+    #heroCanvas{display:block;width:100%;height:370px;background:#f8f4eb;cursor:crosshair}
     .hero-caption{padding:13px 16px;color:var(--soft);font-size:10px;line-height:1.7;border-top:1px solid var(--line)}
     article{background:rgba(255,253,248,.72);border:1px solid var(--line);border-radius:22px;padding:36px 44px 46px;box-shadow:0 3px 0 rgba(23,23,23,.018)}
     .lead{font-size:16px!important;line-height:2.05!important;color:#393630!important}
@@ -198,47 +199,8 @@
     </header>
 
     <figure class="hero">
-      <svg class="hero-art" viewBox="0 0 1200 390" role="img" aria-label="三维欧氏空间中的坐标轴、标架、切向量和切平面示意图">
-        <defs>
-          <linearGradient id="plane" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7dfd1"/><stop offset="1" stop-color="#f5efe4"/></linearGradient>
-          <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#8c2d40" stroke-width="1.2"/></marker>
-          <marker id="arrdark" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#303b46" stroke-width="1.2"/></marker>
-        </defs>
-        <rect width="1200" height="390" fill="#f8f4eb"/>
-        <g opacity=".28" stroke="#c8bdae" stroke-width="1">
-          <path d="M0 70H1200M0 140H1200M0 210H1200M0 280H1200M0 350H1200"/>
-          <path d="M100 0V390M200 0V390M300 0V390M400 0V390M500 0V390M600 0V390M700 0V390M800 0V390M900 0V390M1000 0V390M1100 0V390"/>
-        </g>
-        <g transform="translate(300 250)">
-          <path d="M0 0 L245 0 L350 -85 L105 -85 Z" fill="url(#plane)" stroke="#b9ad9c" stroke-width="1.5"/>
-          <path d="M0 0 L0 -190" stroke="#303b46" stroke-width="2.4" marker-end="url(#arrdark)"/>
-          <path d="M0 0 L250 0" stroke="#303b46" stroke-width="2.4" marker-end="url(#arrdark)"/>
-          <path d="M0 0 L-115 90" stroke="#303b46" stroke-width="2.4" marker-end="url(#arrdark)"/>
-          <text x="12" y="-194" fill="#303b46" font-size="18" font-family="Space Mono">z</text>
-          <text x="258" y="7" fill="#303b46" font-size="18" font-family="Space Mono">x</text>
-          <text x="-130" y="105" fill="#303b46" font-size="18" font-family="Space Mono">y</text>
-          <path d="M0 0 L125 -110" stroke="#8c2d40" stroke-width="4" marker-end="url(#arr)"/>
-          <circle cx="0" cy="0" r="5" fill="#8c2d40"/>
-          <text x="132" y="-116" fill="#8c2d40" font-size="17" font-family="Noto Sans SC">向量 v</text>
-          <text x="-25" y="27" fill="#8c2d40" font-size="16" font-family="Noto Sans SC">O</text>
-        </g>
-        <g transform="translate(760 64)">
-          <path d="M40 230 L320 230 L260 70 L-20 70 Z" fill="#eee6d9" stroke="#b9ad9c" stroke-width="1.5"/>
-          <path d="M40 230 L40 30" stroke="#303b46" stroke-width="2" marker-end="url(#arrdark)"/>
-          <path d="M40 230 L300 230" stroke="#303b46" stroke-width="2" marker-end="url(#arrdark)"/>
-          <path d="M40 230 L-10 90" stroke="#303b46" stroke-width="2" marker-end="url(#arrdark)"/>
-          <path d="M40 230 L165 145" stroke="#8c2d40" stroke-width="3.5" marker-end="url(#arr)"/>
-          <path d="M40 230 L170 230" stroke="#8c2d40" stroke-width="2" stroke-dasharray="6 5"/>
-          <circle cx="40" cy="230" r="5" fill="#8c2d40"/>
-          <text x="53" y="252" font-size="16" fill="#8c2d40" font-family="Noto Sans SC">点 p</text>
-          <text x="176" y="139" font-size="16" fill="#8c2d40" font-family="Noto Sans SC">vₚ</text>
-          <text x="50" y="20" font-size="14" fill="#5c554c" font-family="Noto Sans SC">TₚE³ 的局部示意</text>
-        </g>
-        <text x="48" y="54" fill="#8c2d40" font-size="12" letter-spacing="3" font-family="Space Mono">GEOMETRY BEGINS WITH SPACE</text>
-        <text x="48" y="88" fill="#28241f" font-size="30" font-family="Cormorant Garamond">Euclidean Space · Frames · Tangent Vectors</text>
-        <text x="48" y="345" fill="#7b7368" font-size="13" font-family="Noto Sans SC">从自由向量到带有基点的切向量：几何对象开始具有局部性。</text>
-      </svg>
-      <figcaption class="hero-caption">Figure 01 · 欧氏空间中的坐标标架与带基点的切向量。示意图用于区分自由向量和点 \(p\) 处的切向量 \(v_p\)。</figcaption>
+      <canvas id="heroCanvas" aria-label="欧氏空间中的坐标标架与带基点的切向量，粒子会随鼠标移动产生互动"></canvas>
+      <figcaption class="hero-caption">Figure 01 · 欧氏空间中的坐标标架与带基点的切向量。示意图用于区分自由向量和点 \\(p\\) 处的切向量 \\(v_p\\)。把鼠标移到图上，粒子会四处散开并重新聚拢。</figcaption>
     </figure>
 
     <article id="article">
